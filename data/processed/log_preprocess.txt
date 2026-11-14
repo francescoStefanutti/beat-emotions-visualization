@@ -1,0 +1,2058 @@
+ok 1_wayne_0_1_1  00_netural  69.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_4_4  00_netural  72.0s  flags=-
+ok 1_wayne_0_75_75  02_anger  27.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_76_76  02_anger  45.0s  flags=5_frame_con_vel_ang>2000
+ok 1_wayne_0_83_83  03_sadness  47.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_84_84  03_sadness  52.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_89_89  04_contempt  70.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_90_90  04_contempt  68.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_97_97  05_surprise  48.0s  flags=9_frame_con_vel_ang>2000
+ok 1_wayne_0_98_98  05_surprise  45.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_105_105  06_fear  46.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_106_106  06_fear  46.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_111_111  07_disgust  63.0s  flags=6_frame_con_vel_ang>2000
+ok 1_wayne_0_112_112  07_disgust  58.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_1_1  00_netural  63.7s  flags=BVH_frame_dichiarati(7669)!=righe_lette(7649)
+ok 2_scott_0_4_4  00_netural  67.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_23_23  00_netural  61.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_26_26  00_netural  71.0s  flags=-
+ok 2_scott_0_45_45  00_netural  44.0s  flags=-
+ok 2_scott_0_48_48  00_netural  54.4s  flags=BVH_frame_dichiarati(6600)!=righe_lette(6533)
+ok 2_scott_0_65_65  01_happiness  53.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_66_66  01_happiness  79.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_75_75  02_anger  28.0s  flags=-
+ok 2_scott_0_76_76  02_anger  92.0s  flags=-
+ok 2_scott_0_83_83  03_sadness  86.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_84_84  03_sadness  55.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_93_93  04_contempt  49.0s  flags=-
+ok 2_scott_0_94_94  04_contempt  38.2s  flags=BVH_frame_dichiarati(4680)!=righe_lette(4582)
+ok 2_scott_0_101_101  05_surprise  60.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_102_102  05_surprise  51.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_109_109  06_fear  44.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_110_110  06_fear  52.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_117_117  07_disgust  36.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_118_118  07_disgust  41.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_12_12  00_netural  85.0s  flags=6_frame_con_vel_ang>2000
+ok 3_solomon_0_15_15  00_netural  96.0s  flags=13_frame_con_vel_ang>2000
+ok 3_solomon_0_39_39  00_netural  66.0s  flags=-
+ok 3_solomon_0_42_42  00_netural  57.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_56_56  00_netural  56.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_59_59  00_netural  53.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_69_69  01_happiness  66.0s  flags=5_frame_con_vel_ang>2000
+ok 3_solomon_0_70_70  01_happiness  57.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_77_77  02_anger  52.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_78_78  02_anger  55.0s  flags=7_frame_con_vel_ang>2000
+ok 3_solomon_0_85_85  03_sadness  77.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_86_86  03_sadness  64.0s  flags=BVH_frame_dichiarati(7680)!=righe_lette(7675)
+ok 3_solomon_0_93_93  04_contempt  62.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_94_94  04_contempt  48.0s  flags=-
+ok 3_solomon_0_101_101  05_surprise  76.0s  flags=6_frame_con_vel_ang>2000
+ok 3_solomon_0_102_102  05_surprise  65.0s  flags=4_frame_con_vel_ang>2000
+ok 3_solomon_0_109_109  06_fear  48.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_110_110  06_fear  51.0s  flags=-
+ok 3_solomon_0_117_117  07_disgust  41.0s  flags=6_frame_con_vel_ang>2000
+ok 3_solomon_0_118_118  07_disgust  45.0s  flags=4_frame_con_vel_ang>2000
+ok 4_lawrence_0_6_6  00_netural  93.0s  flags=-
+ok 4_lawrence_0_9_9  00_netural  73.0s  flags=-
+ok 4_lawrence_0_28_28  00_netural  77.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_31_31  00_netural  78.0s  flags=8_frame_con_vel_ang>2000
+ok 4_lawrence_0_50_50  00_netural  87.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_53_53  00_netural  38.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_69_69  01_happiness  52.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_70_70  01_happiness  56.0s  flags=5_frame_con_vel_ang>2000
+ok 4_lawrence_0_77_77  02_anger  42.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_78_78  02_anger  47.0s  flags=-
+ok 4_lawrence_0_85_85  03_sadness  98.0s  flags=5_frame_con_vel_ang>2000
+ok 4_lawrence_0_86_86  03_sadness  83.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_93_93  04_contempt  71.0s  flags=5_frame_con_vel_ang>2000
+ok 4_lawrence_0_94_94  04_contempt  57.7s  flags=BVH_frame_dichiarati(6960)!=righe_lette(6924)
+ok 4_lawrence_0_101_101  05_surprise  88.0s  flags=12_frame_con_vel_ang>2000
+ok 4_lawrence_0_102_102  05_surprise  78.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_109_109  06_fear  64.0s  flags=4_frame_con_vel_ang>2000
+ok 4_lawrence_0_110_110  06_fear  67.0s  flags=-
+ok 4_lawrence_0_117_117  07_disgust  50.0s  flags=6_frame_con_vel_ang>2000
+ok 4_lawrence_0_118_118  07_disgust  58.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_12_12  00_netural  65.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_15_15  00_netural  78.0s  flags=-
+ok 6_carla_0_34_34  00_netural  58.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_37_37  00_netural  56.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_56_56  00_netural  38.0s  flags=-
+ok 6_carla_0_59_59  00_netural  45.0s  flags=-
+ok 6_carla_0_69_69  01_happiness  56.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_70_70  01_happiness  47.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_77_77  02_anger  37.0s  flags=-
+ok 6_carla_0_78_78  02_anger  44.0s  flags=-
+ok 6_carla_0_85_85  03_sadness  63.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_86_86  03_sadness  50.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_93_93  04_contempt  53.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_94_94  04_contempt  41.7s  flags=BVH_frame_dichiarati(5040)!=righe_lette(5006)
+ok 6_carla_0_101_101  05_surprise  61.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_102_102  05_surprise  52.1s  flags=BVH_frame_dichiarati(6360)!=righe_lette(6255);1_frame_con_vel_ang>2000
+ok 6_carla_0_109_109  06_fear  42.0s  flags=-
+ok 6_carla_0_110_110  06_fear  40.7s  flags=BVH_frame_dichiarati(5160)!=righe_lette(4890);durata_bvh(40.7s)!=csv(43.0s);3_frame_con_vel_ang>2000
+ok 6_carla_0_117_117  07_disgust  33.0s  flags=-
+ok 6_carla_0_118_118  07_disgust  39.0s  flags=BVH_frame_dichiarati(4680)!=righe_lette(4676)
+ok 7_sophie_0_17_17  00_netural  72.0s  flags=-
+ok 7_sophie_0_20_20  00_netural  59.0s  flags=-
+ok 7_sophie_0_39_39  00_netural  56.0s  flags=-
+ok 7_sophie_0_42_42  00_netural  47.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_56_56  00_netural  40.8s  flags=BVH_frame_dichiarati(4920)!=righe_lette(4894)
+ok 7_sophie_0_59_59  00_netural  42.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_67_67  01_happiness  41.0s  flags=-
+ok 7_sophie_0_68_68  01_happiness  49.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_73_73  02_anger  44.0s  flags=-
+ok 7_sophie_0_74_74  02_anger  51.0s  flags=-
+ok 7_sophie_0_83_83  03_sadness  43.0s  flags=-
+ok 7_sophie_0_84_84  03_sadness  46.0s  flags=-
+ok 7_sophie_0_89_89  04_contempt  68.0s  flags=-
+ok 7_sophie_0_90_90  04_contempt  63.0s  flags=-
+ok 7_sophie_0_99_99  05_surprise  53.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_100_100  05_surprise  58.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_107_107  06_fear  39.0s  flags=-
+ok 7_sophie_0_108_108  06_fear  57.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_113_113  07_disgust  41.0s  flags=-
+ok 7_sophie_0_114_114  07_disgust  59.0s  flags=-
+ok 8_catherine_0_1_1  00_netural  58.6s  flags=BVH_frame_dichiarati(7051)!=righe_lette(7031);durata_textgrid(60.9s)!=csv(58.8s);durata_wav(60.9s)!=csv(58.8s);durata_json(61.0s)!=csv(58.8s);54_frame_con_vel_ang>2000
+ok 8_catherine_0_4_4  00_netural  60.0s  flags=83_frame_con_vel_ang>2000
+ok 8_catherine_0_28_28  00_netural  64.0s  flags=81_frame_con_vel_ang>2000
+ok 8_catherine_0_31_31  00_netural  62.0s  flags=120_frame_con_vel_ang>2000
+ok 8_catherine_0_45_45  00_netural  38.0s  flags=44_frame_con_vel_ang>2000
+ok 8_catherine_0_48_48  00_netural  42.4s  flags=BVH_frame_dichiarati(5160)!=righe_lette(5085);92_frame_con_vel_ang>2000
+ok 8_catherine_0_65_65  01_happiness  49.0s  flags=41_frame_con_vel_ang>2000
+ok 8_catherine_0_66_66  01_happiness  54.0s  flags=36_frame_con_vel_ang>2000
+ok 8_catherine_0_75_75  02_anger  26.0s  flags=52_frame_con_vel_ang>2000
+ok 8_catherine_0_76_76  02_anger  44.0s  flags=77_frame_con_vel_ang>2000
+ok 8_catherine_0_85_85  03_sadness  55.0s  flags=83_frame_con_vel_ang>2000
+ok 8_catherine_0_86_86  03_sadness  45.0s  flags=58_frame_con_vel_ang>2000
+ok 8_catherine_0_93_93  04_contempt  53.0s  flags=45_frame_con_vel_ang>2000
+ok 8_catherine_0_94_94  04_contempt  41.0s  flags=41_frame_con_vel_ang>2000
+ok 8_catherine_0_101_101  05_surprise  52.0s  flags=23_frame_con_vel_ang>2000
+ok 8_catherine_0_102_102  05_surprise  49.0s  flags=38_frame_con_vel_ang>2000
+ok 8_catherine_0_109_109  06_fear  44.0s  flags=25_frame_con_vel_ang>2000
+ok 8_catherine_0_110_110  06_fear  45.0s  flags=45_frame_con_vel_ang>2000
+ok 8_catherine_0_117_117  07_disgust  33.0s  flags=23_frame_con_vel_ang>2000
+ok 8_catherine_0_118_118  07_disgust  40.0s  flags=11_frame_con_vel_ang>2000
+ok 9_miranda_0_19_19  00_netural  68.0s  flags=-
+ok 9_miranda_0_21_21  00_netural  60.0s  flags=-
+ok 9_miranda_0_33_33  00_netural  61.0s  flags=-
+ok 9_miranda_0_35_35  00_netural  87.0s  flags=15_frame_con_vel_ang>2000
+ok 9_miranda_0_62_62  00_netural  65.0s  flags=13_frame_con_vel_ang>2000
+ok 9_miranda_0_64_64  00_netural  54.0s  flags=BVH_frame_dichiarati(6600)!=righe_lette(6481)
+ok 9_miranda_0_70_70  01_happiness  51.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_71_71  01_happiness  48.0s  flags=13_frame_con_vel_ang>2000
+ok 9_miranda_0_78_78  02_anger  46.0s  flags=-
+ok 9_miranda_0_79_79  02_anger  49.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_86_86  03_sadness  59.0s  flags=-
+ok 9_miranda_0_87_87  04_contempt  64.0s  flags=-
+ok 9_miranda_0_94_94  04_contempt  44.0s  flags=-
+ok 9_miranda_0_95_95  05_surprise  49.0s  flags=-
+ok 9_miranda_0_102_102  05_surprise  51.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_103_103  06_fear  88.0s  flags=-
+ok 9_miranda_0_114_114  07_disgust  56.0s  flags=-
+ok 9_miranda_0_115_115  07_disgust  65.0s  flags=-
+ok 11_nidal_0_9_9  00_netural  70.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_12_12  00_netural  106.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_32_32  00_netural  89.0s  flags=-
+ok 11_nidal_0_34_34  00_netural  70.0s  flags=-
+ok 11_nidal_0_54_54  00_netural  65.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_57_57  00_netural  71.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_68_68  01_happiness  68.0s  flags=-
+ok 11_nidal_0_69_69  01_happiness  78.0s  flags=-
+ok 11_nidal_0_76_76  02_anger  61.0s  flags=-
+ok 11_nidal_0_77_77  02_anger  58.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_84_84  03_sadness  71.0s  flags=-
+ok 11_nidal_0_85_85  03_sadness  88.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_92_92  04_contempt  75.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_93_93  04_contempt  72.0s  flags=-
+ok 11_nidal_0_100_100  05_surprise  94.0s  flags=-
+ok 11_nidal_0_101_101  05_surprise  92.0s  flags=-
+ok 11_nidal_0_108_108  06_fear  84.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_109_109  06_fear  62.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_116_116  07_disgust  109.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_117_117  07_disgust  51.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_23_23  00_netural  73.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_26_26  00_netural  76.0s  flags=24_frame_con_vel_ang>2000
+ok 21_ayana_0_42_42  00_netural  46.0s  flags=-
+ok 21_ayana_0_45_45  00_netural  43.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_62_62  00_netural  64.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_64_64  00_netural  55.5s  flags=BVH_frame_dichiarati(6840)!=righe_lette(6665);durata_bvh(55.5s)!=csv(57.0s);1_frame_con_vel_ang>2000
+ok 21_ayana_0_71_71  01_happiness  46.0s  flags=7_frame_con_vel_ang>2000
+ok 21_ayana_0_72_72  01_happiness  55.1s  flags=BVH_frame_dichiarati(6720)!=righe_lette(6617);7_frame_con_vel_ang>2000
+ok 21_ayana_0_79_79  02_anger  53.0s  flags=12_frame_con_vel_ang>2000
+ok 21_ayana_0_80_80  02_anger  67.8s  flags=BVH_frame_dichiarati(8160)!=righe_lette(8142);5_frame_con_vel_ang>2000
+ok 21_ayana_0_87_87  04_contempt  86.0s  flags=8_frame_con_vel_ang>2000
+ok 21_ayana_0_88_88  04_contempt  77.0s  flags=28_frame_con_vel_ang>2000
+ok 21_ayana_0_97_97  05_surprise  53.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_98_98  05_surprise  49.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_105_105  06_fear  48.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_106_106  06_fear  52.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_113_113  07_disgust  45.0s  flags=9_frame_con_vel_ang>2000
+ok 21_ayana_0_114_114  07_disgust  61.0s  flags=8_frame_con_vel_ang>2000
+ok 1_wayne_0_12_12  00_netural  68.0s  flags=-
+ok 1_wayne_0_15_15  00_netural  82.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_34_34  00_netural  52.0s  flags=8_frame_con_vel_ang>2000
+ok 1_wayne_0_37_37  00_netural  68.0s  flags=13_frame_con_vel_ang>2000
+ok 1_wayne_0_39_39  00_netural  62.0s  flags=12_frame_con_vel_ang>2000
+ok 1_wayne_0_42_42  00_netural  49.0s  flags=-
+ok 1_wayne_0_61_61  00_netural  63.0s  flags=-
+ok 1_wayne_0_64_64  00_netural  63.0s  flags=-
+ok 1_wayne_0_69_69  01_happiness  64.0s  flags=-
+ok 1_wayne_0_70_70  01_happiness  60.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_79_79  02_anger  52.0s  flags=5_frame_con_vel_ang>2000
+ok 1_wayne_0_80_80  02_anger  59.0s  flags=5_frame_con_vel_ang>2000
+ok 1_wayne_0_87_87  04_contempt  80.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_88_88  04_contempt  77.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_95_95  05_surprise  52.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_96_96  05_surprise  49.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_103_103  06_fear  69.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_104_104  06_fear  71.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_115_115  07_disgust  63.0s  flags=5_frame_con_vel_ang>2000
+ok 1_wayne_0_116_116  07_disgust  75.0s  flags=5_frame_con_vel_ang>2000
+ok 2_scott_0_17_17  00_netural  75.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_20_20  00_netural  68.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_34_34  00_netural  60.0s  flags=-
+ok 2_scott_0_37_37  00_netural  64.0s  flags=-
+ok 2_scott_0_56_56  00_netural  49.0s  flags=-
+ok 2_scott_0_59_59  00_netural  56.0s  flags=-
+ok 2_scott_0_69_69  01_happiness  51.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_70_70  01_happiness  61.0s  flags=4_frame_con_vel_ang>2000
+ok 2_scott_0_77_77  02_anger  56.0s  flags=-
+ok 2_scott_0_78_78  02_anger  34.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_85_85  03_sadness  29.0s  flags=-
+ok 2_scott_0_86_86  03_sadness  52.0s  flags=-
+ok 2_scott_0_89_89  04_contempt  58.0s  flags=-
+ok 2_scott_0_90_90  04_contempt  64.0s  flags=-
+ok 2_scott_0_99_99  05_surprise  47.0s  flags=-
+ok 2_scott_0_100_100  05_surprise  55.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_107_107  06_fear  41.0s  flags=-
+ok 2_scott_0_108_108  06_fear  47.0s  flags=-
+ok 2_scott_0_115_115  07_disgust  65.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_116_116  07_disgust  71.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_17_17  00_netural  87.0s  flags=5_frame_con_vel_ang>2000
+ok 3_solomon_0_20_20  00_netural  68.0s  flags=8_frame_con_vel_ang>2000
+ok 3_solomon_0_34_34  00_netural  86.0s  flags=12_frame_con_vel_ang>2000
+ok 3_solomon_0_37_37  00_netural  71.0s  flags=8_frame_con_vel_ang>2000
+ok 3_solomon_0_61_61  00_netural  69.0s  flags=6_frame_con_vel_ang>2000
+ok 3_solomon_0_64_64  00_netural  74.0s  flags=4_frame_con_vel_ang>2000
+ok 3_solomon_0_71_71  01_happiness  48.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_72_72  01_happiness  64.2s  flags=BVH_frame_dichiarati(7920)!=righe_lette(7702);durata_bvh(64.2s)!=csv(66.0s);3_frame_con_vel_ang>2000
+ok 3_solomon_0_79_79  02_anger  63.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_80_80  02_anger  73.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_89_89  04_contempt  68.0s  flags=-
+ok 3_solomon_0_90_90  04_contempt  75.0s  flags=-
+ok 3_solomon_0_97_97  05_surprise  65.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_98_98  05_surprise  50.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_105_105  06_fear  59.0s  flags=-
+ok 3_solomon_0_106_106  06_fear  57.0s  flags=-
+ok 3_solomon_0_111_111  07_disgust  69.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_112_112  07_disgust  63.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_12_12  00_netural  81.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_15_15  00_netural  96.0s  flags=4_frame_con_vel_ang>2000
+ok 4_lawrence_0_34_34  00_netural  67.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_37_37  00_netural  73.0s  flags=8_frame_con_vel_ang>2000
+ok 4_lawrence_0_56_56  00_netural  47.0s  flags=12_frame_con_vel_ang>2000
+ok 4_lawrence_0_59_59  00_netural  59.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_67_67  01_happiness  44.0s  flags=-
+ok 4_lawrence_0_68_68  01_happiness  54.0s  flags=-
+ok 4_lawrence_0_73_73  02_anger  46.0s  flags=-
+ok 4_lawrence_0_74_74  02_anger  51.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_83_83  03_sadness  75.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_84_84  03_sadness  67.0s  flags=4_frame_con_vel_ang>2000
+ok 4_lawrence_0_89_89  04_contempt  92.0s  flags=10_frame_con_vel_ang>2000
+ok 4_lawrence_0_90_90  04_contempt  90.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_99_99  05_surprise  72.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_100_100  05_surprise  81.0s  flags=8_frame_con_vel_ang>2000
+ok 4_lawrence_0_107_107  06_fear  56.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_108_108  06_fear  76.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_115_115  07_disgust  89.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_116_116  07_disgust  91.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_17_17  00_netural  64.0s  flags=-
+ok 6_carla_0_20_20  00_netural  57.0s  flags=-
+ok 6_carla_0_39_39  00_netural  59.0s  flags=-
+ok 6_carla_0_42_42  00_netural  44.0s  flags=-
+ok 6_carla_0_61_61  00_netural  59.0s  flags=-
+ok 6_carla_0_64_64  00_netural  58.5s  flags=BVH_frame_dichiarati(7080)!=righe_lette(7016)
+ok 6_carla_0_73_73  02_anger  42.0s  flags=-
+ok 6_carla_0_74_74  02_anger  49.0s  flags=-
+ok 6_carla_0_83_83  03_sadness  37.0s  flags=-
+ok 6_carla_0_84_84  03_sadness  43.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_87_87  04_contempt  63.0s  flags=-
+ok 6_carla_0_88_88  04_contempt  61.0s  flags=-
+ok 6_carla_0_97_97  05_surprise  47.0s  flags=-
+ok 6_carla_0_98_98  05_surprise  41.0s  flags=-
+ok 6_carla_0_105_105  06_fear  41.0s  flags=-
+ok 6_carla_0_106_106  06_fear  41.0s  flags=-
+ok 6_carla_0_113_113  07_disgust  38.0s  flags=-
+ok 6_carla_0_114_114  07_disgust  52.0s  flags=-
+ok 7_sophie_0_1_1  00_netural  58.0s  flags=-
+ok 7_sophie_0_4_4  00_netural  67.0s  flags=-
+ok 7_sophie_0_23_23  00_netural  68.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_26_26  00_netural  74.0s  flags=-
+ok 7_sophie_0_50_50  00_netural  67.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_53_53  00_netural  33.0s  flags=-
+ok 7_sophie_0_69_69  01_happiness  53.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_70_70  01_happiness  51.0s  flags=-
+ok 7_sophie_0_77_77  02_anger  46.0s  flags=-
+ok 7_sophie_0_78_78  02_anger  47.0s  flags=-
+ok 7_sophie_0_85_85  03_sadness  64.0s  flags=-
+ok 7_sophie_0_86_86  03_sadness  49.9s  flags=BVH_frame_dichiarati(6240)!=righe_lette(5993);durata_bvh(49.9s)!=csv(52.0s)
+ok 7_sophie_0_93_93  04_contempt  56.0s  flags=-
+ok 7_sophie_0_94_94  04_contempt  46.6s  flags=BVH_frame_dichiarati(5760)!=righe_lette(5590);durata_bvh(46.6s)!=csv(48.0s)
+ok 7_sophie_0_101_101  05_surprise  62.0s  flags=-
+ok 7_sophie_0_102_102  05_surprise  57.0s  flags=-
+ok 7_sophie_0_109_109  06_fear  51.0s  flags=-
+ok 7_sophie_0_110_110  06_fear  45.0s  flags=-
+ok 7_sophie_0_117_117  07_disgust  40.0s  flags=3_frame_con_vel_ang>2000
+ok 7_sophie_0_118_118  07_disgust  48.7s  flags=BVH_frame_dichiarati(6120)!=righe_lette(5850);durata_bvh(48.7s)!=csv(51.0s)
+ok 8_catherine_0_12_12  00_netural  68.0s  flags=77_frame_con_vel_ang>2000
+ok 8_catherine_0_15_15  00_netural  70.0s  flags=57_frame_con_vel_ang>2000
+ok 8_catherine_0_39_39  00_netural  58.0s  flags=65_frame_con_vel_ang>2000
+ok 8_catherine_0_42_42  00_netural  49.0s  flags=78_frame_con_vel_ang>2000
+ok 8_catherine_0_61_61  00_netural  52.0s  flags=74_frame_con_vel_ang>2000
+ok 8_catherine_0_64_64  00_netural  54.2s  flags=BVH_frame_dichiarati(6720)!=righe_lette(6509);durata_bvh(54.2s)!=csv(56.0s);75_frame_con_vel_ang>2000
+ok 8_catherine_0_71_71  01_happiness  42.0s  flags=66_frame_con_vel_ang>2000
+ok 8_catherine_0_72_72  01_happiness  41.8s  flags=BVH_frame_dichiarati(5040)!=righe_lette(5011);83_frame_con_vel_ang>2000
+ok 8_catherine_0_79_79  02_anger  47.0s  flags=73_frame_con_vel_ang>2000
+ok 8_catherine_0_80_80  02_anger  52.4s  flags=BVH_frame_dichiarati(6360)!=righe_lette(6291);74_frame_con_vel_ang>2000
+ok 8_catherine_0_87_87  04_contempt  60.0s  flags=124_frame_con_vel_ang>2000
+ok 8_catherine_0_88_88  04_contempt  61.0s  flags=60_frame_con_vel_ang>2000
+ok 8_catherine_0_97_97  05_surprise  42.0s  flags=38_frame_con_vel_ang>2000
+ok 8_catherine_0_98_98  05_surprise  40.0s  flags=43_frame_con_vel_ang>2000
+ok 8_catherine_0_103_103  06_fear  58.0s  flags=51_frame_con_vel_ang>2000
+ok 8_catherine_0_104_104  06_fear  56.0s  flags=53_frame_con_vel_ang>2000
+ok 8_catherine_0_115_115  07_disgust  59.0s  flags=50_frame_con_vel_ang>2000
+ok 8_catherine_0_116_116  07_disgust  65.0s  flags=85_frame_con_vel_ang>2000
+ok 9_miranda_0_23_23  00_netural  57.0s  flags=-
+ok 9_miranda_0_26_26  00_netural  66.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_42_42  00_netural  40.0s  flags=-
+ok 9_miranda_0_45_45  00_netural  38.0s  flags=17_frame_con_vel_ang>2000
+ok 9_miranda_0_57_57  00_netural  45.0s  flags=3_frame_con_vel_ang>2000
+ok 9_miranda_0_59_59  00_netural  39.0s  flags=-
+ok 9_miranda_0_66_66  01_happiness  51.0s  flags=-
+ok 9_miranda_0_67_67  01_happiness  42.0s  flags=8_frame_con_vel_ang>2000
+ok 9_miranda_0_72_72  01_happiness  53.0s  flags=3_frame_con_vel_ang>2000
+ok 9_miranda_0_73_73  02_anger  43.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_82_82  03_sadness  103.0s  flags=-
+ok 9_miranda_0_83_83  03_sadness  38.0s  flags=-
+ok 9_miranda_0_92_92  04_contempt  40.0s  flags=3_frame_con_vel_ang>2000
+ok 9_miranda_0_93_93  04_contempt  54.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_100_100  05_surprise  54.0s  flags=-
+ok 9_miranda_0_101_101  05_surprise  56.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_108_108  06_fear  54.0s  flags=-
+ok 9_miranda_0_109_109  06_fear  44.0s  flags=-
+ok 9_miranda_0_116_116  07_disgust  71.0s  flags=-
+ok 9_miranda_0_117_117  07_disgust  40.0s  flags=-
+ok 11_nidal_0_15_15  00_netural  117.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_18_18  00_netural  82.0s  flags=-
+ok 11_nidal_0_37_37  00_netural  74.0s  flags=-
+ok 11_nidal_0_40_40  00_netural  89.4s  flags=BVH_frame_dichiarati(10800)!=righe_lette(10734);4_frame_con_vel_ang>2000
+ok 11_nidal_0_59_59  00_netural  74.0s  flags=5_frame_con_vel_ang>2000
+ok 11_nidal_0_62_62  00_netural  83.0s  flags=6_frame_con_vel_ang>2000
+ok 11_nidal_0_72_72  01_happiness  71.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_73_73  02_anger  69.0s  flags=-
+ok 11_nidal_0_80_80  02_anger  82.0s  flags=-
+ok 11_nidal_0_81_81  03_sadness  70.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_88_88  04_contempt  91.0s  flags=-
+ok 11_nidal_0_89_89  04_contempt  89.0s  flags=-
+ok 11_nidal_0_96_96  05_surprise  70.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_97_97  05_surprise  66.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_102_102  05_surprise  80.0s  flags=-
+ok 11_nidal_0_103_103  06_fear  98.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_110_110  06_fear  67.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_111_111  07_disgust  94.0s  flags=-
+ok 21_ayana_0_14_14  00_netural  88.0s  flags=8_frame_con_vel_ang>2000
+ok 21_ayana_0_16_16  00_netural  90.2s  flags=BVH_frame_dichiarati(11160)!=righe_lette(10823);durata_bvh(90.2s)!=csv(93.0s);8_frame_con_vel_ang>2000
+ok 21_ayana_0_33_33  00_netural  67.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_35_35  00_netural  66.0s  flags=7_frame_con_vel_ang>2000
+ok 21_ayana_0_52_52  00_netural  44.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_54_54  00_netural  41.0s  flags=-
+ok 21_ayana_0_65_65  01_happiness  54.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_66_66  01_happiness  63.0s  flags=19_frame_con_vel_ang>2000
+ok 21_ayana_0_73_73  02_anger  51.0s  flags=10_frame_con_vel_ang>2000
+ok 21_ayana_0_74_74  02_anger  54.0s  flags=51_frame_con_vel_ang>2000
+ok 21_ayana_0_83_83  03_sadness  44.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_84_84  03_sadness  52.0s  flags=2_frame_con_vel_ang>2000
+ok 21_ayana_0_89_89  04_contempt  77.0s  flags=21_frame_con_vel_ang>2000
+ok 21_ayana_0_90_90  04_contempt  78.0s  flags=36_frame_con_vel_ang>2000
+ok 21_ayana_0_99_99  05_surprise  72.0s  flags=6_frame_con_vel_ang>2000
+ok 21_ayana_0_100_100  05_surprise  56.0s  flags=12_frame_con_vel_ang>2000
+ok 21_ayana_0_107_107  06_fear  46.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_108_108  06_fear  59.0s  flags=12_frame_con_vel_ang>2000
+ok 21_ayana_0_117_117  07_disgust  47.0s  flags=16_frame_con_vel_ang>2000
+ok 21_ayana_0_118_118  07_disgust  50.4s  flags=BVH_frame_dichiarati(6120)!=righe_lette(6050);4_frame_con_vel_ang>2000
+ok 1_wayne_0_6_6  00_netural  66.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_9_9  00_netural  62.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_23_23  00_netural  63.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_26_26  00_netural  101.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_45_45  00_netural  41.0s  flags=-
+ok 1_wayne_0_48_48  00_netural  53.7s  flags=BVH_frame_dichiarati(6480)!=righe_lette(6445)
+ok 1_wayne_0_56_56  00_netural  42.9s  flags=BVH_frame_dichiarati(5280)!=righe_lette(5152);durata_bvh(42.9s)!=csv(44.0s)
+ok 1_wayne_0_59_59  00_netural  47.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_67_67  01_happiness  51.0s  flags=-
+ok 1_wayne_0_68_68  01_happiness  58.0s  flags=8_frame_con_vel_ang>2000
+ok 1_wayne_0_73_73  02_anger  46.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_74_74  02_anger  57.0s  flags=7_frame_con_vel_ang>2000
+ok 1_wayne_0_81_81  03_sadness  80.0s  flags=-
+ok 1_wayne_0_82_82  03_sadness  73.0s  flags=-
+ok 1_wayne_0_91_91  04_contempt  51.0s  flags=6_frame_con_vel_ang>2000
+ok 1_wayne_0_92_92  04_contempt  51.0s  flags=-
+ok 1_wayne_0_99_99  05_surprise  55.0s  flags=6_frame_con_vel_ang>2000
+ok 1_wayne_0_100_100  05_surprise  57.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_107_107  06_fear  44.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_108_108  06_fear  56.0s  flags=-
+ok 1_wayne_0_113_113  07_disgust  41.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_114_114  07_disgust  56.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_6_6  00_netural  83.0s  flags=-
+ok 2_scott_0_9_9  00_netural  56.0s  flags=-
+ok 2_scott_0_28_28  00_netural  65.0s  flags=4_frame_con_vel_ang>2000
+ok 2_scott_0_31_31  00_netural  63.0s  flags=-
+ok 2_scott_0_50_50  00_netural  69.0s  flags=-
+ok 2_scott_0_53_53  00_netural  31.0s  flags=-
+ok 2_scott_0_67_67  01_happiness  46.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_68_68  01_happiness  59.0s  flags=5_frame_con_vel_ang>2000
+ok 2_scott_0_73_73  02_anger  59.0s  flags=-
+ok 2_scott_0_74_74  02_anger  65.0s  flags=-
+ok 2_scott_0_81_81  03_sadness  67.0s  flags=-
+ok 2_scott_0_82_82  03_sadness  66.0s  flags=-
+ok 2_scott_0_91_91  04_contempt  45.0s  flags=-
+ok 2_scott_0_92_92  04_contempt  39.0s  flags=-
+ok 2_scott_0_97_97  05_surprise  44.0s  flags=-
+ok 2_scott_0_98_98  05_surprise  43.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_105_105  06_fear  44.0s  flags=-
+ok 2_scott_0_106_106  06_fear  52.0s  flags=-
+ok 2_scott_0_111_111  07_disgust  60.0s  flags=6_frame_con_vel_ang>2000
+ok 2_scott_0_112_112  07_disgust  55.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_6_6  00_netural  82.0s  flags=8_frame_con_vel_ang>2000
+ok 3_solomon_0_9_9  00_netural  73.0s  flags=16_frame_con_vel_ang>2000
+ok 3_solomon_0_28_28  00_netural  76.0s  flags=6_frame_con_vel_ang>2000
+ok 3_solomon_0_31_31  00_netural  73.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_50_50  00_netural  80.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_53_53  00_netural  42.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_67_67  01_happiness  51.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_68_68  01_happiness  63.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_75_75  02_anger  35.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_76_76  02_anger  53.0s  flags=-
+ok 3_solomon_0_81_81  03_sadness  68.0s  flags=-
+ok 3_solomon_0_82_82  03_sadness  77.0s  flags=4_frame_con_vel_ang>2000
+ok 3_solomon_0_91_91  04_contempt  55.0s  flags=-
+ok 3_solomon_0_92_92  04_contempt  50.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_95_95  05_surprise  68.0s  flags=-
+ok 3_solomon_0_96_96  05_surprise  55.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_103_103  06_fear  76.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_104_104  06_fear  83.0s  flags=-
+ok 3_solomon_0_115_115  07_disgust  73.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_116_116  07_disgust  76.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_17_17  00_netural  92.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_20_20  00_netural  77.0s  flags=-
+ok 4_lawrence_0_39_39  00_netural  68.0s  flags=5_frame_con_vel_ang>2000
+ok 4_lawrence_0_42_42  00_netural  55.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_61_61  00_netural  76.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_64_64  00_netural  67.9s  flags=BVH_frame_dichiarati(8160)!=righe_lette(8153);2_frame_con_vel_ang>2000
+ok 4_lawrence_0_71_71  01_happiness  46.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_72_72  01_happiness  54.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_79_79  02_anger  54.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_80_80  02_anger  59.0s  flags=12_frame_con_vel_ang>2000
+ok 4_lawrence_0_87_87  04_contempt  92.0s  flags=6_frame_con_vel_ang>2000
+ok 4_lawrence_0_88_88  04_contempt  91.0s  flags=8_frame_con_vel_ang>2000
+ok 4_lawrence_0_95_95  05_surprise  65.0s  flags=21_frame_con_vel_ang>2000
+ok 4_lawrence_0_96_96  05_surprise  56.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_103_103  06_fear  82.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_104_104  06_fear  79.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_113_113  07_disgust  51.0s  flags=-
+ok 4_lawrence_0_114_114  07_disgust  77.0s  flags=14_frame_con_vel_ang>2000
+ok 6_carla_0_1_1  00_netural  60.0s  flags=-
+ok 6_carla_0_4_4  00_netural  71.0s  flags=-
+ok 6_carla_0_23_23  00_netural  62.0s  flags=-
+ok 6_carla_0_26_26  00_netural  69.0s  flags=4_frame_con_vel_ang>2000
+ok 6_carla_0_45_45  00_netural  35.0s  flags=durata_bvh(35.0s)!=csv(36.0s);durata_json(35.0s)!=csv(36.0s);4_frame_con_vel_ang>2000
+ok 6_carla_0_48_48  00_netural  45.7s  flags=BVH_frame_dichiarati(5520)!=righe_lette(5483);durata_bvh(45.7s)!=csv(47.0s)
+ok 6_carla_0_65_65  01_happiness  47.0s  flags=-
+ok 6_carla_0_66_66  01_happiness  53.0s  flags=4_frame_con_vel_ang>2000
+ok 6_carla_0_71_71  01_happiness  36.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_72_72  01_happiness  48.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_79_79  02_anger  52.0s  flags=-
+ok 6_carla_0_80_80  02_anger  53.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_89_89  04_contempt  70.0s  flags=5_frame_con_vel_ang>2000
+ok 6_carla_0_90_90  04_contempt  57.0s  flags=-
+ok 6_carla_0_99_99  05_surprise  49.0s  flags=3_frame_con_vel_ang>2000
+ok 6_carla_0_100_100  05_surprise  67.0s  flags=7_frame_con_vel_ang>2000
+ok 6_carla_0_107_107  06_fear  38.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_108_108  06_fear  46.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_115_115  07_disgust  62.0s  flags=-
+ok 6_carla_0_116_116  07_disgust  64.0s  flags=-
+ok 7_sophie_0_12_12  00_netural  62.0s  flags=-
+ok 7_sophie_0_15_15  00_netural  75.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_34_34  00_netural  53.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_37_37  00_netural  59.0s  flags=-
+ok 7_sophie_0_61_61  00_netural  62.0s  flags=-
+ok 7_sophie_0_64_64  00_netural  56.0s  flags=-
+ok 7_sophie_0_71_71  01_happiness  42.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_72_72  01_happiness  49.4s  flags=BVH_frame_dichiarati(6240)!=righe_lette(5933);durata_bvh(49.4s)!=csv(52.0s)
+ok 7_sophie_0_79_79  02_anger  51.0s  flags=-
+ok 7_sophie_0_80_80  02_anger  54.1s  flags=BVH_frame_dichiarati(6600)!=righe_lette(6488)
+ok 7_sophie_0_87_87  04_contempt  69.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_88_88  04_contempt  66.0s  flags=3_frame_con_vel_ang>2000
+ok 7_sophie_0_95_95  05_surprise  47.0s  flags=-
+ok 7_sophie_0_96_96  05_surprise  43.0s  flags=-
+ok 7_sophie_0_103_103  06_fear  63.0s  flags=-
+ok 7_sophie_0_104_104  06_fear  63.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_115_115  07_disgust  66.0s  flags=2_frame_con_vel_ang>2000
+ok 7_sophie_0_116_116  07_disgust  82.0s  flags=4_frame_con_vel_ang>2000
+ok 8_catherine_0_17_17  00_netural  64.0s  flags=38_frame_con_vel_ang>2000
+ok 8_catherine_0_20_20  00_netural  54.0s  flags=49_frame_con_vel_ang>2000
+ok 8_catherine_0_34_34  00_netural  54.0s  flags=68_frame_con_vel_ang>2000
+ok 8_catherine_0_37_37  00_netural  57.0s  flags=47_frame_con_vel_ang>2000
+ok 1_wayne_0_17_17  00_netural  67.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_20_20  00_netural  63.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_28_28  00_netural  72.0s  flags=-
+ok 1_wayne_0_31_31  00_netural  73.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_50_50  00_netural  66.0s  flags=-
+ok 1_wayne_0_53_53  00_netural  38.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_65_65  01_happiness  62.0s  flags=2_frame_con_vel_ang>2000
+ok 1_wayne_0_66_66  01_happiness  68.0s  flags=-
+ok 1_wayne_0_71_71  01_happiness  47.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_72_72  01_happiness  60.2s  flags=BVH_frame_dichiarati(7440)!=righe_lette(7226);durata_bvh(60.2s)!=csv(62.0s);6_frame_con_vel_ang>2000
+ok 1_wayne_0_77_77  02_anger  43.0s  flags=12_frame_con_vel_ang>2000
+ok 1_wayne_0_78_78  02_anger  46.0s  flags=9_frame_con_vel_ang>2000
+ok 1_wayne_0_85_85  03_sadness  79.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_86_86  03_sadness  70.0s  flags=-
+ok 1_wayne_0_93_93  04_contempt  35.0s  flags=1_frame_con_vel_ang>2000
+ok 1_wayne_0_94_94  04_contempt  68.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_101_101  05_surprise  60.0s  flags=3_frame_con_vel_ang>2000
+ok 1_wayne_0_102_102  05_surprise  58.0s  flags=4_frame_con_vel_ang>2000
+ok 1_wayne_0_109_109  06_fear  48.0s  flags=-
+ok 1_wayne_0_110_110  06_fear  45.0s  flags=-
+ok 1_wayne_0_117_117  07_disgust  41.0s  flags=5_frame_con_vel_ang>2000
+ok 1_wayne_0_118_118  07_disgust  43.2s  flags=BVH_frame_dichiarati(5640)!=righe_lette(5186);durata_bvh(43.2s)!=csv(47.0s);6_frame_con_vel_ang>2000
+ok 2_scott_0_12_12  00_netural  91.0s  flags=4_frame_con_vel_ang>2000
+ok 2_scott_0_15_15  00_netural  92.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_39_39  00_netural  64.0s  flags=-
+ok 2_scott_0_42_42  00_netural  39.0s  flags=-
+ok 2_scott_0_61_61  00_netural  62.0s  flags=-
+ok 2_scott_0_64_64  00_netural  61.0s  flags=-
+ok 2_scott_0_71_71  01_happiness  46.0s  flags=-
+ok 2_scott_0_72_72  01_happiness  53.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_79_79  02_anger  34.0s  flags=5_frame_con_vel_ang>2000
+ok 2_scott_0_80_80  02_anger  71.0s  flags=7_frame_con_vel_ang>2000
+ok 2_scott_0_87_87  04_contempt  78.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_88_88  04_contempt  72.0s  flags=1_frame_con_vel_ang>2000
+ok 2_scott_0_95_95  05_surprise  49.0s  flags=-
+ok 2_scott_0_96_96  05_surprise  41.0s  flags=2_frame_con_vel_ang>2000
+ok 2_scott_0_103_103  06_fear  57.0s  flags=4_frame_con_vel_ang>2000
+ok 2_scott_0_104_104  06_fear  60.0s  flags=3_frame_con_vel_ang>2000
+ok 2_scott_0_113_113  07_disgust  35.0s  flags=-
+ok 2_scott_0_114_114  07_disgust  53.0s  flags=-
+ok 3_solomon_0_1_1  00_netural  75.7s  flags=BVH_frame_dichiarati(9159)!=righe_lette(9079);27_frame_con_vel_ang>2000
+ok 3_solomon_0_4_4  00_netural  83.0s  flags=11_frame_con_vel_ang>2000
+ok 3_solomon_0_23_23  00_netural  74.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_26_26  00_netural  79.9s  flags=BVH_frame_dichiarati(9840)!=righe_lette(9584);durata_bvh(79.9s)!=csv(82.0s);7_frame_con_vel_ang>2000
+ok 3_solomon_0_45_45  00_netural  45.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_48_48  00_netural  56.0s  flags=5_frame_con_vel_ang>2000
+ok 3_solomon_0_65_65  01_happiness  70.0s  flags=-
+ok 3_solomon_0_66_66  01_happiness  66.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_73_73  02_anger  54.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_74_74  02_anger  62.0s  flags=-
+ok 3_solomon_0_83_83  03_sadness  49.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_84_84  03_sadness  50.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_87_87  04_contempt  84.0s  flags=2_frame_con_vel_ang>2000
+ok 3_solomon_0_88_88  04_contempt  81.0s  flags=3_frame_con_vel_ang>2000
+ok 3_solomon_0_99_99  05_surprise  61.0s  flags=-
+ok 3_solomon_0_100_100  05_surprise  65.0s  flags=7_frame_con_vel_ang>2000
+ok 3_solomon_0_107_107  06_fear  49.0s  flags=-
+ok 3_solomon_0_108_108  06_fear  69.0s  flags=-
+ok 3_solomon_0_113_113  07_disgust  41.0s  flags=1_frame_con_vel_ang>2000
+ok 3_solomon_0_114_114  07_disgust  61.0s  flags=7_frame_con_vel_ang>2000
+ok 4_lawrence_0_1_1  00_netural  73.6s  flags=BVH_frame_dichiarati(8657)!=righe_lette(8836);durata_bvh(73.6s)!=csv(72.1s);durata_textgrid(74.2s)!=csv(72.1s);durata_wav(74.2s)!=csv(72.1s);durata_json(74.2s)!=csv(72.1s);1_frame_con_vel_ang>2000
+ok 4_lawrence_0_4_4  00_netural  91.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_23_23  00_netural  50.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_26_26  00_netural  88.0s  flags=9_frame_con_vel_ang>2000
+ok 4_lawrence_0_45_45  00_netural  47.0s  flags=1_frame_con_vel_ang>2000
+ok 4_lawrence_0_48_48  00_netural  60.9s  flags=BVH_frame_dichiarati(7320)!=righe_lette(7308);2_frame_con_vel_ang>2000
+ok 4_lawrence_0_65_65  01_happiness  53.0s  flags=-
+ok 4_lawrence_0_66_66  01_happiness  61.0s  flags=3_frame_con_vel_ang>2000
+ok 4_lawrence_0_75_75  02_anger  28.0s  flags=-
+ok 4_lawrence_0_76_76  02_anger  45.0s  flags=7_frame_con_vel_ang>2000
+ok 4_lawrence_0_81_81  03_sadness  96.0s  flags=-
+ok 4_lawrence_0_82_82  03_sadness  102.0s  flags=-
+ok 4_lawrence_0_91_91  04_contempt  62.0s  flags=4_frame_con_vel_ang>2000
+ok 4_lawrence_0_92_92  04_contempt  58.0s  flags=8_frame_con_vel_ang>2000
+ok 4_lawrence_0_97_97  05_surprise  62.0s  flags=-
+ok 4_lawrence_0_98_98  05_surprise  59.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_105_105  06_fear  64.0s  flags=2_frame_con_vel_ang>2000
+ok 4_lawrence_0_106_106  06_fear  62.0s  flags=-
+ok 4_lawrence_0_111_111  07_disgust  85.0s  flags=5_frame_con_vel_ang>2000
+ok 4_lawrence_0_112_112  07_disgust  73.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_6_6  00_netural  73.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_9_9  00_netural  61.0s  flags=-
+ok 6_carla_0_28_28  00_netural  63.0s  flags=-
+ok 6_carla_0_31_31  00_netural  58.0s  flags=-
+ok 6_carla_0_50_50  00_netural  58.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_53_53  00_netural  32.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_67_67  01_happiness  39.0s  flags=-
+ok 6_carla_0_68_68  01_happiness  50.0s  flags=-
+ok 6_carla_0_75_75  02_anger  28.0s  flags=-
+ok 6_carla_0_76_76  02_anger  43.0s  flags=2_frame_con_vel_ang>2000
+ok 6_carla_0_81_81  03_sadness  54.0s  flags=-
+ok 6_carla_0_82_82  03_sadness  58.0s  flags=-
+ok 6_carla_0_91_91  04_contempt  44.0s  flags=-
+ok 6_carla_0_92_92  04_contempt  37.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_95_95  05_surprise  48.0s  flags=-
+ok 6_carla_0_96_96  05_surprise  44.0s  flags=-
+ok 6_carla_0_103_103  06_fear  55.0s  flags=-
+ok 6_carla_0_104_104  06_fear  60.0s  flags=-
+ok 6_carla_0_111_111  07_disgust  54.0s  flags=1_frame_con_vel_ang>2000
+ok 6_carla_0_112_112  07_disgust  53.0s  flags=4_frame_con_vel_ang>2000
+ok 7_sophie_0_6_6  00_netural  65.0s  flags=-
+ok 7_sophie_0_9_9  00_netural  49.0s  flags=-
+ok 7_sophie_0_28_28  00_netural  67.0s  flags=5_frame_con_vel_ang>2000
+ok 7_sophie_0_31_31  00_netural  64.0s  flags=-
+ok 7_sophie_0_45_45  00_netural  42.0s  flags=-
+ok 7_sophie_0_48_48  00_netural  43.0s  flags=BVH_frame_dichiarati(5280)!=righe_lette(5157);durata_bvh(43.0s)!=csv(44.0s)
+ok 7_sophie_0_65_65  01_happiness  50.0s  flags=-
+ok 7_sophie_0_66_66  01_happiness  64.0s  flags=-
+ok 7_sophie_0_75_75  02_anger  26.0s  flags=-
+ok 7_sophie_0_76_76  02_anger  45.0s  flags=-
+ok 7_sophie_0_81_81  03_sadness  60.0s  flags=-
+ok 7_sophie_0_82_82  03_sadness  69.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_91_91  04_contempt  45.0s  flags=-
+ok 7_sophie_0_92_92  04_contempt  46.0s  flags=-
+ok 7_sophie_0_97_97  05_surprise  47.0s  flags=-
+ok 7_sophie_0_98_98  05_surprise  47.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_105_105  06_fear  43.0s  flags=-
+ok 7_sophie_0_106_106  06_fear  44.0s  flags=-
+ok 7_sophie_0_111_111  07_disgust  64.0s  flags=1_frame_con_vel_ang>2000
+ok 7_sophie_0_112_112  07_disgust  54.0s  flags=1_frame_con_vel_ang>2000
+ok 8_catherine_0_6_6  00_netural  61.0s  flags=85_frame_con_vel_ang>2000
+ok 8_catherine_0_9_9  00_netural  54.0s  flags=68_frame_con_vel_ang>2000
+ok 8_catherine_0_23_23  00_netural  57.0s  flags=67_frame_con_vel_ang>2000
+ok 8_catherine_0_26_26  00_netural  84.0s  flags=85_frame_con_vel_ang>2000
+ok 8_catherine_0_50_50  00_netural  58.0s  flags=95_frame_con_vel_ang>2000
+ok 8_catherine_0_53_53  00_netural  29.0s  flags=74_frame_con_vel_ang>2000
+ok 8_catherine_0_69_69  01_happiness  50.0s  flags=88_frame_con_vel_ang>2000
+ok 8_catherine_0_70_70  01_happiness  45.0s  flags=64_frame_con_vel_ang>2000
+ok 8_catherine_0_77_77  02_anger  36.0s  flags=41_frame_con_vel_ang>2000
+ok 8_catherine_0_78_78  02_anger  43.0s  flags=87_frame_con_vel_ang>2000
+ok 8_catherine_0_81_81  03_sadness  48.0s  flags=106_frame_con_vel_ang>2000
+ok 8_catherine_0_82_82  03_sadness  51.0s  flags=64_frame_con_vel_ang>2000
+ok 8_catherine_0_91_91  04_contempt  43.0s  flags=116_frame_con_vel_ang>2000
+ok 8_catherine_0_92_92  04_contempt  39.0s  flags=49_frame_con_vel_ang>2000
+ok 8_catherine_0_95_95  05_surprise  46.0s  flags=87_frame_con_vel_ang>2000
+ok 8_catherine_0_96_96  05_surprise  41.0s  flags=64_frame_con_vel_ang>2000
+ok 8_catherine_0_105_105  06_fear  42.0s  flags=39_frame_con_vel_ang>2000
+ok 8_catherine_0_106_106  06_fear  37.0s  flags=70_frame_con_vel_ang>2000
+ok 8_catherine_0_111_111  07_disgust  57.0s  flags=85_frame_con_vel_ang>2000
+ok 8_catherine_0_112_112  07_disgust  48.0s  flags=23_frame_con_vel_ang>2000
+ok 9_miranda_0_14_14  00_netural  71.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_16_16  00_netural  69.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_38_38  00_netural  61.0s  flags=14_frame_con_vel_ang>2000
+ok 9_miranda_0_40_40  00_netural  55.0s  flags=-
+ok 9_miranda_0_52_52  00_netural  39.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_54_54  00_netural  40.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_1_1  01_happiness  55.1s  flags=BVH_frame_dichiarati(6840)!=righe_lette(6608);durata_bvh(55.1s)!=csv(53.0s);durata_textgrid(55.7s)!=csv(53.0s);durata_wav(55.7s)!=csv(53.0s);durata_json(57.0s)!=csv(53.0s);1_frame_con_vel_ang>2000
+ok 9_miranda_0_65_65  01_happiness  47.0s  flags=-
+ok 9_miranda_0_74_74  02_anger  52.0s  flags=-
+ok 9_miranda_0_75_75  02_anger  30.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_80_80  02_anger  57.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_81_81  03_sadness  52.0s  flags=-
+ok 9_miranda_0_88_88  04_contempt  64.0s  flags=-
+ok 9_miranda_0_89_89  04_contempt  60.0s  flags=-
+ok 9_miranda_0_98_98  05_surprise  48.0s  flags=-
+ok 9_miranda_0_99_99  05_surprise  59.0s  flags=-
+ok 9_miranda_0_106_106  06_fear  44.0s  flags=-
+ok 9_miranda_0_107_107  06_fear  39.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_110_110  06_fear  43.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_111_111  07_disgust  59.0s  flags=-
+ok 11_nidal_0_4_4  00_netural  85.0s  flags=-
+ok 11_nidal_0_7_7  00_netural  92.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_26_26  00_netural  97.0s  flags=-
+ok 11_nidal_0_29_29  00_netural  91.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_48_48  00_netural  68.5s  flags=BVH_frame_dichiarati(8280)!=righe_lette(8220);4_frame_con_vel_ang>2000
+ok 11_nidal_0_51_51  00_netural  59.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_66_66  01_happiness  85.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_67_67  01_happiness  59.0s  flags=-
+ok 11_nidal_0_74_74  02_anger  78.0s  flags=-
+ok 11_nidal_0_75_75  02_anger  46.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_82_82  03_sadness  82.0s  flags=-
+ok 11_nidal_0_83_83  03_sadness  58.0s  flags=-
+ok 11_nidal_0_90_90  04_contempt  101.0s  flags=-
+ok 11_nidal_0_91_91  04_contempt  70.0s  flags=4_frame_con_vel_ang>2000
+ok 11_nidal_0_98_98  05_surprise  67.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_99_99  05_surprise  78.0s  flags=-
+ok 11_nidal_0_106_106  06_fear  64.0s  flags=-
+ok 11_nidal_0_107_107  06_fear  66.0s  flags=4_frame_con_vel_ang>2000
+ok 11_nidal_0_114_114  07_disgust  57.0s  flags=-
+ok 11_nidal_0_115_115  07_disgust  98.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_19_19  00_netural  88.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_21_21  00_netural  75.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_38_38  00_netural  59.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_40_40  00_netural  64.7s  flags=BVH_frame_dichiarati(7800)!=righe_lette(7768);3_frame_con_vel_ang>2000
+ok 21_ayana_0_57_57  00_netural  51.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_59_59  00_netural  43.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_69_69  01_happiness  58.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_70_70  01_happiness  56.0s  flags=6_frame_con_vel_ang>2000
+ok 21_ayana_0_77_77  02_anger  44.0s  flags=13_frame_con_vel_ang>2000
+ok 21_ayana_0_78_78  02_anger  49.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_85_85  03_sadness  75.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_86_86  03_sadness  66.0s  flags=BVH_frame_dichiarati(7920)!=righe_lette(7916);3_frame_con_vel_ang>2000
+ok 21_ayana_0_93_93  04_contempt  62.0s  flags=56_frame_con_vel_ang>2000
+ok 21_ayana_0_94_94  04_contempt  52.9s  flags=BVH_frame_dichiarati(6360)!=righe_lette(6346);15_frame_con_vel_ang>2000
+ok 21_ayana_0_101_101  05_surprise  65.0s  flags=-
+ok 21_ayana_0_102_102  05_surprise  58.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_109_109  06_fear  51.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_110_110  06_fear  49.9s  flags=BVH_frame_dichiarati(6000)!=righe_lette(5993);3_frame_con_vel_ang>2000
+ok 21_ayana_0_115_115  07_disgust  79.0s  flags=7_frame_con_vel_ang>2000
+ok 21_ayana_0_116_116  07_disgust  69.0s  flags=14_frame_con_vel_ang>2000
+ok 8_catherine_0_56_56  00_netural  35.0s  flags=84_frame_con_vel_ang>2000
+ok 8_catherine_0_59_59  00_netural  42.0s  flags=85_frame_con_vel_ang>2000
+ok 8_catherine_0_67_67  01_happiness  36.0s  flags=75_frame_con_vel_ang>2000
+ok 8_catherine_0_68_68  01_happiness  44.0s  flags=61_frame_con_vel_ang>2000
+ok 8_catherine_0_73_73  02_anger  38.0s  flags=39_frame_con_vel_ang>2000
+ok 8_catherine_0_74_74  02_anger  51.0s  flags=80_frame_con_vel_ang>2000
+ok 8_catherine_0_83_83  03_sadness  34.0s  flags=64_frame_con_vel_ang>2000
+ok 8_catherine_0_84_84  03_sadness  39.0s  flags=40_frame_con_vel_ang>2000
+ok 8_catherine_0_89_89  04_contempt  55.0s  flags=89_frame_con_vel_ang>2000
+ok 8_catherine_0_90_90  04_contempt  59.0s  flags=197_frame_con_vel_ang>2000
+ok 8_catherine_0_99_99  05_surprise  46.0s  flags=47_frame_con_vel_ang>2000
+ok 8_catherine_0_100_100  05_surprise  51.0s  flags=80_frame_con_vel_ang>2000
+ok 8_catherine_0_107_107  06_fear  38.0s  flags=31_frame_con_vel_ang>2000
+ok 8_catherine_0_108_108  06_fear  48.0s  flags=61_frame_con_vel_ang>2000
+ok 8_catherine_0_113_113  07_disgust  34.0s  flags=17_frame_con_vel_ang>2000
+ok 8_catherine_0_114_114  07_disgust  50.0s  flags=45_frame_con_vel_ang>2000
+ok 9_miranda_0_9_9  00_netural  53.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_11_11  00_netural  54.0s  flags=3_frame_con_vel_ang>2000
+ok 9_miranda_0_28_28  00_netural  60.0s  flags=-
+ok 9_miranda_0_31_31  00_netural  64.0s  flags=7_frame_con_vel_ang>2000
+ok 9_miranda_0_47_47  00_netural  56.0s  flags=-
+ok 9_miranda_0_50_50  00_netural  57.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_68_68  01_happiness  51.0s  flags=9_frame_con_vel_ang>2000
+ok 9_miranda_0_69_69  01_happiness  51.0s  flags=-
+ok 9_miranda_0_76_76  02_anger  45.0s  flags=-
+ok 9_miranda_0_77_77  02_anger  41.0s  flags=-
+ok 9_miranda_0_84_84  03_sadness  42.0s  flags=1_frame_con_vel_ang>2000
+ok 9_miranda_0_85_85  03_sadness  66.0s  flags=-
+ok 9_miranda_0_90_90  04_contempt  59.0s  flags=-
+ok 9_miranda_0_91_91  04_contempt  45.0s  flags=5_frame_con_vel_ang>2000
+ok 9_miranda_0_96_96  05_surprise  42.0s  flags=-
+ok 9_miranda_0_97_97  05_surprise  46.0s  flags=2_frame_con_vel_ang>2000
+ok 9_miranda_0_104_104  06_fear  58.0s  flags=-
+ok 9_miranda_0_105_105  06_fear  54.0s  flags=-
+ok 9_miranda_0_112_112  07_disgust  52.0s  flags=-
+ok 9_miranda_0_113_113  07_disgust  35.0s  flags=-
+ok 9_miranda_0_118_118  07_disgust  42.6s  flags=BVH_frame_dichiarati(5280)!=righe_lette(5109);durata_bvh(42.6s)!=csv(44.0s);2_frame_con_vel_ang>2000
+ok 11_nidal_0_1_1  00_netural  71.3s  flags=durata_textgrid(73.1s)!=csv(71.3s);durata_wav(73.1s)!=csv(71.3s);durata_json(73.2s)!=csv(71.3s)
+ok 11_nidal_0_20_20  00_netural  80.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_23_23  00_netural  78.0s  flags=3_frame_con_vel_ang>2000
+ok 11_nidal_0_43_43  00_netural  86.0s  flags=11_frame_con_vel_ang>2000
+ok 11_nidal_0_46_46  00_netural  85.0s  flags=17_frame_con_vel_ang>2000
+ok 11_nidal_0_118_118  00_netural  53.5s  flags=BVH_frame_dichiarati(6466)!=righe_lette(6426);2_frame_con_vel_ang>2000
+ok 11_nidal_0_65_65  01_happiness  82.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_70_70  01_happiness  77.0s  flags=-
+ok 11_nidal_0_71_71  01_happiness  52.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_78_78  02_anger  75.0s  flags=-
+ok 11_nidal_0_79_79  02_anger  72.0s  flags=-
+ok 11_nidal_0_86_86  03_sadness  80.0s  flags=2_frame_con_vel_ang>2000
+ok 11_nidal_0_87_87  04_contempt  104.0s  flags=-
+ok 11_nidal_0_94_94  04_contempt  70.8s  flags=BVH_frame_dichiarati(8520)!=righe_lette(8496)
+ok 11_nidal_0_95_95  05_surprise  72.0s  flags=1_frame_con_vel_ang>2000
+ok 11_nidal_0_104_104  06_fear  98.0s  flags=-
+ok 11_nidal_0_105_105  06_fear  84.0s  flags=-
+ok 11_nidal_0_112_112  07_disgust  82.0s  flags=-
+ok 11_nidal_0_113_113  07_disgust  69.0s  flags=-
+ok 21_ayana_0_9_9  00_netural  69.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_11_11  00_netural  70.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_28_28  00_netural  64.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_31_31  00_netural  101.0s  flags=9_frame_con_vel_ang>2000
+ok 21_ayana_0_47_47  00_netural  52.0s  flags=2_frame_con_vel_ang>2000
+ok 21_ayana_0_50_50  00_netural  64.0s  flags=7_frame_con_vel_ang>2000
+ok 21_ayana_0_67_67  01_happiness  47.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_68_68  01_happiness  54.0s  flags=2_frame_con_vel_ang>2000
+ok 21_ayana_0_75_75  02_anger  31.0s  flags=2_frame_con_vel_ang>2000
+ok 21_ayana_0_76_76  02_anger  47.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_81_81  03_sadness  64.0s  flags=1_frame_con_vel_ang>2000
+ok 21_ayana_0_82_82  03_sadness  71.0s  flags=3_frame_con_vel_ang>2000
+ok 21_ayana_0_91_91  04_contempt  52.0s  flags=19_frame_con_vel_ang>2000
+ok 21_ayana_0_92_92  04_contempt  50.0s  flags=11_frame_con_vel_ang>2000
+ok 21_ayana_0_95_95  05_surprise  65.0s  flags=9_frame_con_vel_ang>2000
+ok 21_ayana_0_96_96  05_surprise  48.0s  flags=2_frame_con_vel_ang>2000
+ok 21_ayana_0_103_103  06_fear  74.0s  flags=4_frame_con_vel_ang>2000
+ok 21_ayana_0_104_104  06_fear  68.0s  flags=5_frame_con_vel_ang>2000
+ok 21_ayana_0_111_111  07_disgust  66.0s  flags=9_frame_con_vel_ang>2000
+ok 21_ayana_0_112_112  07_disgust  63.0s  flags=11_frame_con_vel_ang>2000
+speaker 1 (wayne): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 2 (scott): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 3 (solomon): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 4 (lawrence): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 6 (carla): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 7 (sophie): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 8 (catherine): sequenze di parlato 118, per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+speaker 9 (miranda): sequenze di parlato 111, per emozione {'neutral': 56, 'happiness': 9, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 79
+speaker 11 (nidal): sequenze di parlato 118, per emozione {'neutral': 65, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 7}, scelte 77
+speaker 21 (ayana): sequenze di parlato 110, per emozione {'neutral': 56, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}, scelte 78
+
+REPORT BEAT preprocessing (multi-speaker)
+python 3.9.13, numpy 2.0.2
+velocita' su un passo di 4 fotogrammi; posizione di bacino e gambe nel mondo, degli altri gruppi nel sistema del bacino
+speaker elaborati: [1, 2, 3, 4, 6, 7, 8, 9, 11, 21]
+sequenze elaborate: 780
+  speaker 1 (wayne): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 2 (scott): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 3 (solomon): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 4 (lawrence): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 6 (carla): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 7 (sophie): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 8 (catherine): sequenze disponibili per emozione {'neutral': 64, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 9 (miranda): sequenze disponibili per emozione {'neutral': 56, 'happiness': 9, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+  speaker 11 (nidal): sequenze disponibili per emozione {'neutral': 65, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 7}
+  speaker 21 (ayana): sequenze disponibili per emozione {'neutral': 56, 'happiness': 8, 'anger': 8, 'sadness': 6, 'contempt': 8, 'surprise': 8, 'fear': 8, 'disgust': 8}
+sequenze con segnalazioni: 517
+  speaker 1 seq 1 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 1 seq 6 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 1 seq 9 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 1 seq 15 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 1 seq 17 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 1 seq 20 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 1 seq 23 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 1 seq 26 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 1 seq 31 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 1 seq 34 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 1 seq 37 (00_netural): 13_frame_con_vel_ang>2000
+  speaker 1 seq 39 (00_netural): 12_frame_con_vel_ang>2000
+  speaker 1 seq 48 (00_netural): BVH_frame_dichiarati(6480)!=righe_lette(6445)
+  speaker 1 seq 53 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 1 seq 56 (00_netural): BVH_frame_dichiarati(5280)!=righe_lette(5152);durata_bvh(42.9s)!=csv(44.0s)
+  speaker 1 seq 59 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 1 seq 65 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 1 seq 68 (01_happiness): 8_frame_con_vel_ang>2000
+  speaker 1 seq 70 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 1 seq 71 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 1 seq 72 (01_happiness): BVH_frame_dichiarati(7440)!=righe_lette(7226);durata_bvh(60.2s)!=csv(62.0s);6_frame_con_vel_ang>2000
+  speaker 1 seq 73 (02_anger): 4_frame_con_vel_ang>2000
+  speaker 1 seq 74 (02_anger): 7_frame_con_vel_ang>2000
+  speaker 1 seq 75 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 1 seq 76 (02_anger): 5_frame_con_vel_ang>2000
+  speaker 1 seq 77 (02_anger): 12_frame_con_vel_ang>2000
+  speaker 1 seq 78 (02_anger): 9_frame_con_vel_ang>2000
+  speaker 1 seq 79 (02_anger): 5_frame_con_vel_ang>2000
+  speaker 1 seq 80 (02_anger): 5_frame_con_vel_ang>2000
+  speaker 1 seq 83 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 1 seq 84 (03_sadness): 3_frame_con_vel_ang>2000
+  speaker 1 seq 85 (03_sadness): 4_frame_con_vel_ang>2000
+  speaker 1 seq 87 (04_contempt): 4_frame_con_vel_ang>2000
+  speaker 1 seq 88 (04_contempt): 4_frame_con_vel_ang>2000
+  speaker 1 seq 89 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 1 seq 90 (04_contempt): 2_frame_con_vel_ang>2000
+  speaker 1 seq 91 (04_contempt): 6_frame_con_vel_ang>2000
+  speaker 1 seq 93 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 1 seq 94 (04_contempt): 3_frame_con_vel_ang>2000
+  speaker 1 seq 95 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 1 seq 96 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 1 seq 97 (05_surprise): 9_frame_con_vel_ang>2000
+  speaker 1 seq 98 (05_surprise): 3_frame_con_vel_ang>2000
+  speaker 1 seq 99 (05_surprise): 6_frame_con_vel_ang>2000
+  speaker 1 seq 100 (05_surprise): 4_frame_con_vel_ang>2000
+  speaker 1 seq 101 (05_surprise): 3_frame_con_vel_ang>2000
+  speaker 1 seq 102 (05_surprise): 4_frame_con_vel_ang>2000
+  speaker 1 seq 103 (06_fear): 2_frame_con_vel_ang>2000
+  speaker 1 seq 104 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 1 seq 105 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 1 seq 106 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 1 seq 107 (06_fear): 2_frame_con_vel_ang>2000
+  speaker 1 seq 111 (07_disgust): 6_frame_con_vel_ang>2000
+  speaker 1 seq 112 (07_disgust): 3_frame_con_vel_ang>2000
+  speaker 1 seq 113 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 1 seq 114 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 1 seq 115 (07_disgust): 5_frame_con_vel_ang>2000
+  speaker 1 seq 116 (07_disgust): 5_frame_con_vel_ang>2000
+  speaker 1 seq 117 (07_disgust): 5_frame_con_vel_ang>2000
+  speaker 1 seq 118 (07_disgust): BVH_frame_dichiarati(5640)!=righe_lette(5186);durata_bvh(43.2s)!=csv(47.0s);6_frame_con_vel_ang>2000
+  speaker 2 seq 1 (00_netural): BVH_frame_dichiarati(7669)!=righe_lette(7649)
+  speaker 2 seq 4 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 2 seq 12 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 2 seq 15 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 2 seq 17 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 2 seq 20 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 2 seq 23 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 2 seq 28 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 2 seq 48 (00_netural): BVH_frame_dichiarati(6600)!=righe_lette(6533)
+  speaker 2 seq 65 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 2 seq 66 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 2 seq 67 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 2 seq 68 (01_happiness): 5_frame_con_vel_ang>2000
+  speaker 2 seq 69 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 2 seq 70 (01_happiness): 4_frame_con_vel_ang>2000
+  speaker 2 seq 72 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 2 seq 78 (02_anger): 3_frame_con_vel_ang>2000
+  speaker 2 seq 79 (02_anger): 5_frame_con_vel_ang>2000
+  speaker 2 seq 80 (02_anger): 7_frame_con_vel_ang>2000
+  speaker 2 seq 83 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 2 seq 84 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 2 seq 87 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 2 seq 88 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 2 seq 94 (04_contempt): BVH_frame_dichiarati(4680)!=righe_lette(4582)
+  speaker 2 seq 96 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 2 seq 98 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 2 seq 100 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 2 seq 101 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 2 seq 102 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 2 seq 103 (06_fear): 4_frame_con_vel_ang>2000
+  speaker 2 seq 104 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 2 seq 109 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 2 seq 110 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 2 seq 111 (07_disgust): 6_frame_con_vel_ang>2000
+  speaker 2 seq 112 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 2 seq 115 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 2 seq 116 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 2 seq 117 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 2 seq 118 (07_disgust): 3_frame_con_vel_ang>2000
+  speaker 3 seq 1 (00_netural): BVH_frame_dichiarati(9159)!=righe_lette(9079);27_frame_con_vel_ang>2000
+  speaker 3 seq 4 (00_netural): 11_frame_con_vel_ang>2000
+  speaker 3 seq 6 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 3 seq 9 (00_netural): 16_frame_con_vel_ang>2000
+  speaker 3 seq 12 (00_netural): 6_frame_con_vel_ang>2000
+  speaker 3 seq 15 (00_netural): 13_frame_con_vel_ang>2000
+  speaker 3 seq 17 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 3 seq 20 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 3 seq 23 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 3 seq 26 (00_netural): BVH_frame_dichiarati(9840)!=righe_lette(9584);durata_bvh(79.9s)!=csv(82.0s);7_frame_con_vel_ang>2000
+  speaker 3 seq 28 (00_netural): 6_frame_con_vel_ang>2000
+  speaker 3 seq 31 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 3 seq 34 (00_netural): 12_frame_con_vel_ang>2000
+  speaker 3 seq 37 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 3 seq 42 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 3 seq 45 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 3 seq 48 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 3 seq 50 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 3 seq 53 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 3 seq 56 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 3 seq 59 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 3 seq 61 (00_netural): 6_frame_con_vel_ang>2000
+  speaker 3 seq 64 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 3 seq 66 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 3 seq 67 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 3 seq 68 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 3 seq 69 (01_happiness): 5_frame_con_vel_ang>2000
+  speaker 3 seq 70 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 3 seq 71 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 3 seq 72 (01_happiness): BVH_frame_dichiarati(7920)!=righe_lette(7702);durata_bvh(64.2s)!=csv(66.0s);3_frame_con_vel_ang>2000
+  speaker 3 seq 73 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 3 seq 75 (02_anger): 3_frame_con_vel_ang>2000
+  speaker 3 seq 77 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 3 seq 78 (02_anger): 7_frame_con_vel_ang>2000
+  speaker 3 seq 79 (02_anger): 3_frame_con_vel_ang>2000
+  speaker 3 seq 80 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 3 seq 82 (03_sadness): 4_frame_con_vel_ang>2000
+  speaker 3 seq 83 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 3 seq 84 (03_sadness): 3_frame_con_vel_ang>2000
+  speaker 3 seq 85 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 3 seq 86 (03_sadness): BVH_frame_dichiarati(7680)!=righe_lette(7675)
+  speaker 3 seq 87 (04_contempt): 2_frame_con_vel_ang>2000
+  speaker 3 seq 88 (04_contempt): 3_frame_con_vel_ang>2000
+  speaker 3 seq 92 (04_contempt): 2_frame_con_vel_ang>2000
+  speaker 3 seq 93 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 3 seq 96 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 3 seq 97 (05_surprise): 3_frame_con_vel_ang>2000
+  speaker 3 seq 98 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 3 seq 100 (05_surprise): 7_frame_con_vel_ang>2000
+  speaker 3 seq 101 (05_surprise): 6_frame_con_vel_ang>2000
+  speaker 3 seq 102 (05_surprise): 4_frame_con_vel_ang>2000
+  speaker 3 seq 103 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 3 seq 109 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 3 seq 111 (07_disgust): 3_frame_con_vel_ang>2000
+  speaker 3 seq 112 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 3 seq 113 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 3 seq 114 (07_disgust): 7_frame_con_vel_ang>2000
+  speaker 3 seq 115 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 3 seq 116 (07_disgust): 3_frame_con_vel_ang>2000
+  speaker 3 seq 117 (07_disgust): 6_frame_con_vel_ang>2000
+  speaker 3 seq 118 (07_disgust): 4_frame_con_vel_ang>2000
+  speaker 4 seq 1 (00_netural): BVH_frame_dichiarati(8657)!=righe_lette(8836);durata_bvh(73.6s)!=csv(72.1s);durata_textgrid(74.2s)!=csv(72.1s);durata_wav(74.2s)!=csv(72.1s);durata_json(74.2s)!=csv(72.1s);1_frame_con_vel_ang>2000
+  speaker 4 seq 4 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 12 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 15 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 4 seq 17 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 4 seq 23 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 4 seq 26 (00_netural): 9_frame_con_vel_ang>2000
+  speaker 4 seq 28 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 4 seq 31 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 4 seq 34 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 37 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 4 seq 39 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 4 seq 42 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 4 seq 45 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 48 (00_netural): BVH_frame_dichiarati(7320)!=righe_lette(7308);2_frame_con_vel_ang>2000
+  speaker 4 seq 50 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 53 (00_netural): 9_frame_con_vel_ang>2000
+  speaker 4 seq 56 (00_netural): 12_frame_con_vel_ang>2000
+  speaker 4 seq 59 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 4 seq 61 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 4 seq 64 (00_netural): BVH_frame_dichiarati(8160)!=righe_lette(8153);2_frame_con_vel_ang>2000
+  speaker 4 seq 66 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 4 seq 69 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 4 seq 70 (01_happiness): 5_frame_con_vel_ang>2000
+  speaker 4 seq 71 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 4 seq 72 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 4 seq 74 (02_anger): 9_frame_con_vel_ang>2000
+  speaker 4 seq 76 (02_anger): 7_frame_con_vel_ang>2000
+  speaker 4 seq 77 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 4 seq 79 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 4 seq 80 (02_anger): 12_frame_con_vel_ang>2000
+  speaker 4 seq 83 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 4 seq 84 (03_sadness): 4_frame_con_vel_ang>2000
+  speaker 4 seq 85 (03_sadness): 5_frame_con_vel_ang>2000
+  speaker 4 seq 86 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 4 seq 87 (04_contempt): 6_frame_con_vel_ang>2000
+  speaker 4 seq 88 (04_contempt): 8_frame_con_vel_ang>2000
+  speaker 4 seq 89 (04_contempt): 10_frame_con_vel_ang>2000
+  speaker 4 seq 90 (04_contempt): 9_frame_con_vel_ang>2000
+  speaker 4 seq 91 (04_contempt): 4_frame_con_vel_ang>2000
+  speaker 4 seq 92 (04_contempt): 8_frame_con_vel_ang>2000
+  speaker 4 seq 93 (04_contempt): 5_frame_con_vel_ang>2000
+  speaker 4 seq 94 (04_contempt): BVH_frame_dichiarati(6960)!=righe_lette(6924)
+  speaker 4 seq 95 (05_surprise): 21_frame_con_vel_ang>2000
+  speaker 4 seq 96 (05_surprise): 3_frame_con_vel_ang>2000
+  speaker 4 seq 98 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 4 seq 99 (05_surprise): 9_frame_con_vel_ang>2000
+  speaker 4 seq 100 (05_surprise): 8_frame_con_vel_ang>2000
+  speaker 4 seq 101 (05_surprise): 12_frame_con_vel_ang>2000
+  speaker 4 seq 102 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 4 seq 103 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 4 seq 104 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 4 seq 105 (06_fear): 2_frame_con_vel_ang>2000
+  speaker 4 seq 107 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 4 seq 108 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 4 seq 109 (06_fear): 4_frame_con_vel_ang>2000
+  speaker 4 seq 111 (07_disgust): 5_frame_con_vel_ang>2000
+  speaker 4 seq 112 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 4 seq 114 (07_disgust): 14_frame_con_vel_ang>2000
+  speaker 4 seq 115 (07_disgust): 9_frame_con_vel_ang>2000
+  speaker 4 seq 116 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 4 seq 117 (07_disgust): 6_frame_con_vel_ang>2000
+  speaker 4 seq 118 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 6 seq 6 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 6 seq 12 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 6 seq 26 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 6 seq 34 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 6 seq 37 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 6 seq 45 (00_netural): durata_bvh(35.0s)!=csv(36.0s);durata_json(35.0s)!=csv(36.0s);4_frame_con_vel_ang>2000
+  speaker 6 seq 48 (00_netural): BVH_frame_dichiarati(5520)!=righe_lette(5483);durata_bvh(45.7s)!=csv(47.0s)
+  speaker 6 seq 50 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 6 seq 53 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 6 seq 64 (00_netural): BVH_frame_dichiarati(7080)!=righe_lette(7016)
+  speaker 6 seq 66 (01_happiness): 4_frame_con_vel_ang>2000
+  speaker 6 seq 69 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 6 seq 70 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 6 seq 71 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 6 seq 72 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 6 seq 76 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 6 seq 80 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 6 seq 84 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 6 seq 85 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 6 seq 86 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 6 seq 89 (04_contempt): 5_frame_con_vel_ang>2000
+  speaker 6 seq 92 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 6 seq 93 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 6 seq 94 (04_contempt): BVH_frame_dichiarati(5040)!=righe_lette(5006)
+  speaker 6 seq 99 (05_surprise): 3_frame_con_vel_ang>2000
+  speaker 6 seq 100 (05_surprise): 7_frame_con_vel_ang>2000
+  speaker 6 seq 101 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 6 seq 102 (05_surprise): BVH_frame_dichiarati(6360)!=righe_lette(6255);1_frame_con_vel_ang>2000
+  speaker 6 seq 107 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 6 seq 108 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 6 seq 110 (06_fear): BVH_frame_dichiarati(5160)!=righe_lette(4890);durata_bvh(40.7s)!=csv(43.0s);3_frame_con_vel_ang>2000
+  speaker 6 seq 111 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 6 seq 112 (07_disgust): 4_frame_con_vel_ang>2000
+  speaker 6 seq 118 (07_disgust): BVH_frame_dichiarati(4680)!=righe_lette(4676)
+  speaker 7 seq 15 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 7 seq 23 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 7 seq 28 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 7 seq 34 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 7 seq 42 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 7 seq 48 (00_netural): BVH_frame_dichiarati(5280)!=righe_lette(5157);durata_bvh(43.0s)!=csv(44.0s)
+  speaker 7 seq 50 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 7 seq 56 (00_netural): BVH_frame_dichiarati(4920)!=righe_lette(4894)
+  speaker 7 seq 59 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 7 seq 68 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 7 seq 69 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 7 seq 71 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 7 seq 72 (01_happiness): BVH_frame_dichiarati(6240)!=righe_lette(5933);durata_bvh(49.4s)!=csv(52.0s)
+  speaker 7 seq 80 (02_anger): BVH_frame_dichiarati(6600)!=righe_lette(6488)
+  speaker 7 seq 82 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 7 seq 86 (03_sadness): BVH_frame_dichiarati(6240)!=righe_lette(5993);durata_bvh(49.9s)!=csv(52.0s)
+  speaker 7 seq 87 (04_contempt): 2_frame_con_vel_ang>2000
+  speaker 7 seq 88 (04_contempt): 3_frame_con_vel_ang>2000
+  speaker 7 seq 94 (04_contempt): BVH_frame_dichiarati(5760)!=righe_lette(5590);durata_bvh(46.6s)!=csv(48.0s)
+  speaker 7 seq 98 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 7 seq 99 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 7 seq 100 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 7 seq 104 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 7 seq 108 (06_fear): 2_frame_con_vel_ang>2000
+  speaker 7 seq 111 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 7 seq 112 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 7 seq 115 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 7 seq 116 (07_disgust): 4_frame_con_vel_ang>2000
+  speaker 7 seq 117 (07_disgust): 3_frame_con_vel_ang>2000
+  speaker 7 seq 118 (07_disgust): BVH_frame_dichiarati(6120)!=righe_lette(5850);durata_bvh(48.7s)!=csv(51.0s)
+  speaker 8 seq 1 (00_netural): BVH_frame_dichiarati(7051)!=righe_lette(7031);durata_textgrid(60.9s)!=csv(58.8s);durata_wav(60.9s)!=csv(58.8s);durata_json(61.0s)!=csv(58.8s);54_frame_con_vel_ang>2000
+  speaker 8 seq 4 (00_netural): 83_frame_con_vel_ang>2000
+  speaker 8 seq 6 (00_netural): 85_frame_con_vel_ang>2000
+  speaker 8 seq 9 (00_netural): 68_frame_con_vel_ang>2000
+  speaker 8 seq 12 (00_netural): 77_frame_con_vel_ang>2000
+  speaker 8 seq 15 (00_netural): 57_frame_con_vel_ang>2000
+  speaker 8 seq 17 (00_netural): 38_frame_con_vel_ang>2000
+  speaker 8 seq 20 (00_netural): 49_frame_con_vel_ang>2000
+  speaker 8 seq 23 (00_netural): 67_frame_con_vel_ang>2000
+  speaker 8 seq 26 (00_netural): 85_frame_con_vel_ang>2000
+  speaker 8 seq 28 (00_netural): 81_frame_con_vel_ang>2000
+  speaker 8 seq 31 (00_netural): 120_frame_con_vel_ang>2000
+  speaker 8 seq 34 (00_netural): 68_frame_con_vel_ang>2000
+  speaker 8 seq 37 (00_netural): 47_frame_con_vel_ang>2000
+  speaker 8 seq 39 (00_netural): 65_frame_con_vel_ang>2000
+  speaker 8 seq 42 (00_netural): 78_frame_con_vel_ang>2000
+  speaker 8 seq 45 (00_netural): 44_frame_con_vel_ang>2000
+  speaker 8 seq 48 (00_netural): BVH_frame_dichiarati(5160)!=righe_lette(5085);92_frame_con_vel_ang>2000
+  speaker 8 seq 50 (00_netural): 95_frame_con_vel_ang>2000
+  speaker 8 seq 53 (00_netural): 74_frame_con_vel_ang>2000
+  speaker 8 seq 56 (00_netural): 84_frame_con_vel_ang>2000
+  speaker 8 seq 59 (00_netural): 85_frame_con_vel_ang>2000
+  speaker 8 seq 61 (00_netural): 74_frame_con_vel_ang>2000
+  speaker 8 seq 64 (00_netural): BVH_frame_dichiarati(6720)!=righe_lette(6509);durata_bvh(54.2s)!=csv(56.0s);75_frame_con_vel_ang>2000
+  speaker 8 seq 65 (01_happiness): 41_frame_con_vel_ang>2000
+  speaker 8 seq 66 (01_happiness): 36_frame_con_vel_ang>2000
+  speaker 8 seq 67 (01_happiness): 75_frame_con_vel_ang>2000
+  speaker 8 seq 68 (01_happiness): 61_frame_con_vel_ang>2000
+  speaker 8 seq 69 (01_happiness): 88_frame_con_vel_ang>2000
+  speaker 8 seq 70 (01_happiness): 64_frame_con_vel_ang>2000
+  speaker 8 seq 71 (01_happiness): 66_frame_con_vel_ang>2000
+  speaker 8 seq 72 (01_happiness): BVH_frame_dichiarati(5040)!=righe_lette(5011);83_frame_con_vel_ang>2000
+  speaker 8 seq 73 (02_anger): 39_frame_con_vel_ang>2000
+  speaker 8 seq 74 (02_anger): 80_frame_con_vel_ang>2000
+  speaker 8 seq 75 (02_anger): 52_frame_con_vel_ang>2000
+  speaker 8 seq 76 (02_anger): 77_frame_con_vel_ang>2000
+  speaker 8 seq 77 (02_anger): 41_frame_con_vel_ang>2000
+  speaker 8 seq 78 (02_anger): 87_frame_con_vel_ang>2000
+  speaker 8 seq 79 (02_anger): 73_frame_con_vel_ang>2000
+  speaker 8 seq 80 (02_anger): BVH_frame_dichiarati(6360)!=righe_lette(6291);74_frame_con_vel_ang>2000
+  speaker 8 seq 81 (03_sadness): 106_frame_con_vel_ang>2000
+  speaker 8 seq 82 (03_sadness): 64_frame_con_vel_ang>2000
+  speaker 8 seq 83 (03_sadness): 64_frame_con_vel_ang>2000
+  speaker 8 seq 84 (03_sadness): 40_frame_con_vel_ang>2000
+  speaker 8 seq 85 (03_sadness): 83_frame_con_vel_ang>2000
+  speaker 8 seq 86 (03_sadness): 58_frame_con_vel_ang>2000
+  speaker 8 seq 87 (04_contempt): 124_frame_con_vel_ang>2000
+  speaker 8 seq 88 (04_contempt): 60_frame_con_vel_ang>2000
+  speaker 8 seq 89 (04_contempt): 89_frame_con_vel_ang>2000
+  speaker 8 seq 90 (04_contempt): 197_frame_con_vel_ang>2000
+  speaker 8 seq 91 (04_contempt): 116_frame_con_vel_ang>2000
+  speaker 8 seq 92 (04_contempt): 49_frame_con_vel_ang>2000
+  speaker 8 seq 93 (04_contempt): 45_frame_con_vel_ang>2000
+  speaker 8 seq 94 (04_contempt): 41_frame_con_vel_ang>2000
+  speaker 8 seq 95 (05_surprise): 87_frame_con_vel_ang>2000
+  speaker 8 seq 96 (05_surprise): 64_frame_con_vel_ang>2000
+  speaker 8 seq 97 (05_surprise): 38_frame_con_vel_ang>2000
+  speaker 8 seq 98 (05_surprise): 43_frame_con_vel_ang>2000
+  speaker 8 seq 99 (05_surprise): 47_frame_con_vel_ang>2000
+  speaker 8 seq 100 (05_surprise): 80_frame_con_vel_ang>2000
+  speaker 8 seq 101 (05_surprise): 23_frame_con_vel_ang>2000
+  speaker 8 seq 102 (05_surprise): 38_frame_con_vel_ang>2000
+  speaker 8 seq 103 (06_fear): 51_frame_con_vel_ang>2000
+  speaker 8 seq 104 (06_fear): 53_frame_con_vel_ang>2000
+  speaker 8 seq 105 (06_fear): 39_frame_con_vel_ang>2000
+  speaker 8 seq 106 (06_fear): 70_frame_con_vel_ang>2000
+  speaker 8 seq 107 (06_fear): 31_frame_con_vel_ang>2000
+  speaker 8 seq 108 (06_fear): 61_frame_con_vel_ang>2000
+  speaker 8 seq 109 (06_fear): 25_frame_con_vel_ang>2000
+  speaker 8 seq 110 (06_fear): 45_frame_con_vel_ang>2000
+  speaker 8 seq 111 (07_disgust): 85_frame_con_vel_ang>2000
+  speaker 8 seq 112 (07_disgust): 23_frame_con_vel_ang>2000
+  speaker 8 seq 113 (07_disgust): 17_frame_con_vel_ang>2000
+  speaker 8 seq 114 (07_disgust): 45_frame_con_vel_ang>2000
+  speaker 8 seq 115 (07_disgust): 50_frame_con_vel_ang>2000
+  speaker 8 seq 116 (07_disgust): 85_frame_con_vel_ang>2000
+  speaker 8 seq 117 (07_disgust): 23_frame_con_vel_ang>2000
+  speaker 8 seq 118 (07_disgust): 11_frame_con_vel_ang>2000
+  speaker 9 seq 9 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 9 seq 11 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 9 seq 14 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 9 seq 16 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 9 seq 26 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 9 seq 31 (00_netural): 7_frame_con_vel_ang>2000
+  speaker 9 seq 35 (00_netural): 15_frame_con_vel_ang>2000
+  speaker 9 seq 38 (00_netural): 14_frame_con_vel_ang>2000
+  speaker 9 seq 45 (00_netural): 17_frame_con_vel_ang>2000
+  speaker 9 seq 50 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 9 seq 52 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 9 seq 54 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 9 seq 57 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 9 seq 62 (00_netural): 13_frame_con_vel_ang>2000
+  speaker 9 seq 64 (00_netural): BVH_frame_dichiarati(6600)!=righe_lette(6481)
+  speaker 9 seq 1 (01_happiness): BVH_frame_dichiarati(6840)!=righe_lette(6608);durata_bvh(55.1s)!=csv(53.0s);durata_textgrid(55.7s)!=csv(53.0s);durata_wav(55.7s)!=csv(53.0s);durata_json(57.0s)!=csv(53.0s);1_frame_con_vel_ang>2000
+  speaker 9 seq 67 (01_happiness): 8_frame_con_vel_ang>2000
+  speaker 9 seq 68 (01_happiness): 9_frame_con_vel_ang>2000
+  speaker 9 seq 70 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 9 seq 71 (01_happiness): 13_frame_con_vel_ang>2000
+  speaker 9 seq 72 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 9 seq 73 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 9 seq 75 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 9 seq 79 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 9 seq 80 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 9 seq 84 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 9 seq 91 (04_contempt): 5_frame_con_vel_ang>2000
+  speaker 9 seq 92 (04_contempt): 3_frame_con_vel_ang>2000
+  speaker 9 seq 93 (04_contempt): 2_frame_con_vel_ang>2000
+  speaker 9 seq 97 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 9 seq 101 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 9 seq 102 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 9 seq 107 (06_fear): 2_frame_con_vel_ang>2000
+  speaker 9 seq 110 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 9 seq 118 (07_disgust): BVH_frame_dichiarati(5280)!=righe_lette(5109);durata_bvh(42.6s)!=csv(44.0s);2_frame_con_vel_ang>2000
+  speaker 11 seq 1 (00_netural): durata_textgrid(73.1s)!=csv(71.3s);durata_wav(73.1s)!=csv(71.3s);durata_json(73.2s)!=csv(71.3s)
+  speaker 11 seq 7 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 11 seq 9 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 11 seq 12 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 11 seq 15 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 11 seq 20 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 11 seq 23 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 11 seq 29 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 11 seq 40 (00_netural): BVH_frame_dichiarati(10800)!=righe_lette(10734);4_frame_con_vel_ang>2000
+  speaker 11 seq 43 (00_netural): 11_frame_con_vel_ang>2000
+  speaker 11 seq 46 (00_netural): 17_frame_con_vel_ang>2000
+  speaker 11 seq 48 (00_netural): BVH_frame_dichiarati(8280)!=righe_lette(8220);4_frame_con_vel_ang>2000
+  speaker 11 seq 51 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 11 seq 54 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 11 seq 57 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 11 seq 59 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 11 seq 62 (00_netural): 6_frame_con_vel_ang>2000
+  speaker 11 seq 118 (00_netural): BVH_frame_dichiarati(6466)!=righe_lette(6426);2_frame_con_vel_ang>2000
+  speaker 11 seq 65 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 11 seq 66 (01_happiness): 3_frame_con_vel_ang>2000
+  speaker 11 seq 71 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 11 seq 72 (01_happiness): 1_frame_con_vel_ang>2000
+  speaker 11 seq 75 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 11 seq 77 (02_anger): 1_frame_con_vel_ang>2000
+  speaker 11 seq 81 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 11 seq 85 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 11 seq 86 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 11 seq 91 (04_contempt): 4_frame_con_vel_ang>2000
+  speaker 11 seq 92 (04_contempt): 1_frame_con_vel_ang>2000
+  speaker 11 seq 94 (04_contempt): BVH_frame_dichiarati(8520)!=righe_lette(8496)
+  speaker 11 seq 95 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 11 seq 96 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 11 seq 97 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 11 seq 98 (05_surprise): 1_frame_con_vel_ang>2000
+  speaker 11 seq 103 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 11 seq 107 (06_fear): 4_frame_con_vel_ang>2000
+  speaker 11 seq 108 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 11 seq 109 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 11 seq 110 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 11 seq 115 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 11 seq 116 (07_disgust): 2_frame_con_vel_ang>2000
+  speaker 11 seq 117 (07_disgust): 1_frame_con_vel_ang>2000
+  speaker 21 seq 9 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 21 seq 11 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 21 seq 14 (00_netural): 8_frame_con_vel_ang>2000
+  speaker 21 seq 16 (00_netural): BVH_frame_dichiarati(11160)!=righe_lette(10823);durata_bvh(90.2s)!=csv(93.0s);8_frame_con_vel_ang>2000
+  speaker 21 seq 19 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 21 seq 21 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 21 seq 23 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 21 seq 26 (00_netural): 24_frame_con_vel_ang>2000
+  speaker 21 seq 28 (00_netural): 5_frame_con_vel_ang>2000
+  speaker 21 seq 31 (00_netural): 9_frame_con_vel_ang>2000
+  speaker 21 seq 33 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 21 seq 35 (00_netural): 7_frame_con_vel_ang>2000
+  speaker 21 seq 38 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 21 seq 40 (00_netural): BVH_frame_dichiarati(7800)!=righe_lette(7768);3_frame_con_vel_ang>2000
+  speaker 21 seq 45 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 21 seq 47 (00_netural): 2_frame_con_vel_ang>2000
+  speaker 21 seq 50 (00_netural): 7_frame_con_vel_ang>2000
+  speaker 21 seq 52 (00_netural): 3_frame_con_vel_ang>2000
+  speaker 21 seq 57 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 21 seq 59 (00_netural): 4_frame_con_vel_ang>2000
+  speaker 21 seq 62 (00_netural): 1_frame_con_vel_ang>2000
+  speaker 21 seq 64 (00_netural): BVH_frame_dichiarati(6840)!=righe_lette(6665);durata_bvh(55.5s)!=csv(57.0s);1_frame_con_vel_ang>2000
+  speaker 21 seq 65 (01_happiness): 4_frame_con_vel_ang>2000
+  speaker 21 seq 66 (01_happiness): 19_frame_con_vel_ang>2000
+  speaker 21 seq 67 (01_happiness): 5_frame_con_vel_ang>2000
+  speaker 21 seq 68 (01_happiness): 2_frame_con_vel_ang>2000
+  speaker 21 seq 69 (01_happiness): 4_frame_con_vel_ang>2000
+  speaker 21 seq 70 (01_happiness): 6_frame_con_vel_ang>2000
+  speaker 21 seq 71 (01_happiness): 7_frame_con_vel_ang>2000
+  speaker 21 seq 72 (01_happiness): BVH_frame_dichiarati(6720)!=righe_lette(6617);7_frame_con_vel_ang>2000
+  speaker 21 seq 73 (02_anger): 10_frame_con_vel_ang>2000
+  speaker 21 seq 74 (02_anger): 51_frame_con_vel_ang>2000
+  speaker 21 seq 75 (02_anger): 2_frame_con_vel_ang>2000
+  speaker 21 seq 76 (02_anger): 3_frame_con_vel_ang>2000
+  speaker 21 seq 77 (02_anger): 13_frame_con_vel_ang>2000
+  speaker 21 seq 78 (02_anger): 5_frame_con_vel_ang>2000
+  speaker 21 seq 79 (02_anger): 12_frame_con_vel_ang>2000
+  speaker 21 seq 80 (02_anger): BVH_frame_dichiarati(8160)!=righe_lette(8142);5_frame_con_vel_ang>2000
+  speaker 21 seq 81 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 21 seq 82 (03_sadness): 3_frame_con_vel_ang>2000
+  speaker 21 seq 83 (03_sadness): 1_frame_con_vel_ang>2000
+  speaker 21 seq 84 (03_sadness): 2_frame_con_vel_ang>2000
+  speaker 21 seq 85 (03_sadness): 3_frame_con_vel_ang>2000
+  speaker 21 seq 86 (03_sadness): BVH_frame_dichiarati(7920)!=righe_lette(7916);3_frame_con_vel_ang>2000
+  speaker 21 seq 87 (04_contempt): 8_frame_con_vel_ang>2000
+  speaker 21 seq 88 (04_contempt): 28_frame_con_vel_ang>2000
+  speaker 21 seq 89 (04_contempt): 21_frame_con_vel_ang>2000
+  speaker 21 seq 90 (04_contempt): 36_frame_con_vel_ang>2000
+  speaker 21 seq 91 (04_contempt): 19_frame_con_vel_ang>2000
+  speaker 21 seq 92 (04_contempt): 11_frame_con_vel_ang>2000
+  speaker 21 seq 93 (04_contempt): 56_frame_con_vel_ang>2000
+  speaker 21 seq 94 (04_contempt): BVH_frame_dichiarati(6360)!=righe_lette(6346);15_frame_con_vel_ang>2000
+  speaker 21 seq 95 (05_surprise): 9_frame_con_vel_ang>2000
+  speaker 21 seq 96 (05_surprise): 2_frame_con_vel_ang>2000
+  speaker 21 seq 97 (05_surprise): 4_frame_con_vel_ang>2000
+  speaker 21 seq 98 (05_surprise): 5_frame_con_vel_ang>2000
+  speaker 21 seq 99 (05_surprise): 6_frame_con_vel_ang>2000
+  speaker 21 seq 100 (05_surprise): 12_frame_con_vel_ang>2000
+  speaker 21 seq 102 (05_surprise): 5_frame_con_vel_ang>2000
+  speaker 21 seq 103 (06_fear): 4_frame_con_vel_ang>2000
+  speaker 21 seq 104 (06_fear): 5_frame_con_vel_ang>2000
+  speaker 21 seq 105 (06_fear): 1_frame_con_vel_ang>2000
+  speaker 21 seq 106 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 21 seq 107 (06_fear): 3_frame_con_vel_ang>2000
+  speaker 21 seq 108 (06_fear): 12_frame_con_vel_ang>2000
+  speaker 21 seq 109 (06_fear): 4_frame_con_vel_ang>2000
+  speaker 21 seq 110 (06_fear): BVH_frame_dichiarati(6000)!=righe_lette(5993);3_frame_con_vel_ang>2000
+  speaker 21 seq 111 (07_disgust): 9_frame_con_vel_ang>2000
+  speaker 21 seq 112 (07_disgust): 11_frame_con_vel_ang>2000
+  speaker 21 seq 113 (07_disgust): 9_frame_con_vel_ang>2000
+  speaker 21 seq 114 (07_disgust): 8_frame_con_vel_ang>2000
+  speaker 21 seq 115 (07_disgust): 7_frame_con_vel_ang>2000
+  speaker 21 seq 116 (07_disgust): 14_frame_con_vel_ang>2000
+  speaker 21 seq 117 (07_disgust): 16_frame_con_vel_ang>2000
+  speaker 21 seq 118 (07_disgust): BVH_frame_dichiarati(6120)!=righe_lette(6050);4_frame_con_vel_ang>2000
+
+CONFRONTO TRA SPEAKER - rapporto rispetto al neutro (pos_norm_median); n = sequenze
+gruppo testa:
+  speaker  neutro(abs,n)   happiness        anger            sadness       
+      1    0.064 (n=24)    1.46 (n=8)    1.90 (n=8)    0.76 (n=6)   
+      2    0.135 (n=24)    1.29 (n=8)    1.42 (n=8)    0.96 (n=6)   
+      3    0.088 (n=24)    0.78 (n=8)    0.52 (n=8)    0.37 (n=6)   
+      4    0.084 (n=24)    1.46 (n=8)    0.90 (n=8)    0.43 (n=6)   
+      6    0.061 (n=24)    1.31 (n=8)    0.90 (n=8)    0.78 (n=6)   
+      7    0.049 (n=24)    1.24 (n=8)    1.04 (n=8)    0.86 (n=6)   
+      8    0.038 (n=24)    1.53 (n=8)    1.02 (n=8)    1.41 (n=6)   
+      9    0.060 (n=24)    1.15 (n=9)    1.01 (n=8)    0.72 (n=6)   
+     11    0.027 (n=24)    0.89 (n=8)    0.79 (n=8)    0.64 (n=6)   
+     21    0.047 (n=24)    2.55 (n=8)    1.73 (n=8)    1.21 (n=6)   
+gruppo tronco:
+  speaker  neutro(abs,n)   happiness        anger            sadness       
+      1    0.022 (n=24)    1.46 (n=8)    1.93 (n=8)    0.72 (n=6)   
+      2    0.042 (n=24)    1.34 (n=8)    1.46 (n=8)    0.96 (n=6)   
+      3    0.029 (n=24)    0.81 (n=8)    0.50 (n=8)    0.37 (n=6)   
+      4    0.027 (n=24)    1.42 (n=8)    0.91 (n=8)    0.42 (n=6)   
+      6    0.019 (n=24)    1.36 (n=8)    0.89 (n=8)    0.79 (n=6)   
+      7    0.018 (n=24)    1.23 (n=8)    1.03 (n=8)    0.84 (n=6)   
+      8    0.011 (n=24)    1.56 (n=8)    1.03 (n=8)    1.47 (n=6)   
+      9    0.018 (n=24)    1.16 (n=9)    1.01 (n=8)    0.71 (n=6)   
+     11    0.009 (n=24)    0.89 (n=8)    0.82 (n=8)    0.67 (n=6)   
+     21    0.015 (n=24)    2.14 (n=8)    1.58 (n=8)    1.19 (n=6)   
+gruppo polsi:
+  speaker  neutro(abs,n)   happiness        anger            sadness       
+      1    0.164 (n=24)    1.81 (n=8)    2.37 (n=8)    0.77 (n=6)   
+      2    0.470 (n=24)    1.19 (n=8)    1.37 (n=8)    0.96 (n=6)   
+      3    0.289 (n=24)    0.59 (n=8)    0.56 (n=8)    0.38 (n=6)   
+      4    0.321 (n=24)    1.52 (n=8)    1.12 (n=8)    0.55 (n=6)   
+      6    0.166 (n=24)    1.19 (n=8)    1.06 (n=8)    0.81 (n=6)   
+      7    0.154 (n=24)    1.40 (n=8)    1.36 (n=8)    0.86 (n=6)   
+      8    0.257 (n=24)    1.39 (n=8)    1.01 (n=8)    0.87 (n=6)   
+      9    0.188 (n=24)    1.34 (n=9)    1.16 (n=8)    0.56 (n=6)   
+     11    0.149 (n=24)    1.04 (n=8)    0.98 (n=8)    0.92 (n=6)   
+     21    0.188 (n=24)    2.16 (n=8)    1.32 (n=8)    0.86 (n=6)   
+gruppo bacino:
+  speaker  neutro(abs,n)   happiness        anger            sadness       
+      1    0.030 (n=24)    2.52 (n=8)    3.72 (n=8)    0.72 (n=6)   
+      2    0.168 (n=24)    1.67 (n=8)    2.04 (n=8)    0.81 (n=6)   
+      3    0.146 (n=24)    0.90 (n=8)    0.37 (n=8)    0.21 (n=6)   
+      4    0.059 (n=24)    1.44 (n=8)    0.78 (n=8)    0.34 (n=6)   
+      6    0.089 (n=24)    1.26 (n=8)    0.89 (n=8)    0.69 (n=6)   
+      7    0.038 (n=24)    1.29 (n=8)    0.82 (n=8)    0.82 (n=6)   
+      8    0.031 (n=24)    2.02 (n=8)    0.81 (n=8)    2.00 (n=6)   
+      9    0.033 (n=24)    1.38 (n=9)    0.92 (n=8)    0.62 (n=6)   
+     11    0.019 (n=24)    0.61 (n=8)    0.49 (n=8)    0.43 (n=6)   
+     21    0.030 (n=24)    2.71 (n=8)    1.66 (n=8)    1.16 (n=6)   
+gruppo gambe:
+  speaker  neutro(abs,n)   happiness        anger            sadness       
+      1    0.020 (n=24)    1.46 (n=8)    2.02 (n=8)    0.44 (n=6)   
+      2    0.064 (n=24)    1.67 (n=8)    2.00 (n=8)    0.87 (n=6)   
+      3    0.049 (n=24)    0.88 (n=8)    0.37 (n=8)    0.23 (n=6)   
+      4    0.025 (n=24)    1.44 (n=8)    0.85 (n=8)    0.38 (n=6)   
+      6    0.034 (n=24)    1.37 (n=8)    0.88 (n=8)    0.72 (n=6)   
+      7    0.015 (n=24)    1.26 (n=8)    0.89 (n=8)    0.84 (n=6)   
+      8    0.013 (n=24)    1.85 (n=8)    0.85 (n=8)    1.83 (n=6)   
+      9    0.012 (n=24)    1.32 (n=9)    0.93 (n=8)    0.65 (n=6)   
+     11    0.008 (n=24)    0.63 (n=8)    0.69 (n=8)    0.58 (n=6)   
+     21    0.013 (n=24)    2.83 (n=8)    1.52 (n=8)    1.13 (n=6)   
+
+SPEAKER 1 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.087      0.031      0.067      0.073      0.166      0.273      0.397      0.066      0.046
+happiness    8      0.125      0.044      0.097      0.108      0.280      0.467      0.620      0.126      0.073
+anger        8      0.152      0.054      0.119      0.140      0.381      0.654      0.806      0.155      0.084
+sadness      6      0.069      0.023      0.052      0.057      0.130      0.240      0.348      0.054      0.027
+contempt     8      0.102      0.036      0.078      0.088      0.221      0.382      0.509      0.089      0.051
+surprise     8      0.133      0.047      0.103      0.115      0.277      0.442      0.568      0.127      0.072
+fear         8      0.122      0.043      0.094      0.106      0.240      0.374      0.496      0.118      0.064
+disgust      8      0.121      0.042      0.093      0.101      0.237      0.473      0.628      0.094      0.055
+  rapporto rispetto al neutro:
+happiness            1.43       1.41       1.45       1.48       1.68       1.71       1.56       1.91       1.58
+anger                1.74       1.74       1.79       1.93       2.29       2.40       2.03       2.36       1.83
+sadness              0.79       0.76       0.79       0.78       0.78       0.88       0.88       0.82       0.59
+contempt             1.17       1.15       1.17       1.20       1.33       1.40       1.28       1.35       1.10
+surprise             1.52       1.52       1.54       1.59       1.66       1.62       1.43       1.93       1.56
+fear                 1.40       1.39       1.41       1.46       1.44       1.37       1.25       1.80       1.38
+disgust              1.38       1.35       1.39       1.39       1.43       1.73       1.58       1.43       1.20
+
+SPEAKER 1 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.064      0.022      0.048      0.055      0.105      0.164      0.224      0.030      0.020
+happiness    8      0.093      0.032      0.072      0.083      0.183      0.297      0.389      0.076      0.029
+anger        8      0.121      0.043      0.095      0.111      0.227      0.389      0.474      0.112      0.040
+sadness      6      0.049      0.016      0.036      0.040      0.075      0.126      0.171      0.022      0.009
+contempt     8      0.071      0.024      0.054      0.063      0.122      0.208      0.274      0.040      0.017
+surprise     8      0.096      0.033      0.074      0.087      0.168      0.261      0.329      0.066      0.026
+fear         8      0.089      0.031      0.068      0.078      0.133      0.206      0.269      0.062      0.024
+disgust      8      0.093      0.032      0.072      0.080      0.146      0.279      0.359      0.048      0.020
+  rapporto rispetto al neutro:
+happiness            1.46       1.46       1.50       1.51       1.74       1.81       1.73       2.52       1.46
+anger                1.90       1.93       1.96       2.03       2.15       2.37       2.11       3.72       2.02
+sadness              0.76       0.72       0.75       0.73       0.71       0.77       0.76       0.72       0.44
+contempt             1.12       1.09       1.11       1.15       1.16       1.27       1.22       1.32       0.83
+surprise             1.50       1.51       1.52       1.59       1.60       1.59       1.47       2.18       1.31
+fear                 1.40       1.38       1.41       1.42       1.26       1.26       1.20       2.07       1.19
+disgust              1.46       1.43       1.48       1.46       1.39       1.70       1.60       1.59       1.00
+
+SPEAKER 1 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      7.237      3.016      5.266     34.257     39.368     39.401     19.905      7.882     10.362
+happiness    8     11.623      4.413      8.419     54.166     55.231     38.906     23.148     12.423     14.317
+anger        8     14.445      5.635     11.489     68.067     59.123     36.948     27.408     17.581     15.552
+sadness      6      5.913      2.404      3.969     29.970     32.462     32.517     23.374      6.019      5.196
+contempt     8      7.780      3.474      6.395     41.124     41.405     34.953     24.176      9.843      9.402
+surprise     8      9.596      4.346      7.947     49.242     40.338     33.154     24.412     13.094     13.309
+fear         8      8.917      4.000      7.382     43.321     39.915     34.963     23.717     11.774     11.869
+disgust      8      9.939      3.970      6.866     45.303     52.485     35.933     25.734     11.089     10.845
+  rapporto rispetto al neutro:
+happiness            1.61       1.46       1.60       1.58       1.40       0.99       1.16       1.58       1.38
+anger                2.00       1.87       2.18       1.99       1.50       0.94       1.38       2.23       1.50
+sadness              0.82       0.80       0.75       0.87       0.82       0.83       1.17       0.76       0.50
+contempt             1.08       1.15       1.21       1.20       1.05       0.89       1.21       1.25       0.91
+surprise             1.33       1.44       1.51       1.44       1.02       0.84       1.23       1.66       1.28
+fear                 1.23       1.33       1.40       1.26       1.01       0.89       1.19       1.49       1.15
+disgust              1.37       1.32       1.30       1.32       1.33       0.91       1.29       1.41       1.05
+
+SPEAKER 1 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=2.2  picco_max_medio=3335 gradi/s  giunti=[('RightHandRing2', 7), ('RightHandMiddle2', 4), ('RightToeBase', 4)]
+  happiness  n= 8  frame_sospetti=2.2  picco_max_medio=3926 gradi/s  giunti=[('RightHandRing2', 2), ('LeftHandRing2', 2), ('RightHandPinky1', 1)]
+  anger      n= 8  frame_sospetti=6.1  picco_max_medio=3401 gradi/s  giunti=[('LeftHandMiddle2', 4), ('RightHandMiddle2', 3), ('RightHandRing2', 1)]
+  sadness    n= 6  frame_sospetti=1.5  picco_max_medio=2359 gradi/s  giunti=[('LeftHandRing2', 3), ('LeftHandMiddle2', 2), ('RightHand', 1)]
+  contempt   n= 8  frame_sospetti=2.6  picco_max_medio=2772 gradi/s  giunti=[('LeftHandRing2', 6), ('LeftHandMiddle2', 2)]
+  surprise   n= 8  frame_sospetti=4.0  picco_max_medio=3058 gradi/s  giunti=[('LeftHandMiddle2', 3), ('RightHandRing2', 2), ('LeftHandRing2', 2)]
+  fear       n= 8  frame_sospetti=1.1  picco_max_medio=2250 gradi/s  giunti=[('LeftHandRing2', 3), ('LeftHandMiddle2', 1), ('RightHandMiddle2', 1)]
+  disgust    n= 8  frame_sospetti=4.1  picco_max_medio=2799 gradi/s  giunti=[('LeftHandMiddle2', 3), ('RightHandRing2', 2), ('LeftHandRing2', 2)]
+
+SPEAKER 2 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.168      0.053      0.124      0.141      0.330      0.631      0.866      0.217      0.191
+happiness    8      0.214      0.069      0.159      0.183      0.417      0.740      0.987      0.334      0.330
+anger        8      0.232      0.075      0.173      0.201      0.455      0.867      1.146      0.382      0.390
+sadness      6      0.164      0.053      0.121      0.136      0.301      0.582      0.785      0.174      0.159
+contempt     8      0.196      0.062      0.144      0.166      0.369      0.656      0.896      0.235      0.199
+surprise     8      0.205      0.066      0.152      0.172      0.379      0.675      0.919      0.247      0.224
+fear         8      0.202      0.067      0.152      0.174      0.383      0.641      0.864      0.265      0.244
+disgust      8      0.204      0.066      0.153      0.177      0.414      0.747      1.008      0.271      0.249
+  rapporto rispetto al neutro:
+happiness            1.27       1.31       1.29       1.30       1.27       1.17       1.14       1.54       1.73
+anger                1.38       1.41       1.40       1.43       1.38       1.37       1.32       1.76       2.05
+sadness              0.98       0.99       0.98       0.97       0.91       0.92       0.91       0.80       0.83
+contempt             1.16       1.18       1.17       1.18       1.12       1.04       1.03       1.08       1.04
+surprise             1.22       1.24       1.23       1.22       1.15       1.07       1.06       1.14       1.17
+fear                 1.20       1.26       1.23       1.24       1.16       1.02       1.00       1.22       1.28
+disgust              1.21       1.25       1.24       1.26       1.26       1.18       1.16       1.25       1.30
+
+SPEAKER 2 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.135      0.042      0.099      0.115      0.251      0.470      0.646      0.168      0.064
+happiness    8      0.175      0.055      0.129      0.151      0.320      0.558      0.740      0.281      0.107
+anger        8      0.192      0.061      0.143      0.167      0.337      0.644      0.849      0.343      0.129
+sadness      6      0.130      0.040      0.094      0.109      0.241      0.454      0.603      0.137      0.056
+contempt     8      0.159      0.050      0.118      0.137      0.278      0.495      0.668      0.194      0.077
+surprise     8      0.167      0.053      0.123      0.141      0.286      0.497      0.671      0.199      0.080
+fear         8      0.160      0.052      0.119      0.139      0.287      0.460      0.618      0.223      0.086
+disgust      8      0.166      0.053      0.123      0.145      0.315      0.555      0.752      0.227      0.088
+  rapporto rispetto al neutro:
+happiness            1.29       1.34       1.30       1.31       1.27       1.19       1.14       1.67       1.67
+anger                1.42       1.46       1.45       1.45       1.34       1.37       1.31       2.04       2.00
+sadness              0.96       0.96       0.95       0.95       0.96       0.96       0.93       0.81       0.87
+contempt             1.17       1.20       1.19       1.19       1.11       1.05       1.03       1.15       1.19
+surprise             1.23       1.28       1.25       1.22       1.14       1.06       1.04       1.18       1.24
+fear                 1.18       1.26       1.21       1.21       1.14       0.98       0.96       1.33       1.33
+disgust              1.23       1.27       1.25       1.26       1.26       1.18       1.16       1.35       1.36
+
+SPEAKER 2 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24     13.356      6.353      7.436     58.293     75.238     52.326     17.382     22.732     23.655
+happiness    8     16.191      8.239      9.324     68.693     84.282     56.492     21.537     30.662     33.461
+anger        8     18.232      8.976     11.018     74.795     95.797     58.127     21.957     33.788     36.882
+sadness      6     12.888      6.456      7.052     50.750     74.229     42.256     17.377     21.199     24.907
+contempt     8     16.412      7.399      9.074     61.205     83.104     62.373     25.132     26.760     28.500
+surprise     8     15.778      7.668      8.418     64.069     81.951     63.561     26.859     28.887     29.888
+fear         8     16.624      7.648      9.188     60.197     80.661     58.432     26.941     26.770     30.258
+disgust      8     18.375      7.823     10.294     66.801     85.633     66.757     27.804     27.272     30.315
+  rapporto rispetto al neutro:
+happiness            1.21       1.30       1.25       1.18       1.12       1.08       1.24       1.35       1.41
+anger                1.37       1.41       1.48       1.28       1.27       1.11       1.26       1.49       1.56
+sadness              0.96       1.02       0.95       0.87       0.99       0.81       1.00       0.93       1.05
+contempt             1.23       1.16       1.22       1.05       1.10       1.19       1.45       1.18       1.20
+surprise             1.18       1.21       1.13       1.10       1.09       1.21       1.55       1.27       1.26
+fear                 1.24       1.20       1.24       1.03       1.07       1.12       1.55       1.18       1.28
+disgust              1.38       1.23       1.38       1.15       1.14       1.28       1.60       1.20       1.28
+
+SPEAKER 2 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=0.8  picco_max_medio=1885 gradi/s  giunti=[('LeftHandMiddle2', 5), ('LeftHandRing2', 4), ('RightHandMiddle2', 4)]
+  happiness  n= 8  frame_sospetti=2.4  picco_max_medio=2734 gradi/s  giunti=[('RightHandMiddle2', 3), ('LeftHandRing2', 1), ('LeftHandMiddle2', 1)]
+  anger      n= 8  frame_sospetti=1.9  picco_max_medio=2332 gradi/s  giunti=[('LeftHandPinky1', 2), ('RightHandMiddle2', 2), ('RightHandPinky2', 1)]
+  sadness    n= 6  frame_sospetti=0.5  picco_max_medio=1857 gradi/s  giunti=[('LeftFoot', 1), ('LeftHandIndex2', 1), ('LeftHandPinky1', 1)]
+  contempt   n= 8  frame_sospetti=0.2  picco_max_medio=1805 gradi/s  giunti=[('RightHandRing2', 2), ('RightHandMiddle2', 1), ('LeftHandPinky1', 1)]
+  surprise   n= 8  frame_sospetti=1.0  picco_max_medio=2060 gradi/s  giunti=[('RightHandPinky1', 2), ('LeftHandRing2', 2), ('LeftHandPinky1', 1)]
+  fear       n= 8  frame_sospetti=1.6  picco_max_medio=2379 gradi/s  giunti=[('RightHandRing2', 3), ('RightHandIndex2', 1), ('LeftHandRing2', 1)]
+  disgust    n= 8  frame_sospetti=2.0  picco_max_medio=2345 gradi/s  giunti=[('LeftHandPinky1', 3), ('LeftHand', 1), ('LeftFoot', 1)]
+
+SPEAKER 3 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.105      0.035      0.076      0.091      0.221      0.444      0.621      0.166      0.080
+happiness    8      0.084      0.029      0.062      0.070      0.128      0.272      0.393      0.149      0.056
+anger        8      0.057      0.018      0.040      0.049      0.119      0.275      0.399      0.068      0.024
+sadness      6      0.044      0.015      0.031      0.037      0.080      0.203      0.301      0.041      0.015
+contempt     8      0.071      0.025      0.051      0.065      0.167      0.365      0.530      0.080      0.029
+surprise     8      0.095      0.033      0.070      0.084      0.164      0.335      0.463      0.131      0.072
+fear         8      0.079      0.027      0.057      0.067      0.119      0.248      0.346      0.093      0.043
+disgust      8      0.089      0.029      0.064      0.077      0.170      0.352      0.505      0.106      0.045
+  rapporto rispetto al neutro:
+happiness            0.80       0.83       0.81       0.77       0.58       0.61       0.63       0.90       0.70
+anger                0.54       0.53       0.52       0.54       0.54       0.62       0.64       0.41       0.30
+sadness              0.42       0.43       0.41       0.41       0.36       0.46       0.48       0.25       0.19
+contempt             0.68       0.70       0.68       0.71       0.76       0.82       0.85       0.48       0.37
+surprise             0.90       0.94       0.92       0.91       0.74       0.75       0.74       0.79       0.90
+fear                 0.75       0.77       0.75       0.74       0.54       0.56       0.56       0.56       0.54
+disgust              0.85       0.84       0.84       0.85       0.77       0.79       0.81       0.64       0.57
+
+SPEAKER 3 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.088      0.029      0.064      0.077      0.146      0.289      0.398      0.146      0.049
+happiness    8      0.069      0.023      0.050      0.057      0.083      0.170      0.237      0.131      0.043
+anger        8      0.046      0.015      0.032      0.040      0.072      0.162      0.225      0.053      0.018
+sadness      6      0.033      0.011      0.023      0.027      0.047      0.109      0.151      0.031      0.011
+contempt     8      0.053      0.017      0.038      0.049      0.109      0.252      0.355      0.063      0.022
+surprise     8      0.070      0.024      0.051      0.062      0.100      0.201      0.274      0.095      0.034
+fear         8      0.059      0.019      0.041      0.050      0.078      0.157      0.215      0.062      0.023
+disgust      8      0.071      0.022      0.049      0.061      0.113      0.235      0.330      0.080      0.029
+  rapporto rispetto al neutro:
+happiness            0.78       0.81       0.79       0.74       0.57       0.59       0.60       0.90       0.88
+anger                0.52       0.50       0.50       0.51       0.49       0.56       0.57       0.37       0.37
+sadness              0.37       0.37       0.36       0.35       0.32       0.38       0.38       0.21       0.23
+contempt             0.60       0.60       0.59       0.63       0.75       0.87       0.89       0.43       0.44
+surprise             0.79       0.81       0.80       0.80       0.68       0.69       0.69       0.65       0.69
+fear                 0.66       0.64       0.64       0.64       0.54       0.54       0.54       0.42       0.47
+disgust              0.80       0.77       0.77       0.79       0.77       0.81       0.83       0.55       0.59
+
+SPEAKER 3 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      9.624      3.858      6.404     51.667     43.739     34.920     19.045     10.749     10.732
+happiness    8      7.919      3.084      4.114     31.244     30.860     23.545     13.423      8.343      9.187
+anger        8      7.178      2.403      3.907     29.861     35.798     25.397     13.958      5.801      4.381
+sadness      6      5.991      2.144      2.768     23.419     26.641     17.708     10.466      4.447      3.451
+contempt     8      9.758      3.691      5.545     44.680     38.187     30.353     11.964      7.691      6.851
+surprise     8      9.430      3.869      5.353     37.466     32.345     20.981     12.100      9.117     12.756
+fear         8      9.671      3.313      4.318     28.638     26.543     17.444      9.771      7.695      8.369
+disgust      8     10.971      3.749      5.532     42.618     34.661     28.561     14.536      8.830      8.324
+  rapporto rispetto al neutro:
+happiness            0.82       0.80       0.64       0.60       0.71       0.67       0.70       0.78       0.86
+anger                0.75       0.62       0.61       0.58       0.82       0.73       0.73       0.54       0.41
+sadness              0.62       0.56       0.43       0.45       0.61       0.51       0.55       0.41       0.32
+contempt             1.01       0.96       0.87       0.86       0.87       0.87       0.63       0.72       0.64
+surprise             0.98       1.00       0.84       0.73       0.74       0.60       0.64       0.85       1.19
+fear                 1.00       0.86       0.67       0.55       0.61       0.50       0.51       0.72       0.78
+disgust              1.14       0.97       0.86       0.82       0.79       0.82       0.76       0.82       0.78
+
+SPEAKER 3 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=6.6  picco_max_medio=3258 gradi/s  giunti=[('RightHandMiddle2', 10), ('LeftHandRing2', 6), ('RightHandPinky2', 2)]
+  happiness  n= 8  frame_sospetti=2.2  picco_max_medio=2649 gradi/s  giunti=[('LeftHandRing2', 5), ('RightHandMiddle2', 2), ('LeftHandIndex2', 1)]
+  anger      n= 8  frame_sospetti=2.1  picco_max_medio=2690 gradi/s  giunti=[('LeftHandRing2', 3), ('LeftHandIndex2', 2), ('LeftHandRing1', 1)]
+  sadness    n= 6  frame_sospetti=1.7  picco_max_medio=2381 gradi/s  giunti=[('LeftHandRing2', 3), ('RightHandRing2', 1), ('LeftHandIndex2', 1)]
+  contempt   n= 8  frame_sospetti=1.0  picco_max_medio=2179 gradi/s  giunti=[('LeftHandRing2', 3), ('LeftHandPinky2', 2), ('RightForeArm', 1)]
+  surprise   n= 8  frame_sospetti=2.8  picco_max_medio=2535 gradi/s  giunti=[('LeftHandPinky2', 2), ('LeftHandRing2', 2), ('RightHandMiddle2', 2)]
+  fear       n= 8  frame_sospetti=0.5  picco_max_medio=1826 gradi/s  giunti=[('LeftHandRing2', 4), ('RightToeBase', 1), ('RightHandPinky1', 1)]
+  disgust    n= 8  frame_sospetti=3.4  picco_max_medio=2913 gradi/s  giunti=[('LeftHandRing2', 4), ('RightHandMiddle2', 1), ('RightForeArm', 1)]
+
+SPEAKER 4 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.122      0.040      0.090      0.097      0.256      0.449      0.666      0.108      0.067
+happiness    8      0.162      0.053      0.119      0.131      0.363      0.669      0.942      0.137      0.099
+anger        8      0.117      0.039      0.086      0.094      0.264      0.552      0.721      0.090      0.066
+sadness      6      0.050      0.016      0.036      0.041      0.146      0.339      0.487      0.033      0.018
+contempt     8      0.093      0.030      0.068      0.077      0.228      0.452      0.667      0.068      0.037
+surprise     8      0.152      0.050      0.109      0.118      0.330      0.623      0.834      0.154      0.088
+fear         8      0.142      0.046      0.102      0.110      0.265      0.480      0.634      0.138      0.091
+disgust      8      0.136      0.044      0.097      0.107      0.287      0.596      0.781      0.122      0.078
+  rapporto rispetto al neutro:
+happiness            1.33       1.31       1.32       1.35       1.42       1.49       1.41       1.27       1.48
+anger                0.96       0.97       0.95       0.97       1.03       1.23       1.08       0.83       0.98
+sadness              0.41       0.40       0.39       0.43       0.57       0.76       0.73       0.31       0.28
+contempt             0.76       0.75       0.75       0.79       0.89       1.01       1.00       0.63       0.56
+surprise             1.24       1.25       1.21       1.21       1.29       1.39       1.25       1.43       1.32
+fear                 1.16       1.14       1.12       1.13       1.04       1.07       0.95       1.28       1.37
+disgust              1.12       1.09       1.08       1.10       1.12       1.33       1.17       1.13       1.17
+
+SPEAKER 4 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.084      0.027      0.061      0.070      0.177      0.321      0.467      0.059      0.025
+happiness    8      0.122      0.038      0.087      0.102      0.264      0.488      0.666      0.086      0.036
+anger        8      0.075      0.024      0.054      0.065      0.160      0.358      0.463      0.046      0.021
+sadness      6      0.036      0.011      0.025      0.030      0.077      0.178      0.238      0.020      0.009
+contempt     8      0.069      0.022      0.051      0.059      0.144      0.281      0.407      0.042      0.018
+surprise     8      0.116      0.037      0.081      0.091      0.234      0.452      0.593      0.111      0.043
+fear         8      0.103      0.032      0.072      0.082      0.173      0.320      0.412      0.089      0.035
+disgust      8      0.105      0.032      0.073      0.083      0.180      0.389      0.504      0.079      0.032
+  rapporto rispetto al neutro:
+happiness            1.46       1.42       1.42       1.45       1.50       1.52       1.43       1.44       1.44
+anger                0.90       0.91       0.89       0.93       0.91       1.12       0.99       0.78       0.85
+sadness              0.43       0.42       0.41       0.43       0.44       0.55       0.51       0.34       0.38
+contempt             0.82       0.81       0.82       0.84       0.81       0.88       0.87       0.70       0.73
+surprise             1.38       1.38       1.32       1.31       1.33       1.41       1.27       1.88       1.72
+fear                 1.24       1.20       1.17       1.17       0.98       1.00       0.88       1.51       1.42
+disgust              1.25       1.20       1.19       1.19       1.02       1.21       1.08       1.33       1.29
+
+SPEAKER 4 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      9.383      3.679      5.299     45.732     63.347     66.271     27.293     11.108     10.157
+happiness    8     12.950      4.738      7.435     60.014     75.143     62.942     29.780     14.250     13.325
+anger        8      9.740      3.592      5.393     46.418     48.262     28.820     17.436     11.956      9.781
+sadness      6      6.612      1.932      3.115     32.927     42.189     35.904     15.799      5.563      4.575
+contempt     8     12.196      3.292      5.189     43.524     62.987     58.860     26.716      9.499      7.797
+surprise     8     11.892      4.271      6.370     56.532     62.946     44.382     24.029     14.504     13.467
+fear         8     12.108      4.116      5.466     43.705     49.193     32.559     18.478     12.773     12.212
+disgust      8     11.497      3.968      6.024     50.382     55.026     31.568     17.914     13.027     11.098
+  rapporto rispetto al neutro:
+happiness            1.38       1.29       1.40       1.31       1.19       0.95       1.09       1.28       1.31
+anger                1.04       0.98       1.02       1.02       0.76       0.43       0.64       1.08       0.96
+sadness              0.70       0.53       0.59       0.72       0.67       0.54       0.58       0.50       0.45
+contempt             1.30       0.90       0.98       0.95       0.99       0.89       0.98       0.86       0.77
+surprise             1.27       1.16       1.20       1.24       0.99       0.67       0.88       1.31       1.33
+fear                 1.29       1.12       1.03       0.96       0.78       0.49       0.68       1.15       1.20
+disgust              1.23       1.08       1.14       1.10       0.87       0.48       0.66       1.17       1.09
+
+SPEAKER 4 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=3.2  picco_max_medio=2946 gradi/s  giunti=[('RightHandMiddle2', 13), ('RightHandRing2', 2), ('LeftHandRing2', 2)]
+  happiness  n= 8  frame_sospetti=1.6  picco_max_medio=2440 gradi/s  giunti=[('LeftHandRing2', 2), ('LeftHandIndex2', 2), ('LeftArm', 1)]
+  anger      n= 8  frame_sospetti=3.8  picco_max_medio=2478 gradi/s  giunti=[('RightHandMiddle2', 4), ('RightHandPinky1', 1), ('RightHandRing2', 1)]
+  sadness    n= 6  frame_sospetti=2.0  picco_max_medio=2451 gradi/s  giunti=[('RightHandMiddle2', 2), ('RightHandPinky1', 1), ('LeftHandIndex2', 1)]
+  contempt   n= 8  frame_sospetti=6.2  picco_max_medio=4883 gradi/s  giunti=[('RightHandMiddle2', 3), ('LeftArm', 3), ('LeftHand', 1)]
+  surprise   n= 8  frame_sospetti=7.1  picco_max_medio=3486 gradi/s  giunti=[('RightHandMiddle2', 5), ('LeftHandMiddle2', 1), ('RightHandRing2', 1)]
+  fear       n= 8  frame_sospetti=2.0  picco_max_medio=3082 gradi/s  giunti=[('RightHandMiddle2', 6), ('LeftHandRing2', 1), ('LeftArm', 1)]
+  disgust    n= 8  frame_sospetti=4.8  picco_max_medio=3456 gradi/s  giunti=[('RightHandMiddle2', 4), ('RightHandRing2', 2), ('RightHandIndex2', 1)]
+
+SPEAKER 6 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.081      0.027      0.061      0.066      0.127      0.291      0.439      0.121      0.072
+happiness    8      0.104      0.034      0.078      0.085      0.155      0.325      0.482      0.153      0.101
+anger        8      0.074      0.024      0.055      0.060      0.130      0.304      0.452      0.110      0.067
+sadness      6      0.064      0.021      0.048      0.051      0.089      0.222      0.341      0.089      0.051
+contempt     8      0.073      0.024      0.054      0.058      0.106      0.209      0.322      0.105      0.065
+surprise     8      0.072      0.024      0.054      0.056      0.074      0.158      0.249      0.100      0.063
+fear         8      0.079      0.027      0.060      0.066      0.111      0.246      0.357      0.130      0.083
+disgust      8      0.071      0.024      0.053      0.060      0.121      0.273      0.404      0.108      0.066
+  rapporto rispetto al neutro:
+happiness            1.28       1.27       1.28       1.29       1.22       1.12       1.10       1.27       1.40
+anger                0.91       0.90       0.91       0.91       1.02       1.05       1.03       0.91       0.93
+sadness              0.79       0.78       0.78       0.78       0.69       0.76       0.78       0.74       0.70
+contempt             0.89       0.89       0.89       0.88       0.83       0.72       0.73       0.87       0.89
+surprise             0.88       0.88       0.88       0.85       0.58       0.54       0.57       0.83       0.87
+fear                 0.97       1.00       0.98       0.99       0.87       0.85       0.81       1.08       1.14
+disgust              0.87       0.89       0.87       0.90       0.95       0.94       0.92       0.90       0.91
+
+SPEAKER 6 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.061      0.019      0.045      0.050      0.079      0.166      0.237      0.089      0.034
+happiness    8      0.080      0.026      0.060      0.066      0.099      0.198      0.277      0.111      0.046
+anger        8      0.054      0.017      0.040      0.045      0.079      0.176      0.251      0.079      0.030
+sadness      6      0.047      0.015      0.035      0.039      0.059      0.135      0.196      0.062      0.024
+contempt     8      0.054      0.017      0.040      0.044      0.066      0.126      0.181      0.073      0.029
+surprise     8      0.052      0.017      0.039      0.041      0.050      0.096      0.138      0.069      0.027
+fear         8      0.059      0.019      0.044      0.051      0.071      0.150      0.207      0.100      0.038
+disgust      8      0.052      0.017      0.038      0.045      0.076      0.162      0.235      0.078      0.030
+  rapporto rispetto al neutro:
+happiness            1.31       1.36       1.33       1.32       1.25       1.19       1.17       1.26       1.37
+anger                0.90       0.89       0.89       0.90       1.00       1.06       1.06       0.89       0.88
+sadness              0.78       0.79       0.78       0.78       0.74       0.81       0.83       0.69       0.72
+contempt             0.89       0.90       0.90       0.87       0.83       0.76       0.76       0.83       0.85
+surprise             0.87       0.87       0.87       0.82       0.63       0.58       0.58       0.78       0.82
+fear                 0.98       1.02       0.99       1.02       0.90       0.90       0.87       1.13       1.14
+disgust              0.86       0.88       0.86       0.90       0.96       0.98       0.99       0.88       0.89
+
+SPEAKER 6 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      5.996      2.832      4.207     30.535     47.413     42.953     18.121      8.288      8.856
+happiness    8      6.979      3.633      5.106     36.935     52.399     48.119     21.583      9.934     12.171
+anger        8      5.741      2.680      4.071     30.456     48.525     38.353     16.576      7.688      8.491
+sadness      6      5.316      2.481      3.460     24.038     36.386     32.273     14.209      6.410      7.590
+contempt     8      5.782      2.648      3.303     23.208     35.639     38.327     17.403      7.210      8.629
+surprise     8      5.158      2.791      3.028     18.422     25.296     29.582     14.357      7.185      8.618
+fear         8      5.770      2.973      3.916     26.846     36.223     29.837     14.211      8.859     10.272
+disgust      8      6.063      2.826      4.306     28.339     40.664     34.402     15.189      7.380      8.854
+  rapporto rispetto al neutro:
+happiness            1.16       1.28       1.21       1.21       1.11       1.12       1.19       1.20       1.37
+anger                0.96       0.95       0.97       1.00       1.02       0.89       0.91       0.93       0.96
+sadness              0.89       0.88       0.82       0.79       0.77       0.75       0.78       0.77       0.86
+contempt             0.96       0.93       0.79       0.76       0.75       0.89       0.96       0.87       0.97
+surprise             0.86       0.99       0.72       0.60       0.53       0.69       0.79       0.87       0.97
+fear                 0.96       1.05       0.93       0.88       0.76       0.69       0.78       1.07       1.16
+disgust              1.01       1.00       1.02       0.93       0.86       0.80       0.84       0.89       1.00
+
+SPEAKER 6 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=0.8  picco_max_medio=1938 gradi/s  giunti=[('RightHandRing2', 6), ('RightHandPinky2', 5), ('RightHandPinky1', 3)]
+  happiness  n= 8  frame_sospetti=1.0  picco_max_medio=2213 gradi/s  giunti=[('RightHandPinky2', 3), ('LeftHandIndex2', 1), ('RightHandIndex2', 1)]
+  anger      n= 8  frame_sospetti=0.4  picco_max_medio=1663 gradi/s  giunti=[('LeftForeArm', 4), ('RightHandPinky2', 1), ('RightHandRing2', 1)]
+  sadness    n= 6  frame_sospetti=0.8  picco_max_medio=1948 gradi/s  giunti=[('RightHandMiddle2', 2), ('LeftHandRing2', 1), ('LeftForeArm', 1)]
+  contempt   n= 8  frame_sospetti=0.9  picco_max_medio=1870 gradi/s  giunti=[('RightHandPinky2', 4), ('RightHandRing2', 2), ('LeftForeArm', 1)]
+  surprise   n= 8  frame_sospetti=1.6  picco_max_medio=1972 gradi/s  giunti=[('RightHandRing2', 3), ('LeftHandRing2', 1), ('LeftHandIndex2', 1)]
+  fear       n= 8  frame_sospetti=0.6  picco_max_medio=1905 gradi/s  giunti=[('LeftHandMiddle2', 2), ('RightHandMiddle1', 2), ('RightHandPinky2', 2)]
+  disgust    n= 8  frame_sospetti=0.6  picco_max_medio=1896 gradi/s  giunti=[('RightHandPinky2', 3), ('LeftHandPinky1', 1), ('LeftForeArm', 1)]
+
+SPEAKER 7 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.063      0.023      0.050      0.060      0.110      0.233      0.366      0.054      0.025
+happiness    8      0.077      0.027      0.060      0.074      0.154      0.324      0.485      0.066      0.029
+anger        8      0.061      0.022      0.048      0.063      0.150      0.322      0.471      0.043      0.019
+sadness      6      0.053      0.019      0.042      0.054      0.102      0.224      0.325      0.043      0.019
+contempt     8      0.060      0.022      0.047      0.060      0.138      0.297      0.457      0.051      0.022
+surprise     8      0.071      0.027      0.056      0.070      0.190      0.381      0.546      0.060      0.026
+fear         8      0.065      0.022      0.050      0.069      0.148      0.289      0.413      0.055      0.024
+disgust      8      0.067      0.023      0.050      0.071      0.196      0.399      0.582      0.044      0.019
+  rapporto rispetto al neutro:
+happiness            1.22       1.20       1.20       1.24       1.40       1.39       1.33       1.22       1.20
+anger                0.96       0.96       0.96       1.05       1.36       1.38       1.29       0.80       0.79
+sadness              0.84       0.85       0.84       0.90       0.93       0.96       0.89       0.81       0.79
+contempt             0.94       0.96       0.94       1.01       1.25       1.28       1.25       0.94       0.91
+surprise             1.12       1.16       1.13       1.18       1.73       1.63       1.49       1.12       1.05
+fear                 1.03       0.96       1.01       1.15       1.34       1.24       1.13       1.03       0.96
+disgust              1.06       0.99       1.01       1.19       1.78       1.71       1.59       0.81       0.77
+
+SPEAKER 7 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.049      0.018      0.039      0.048      0.080      0.154      0.229      0.038      0.015
+happiness    8      0.061      0.022      0.048      0.060      0.112      0.216      0.307      0.049      0.018
+anger        8      0.051      0.018      0.040      0.052      0.100      0.210      0.294      0.032      0.013
+sadness      6      0.042      0.015      0.033      0.042      0.067      0.133      0.189      0.031      0.012
+contempt     8      0.049      0.018      0.039      0.050      0.097      0.190      0.281      0.038      0.015
+surprise     8      0.059      0.022      0.047      0.058      0.126      0.251      0.349      0.047      0.018
+fear         8      0.052      0.018      0.041      0.055      0.101      0.196      0.274      0.045      0.016
+disgust      8      0.054      0.018      0.041      0.056      0.129      0.262      0.366      0.034      0.013
+  rapporto rispetto al neutro:
+happiness            1.24       1.23       1.23       1.25       1.40       1.40       1.34       1.29       1.26
+anger                1.04       1.03       1.03       1.10       1.25       1.36       1.28       0.82       0.89
+sadness              0.86       0.84       0.84       0.89       0.85       0.86       0.82       0.82       0.84
+contempt             1.00       1.02       1.00       1.05       1.22       1.23       1.22       0.99       1.02
+surprise             1.21       1.26       1.21       1.22       1.58       1.63       1.52       1.23       1.23
+fear                 1.07       0.99       1.04       1.15       1.27       1.27       1.20       1.18       1.12
+disgust              1.11       1.03       1.04       1.18       1.62       1.69       1.59       0.90       0.92
+
+SPEAKER 7 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      7.905      3.092      4.700     26.656     39.736     34.548     17.970      5.506      5.212
+happiness    8     12.058      3.822      6.457     37.001     49.356     38.667     19.624      6.732      6.266
+anger        8      9.735      3.260      6.465     33.120     48.950     34.144     15.796      5.898      4.678
+sadness      6      8.130      2.838      5.085     23.827     38.668     26.618     15.102      4.825      4.539
+contempt     8      9.828      3.112      5.878     35.641     43.223     38.762     20.545      5.576      5.188
+surprise     8     14.327      3.912      6.964     44.330     44.528     34.738     20.869      6.365      5.766
+fear         8     11.880      3.304      6.967     32.204     44.578     34.909     20.946      6.027      5.109
+disgust      8     15.381      3.415      8.206     46.982     53.802     42.999     21.839      5.743      4.473
+  rapporto rispetto al neutro:
+happiness            1.53       1.24       1.37       1.39       1.24       1.12       1.09       1.22       1.20
+anger                1.23       1.05       1.38       1.24       1.23       0.99       0.88       1.07       0.90
+sadness              1.03       0.92       1.08       0.89       0.97       0.77       0.84       0.88       0.87
+contempt             1.24       1.01       1.25       1.34       1.09       1.12       1.14       1.01       1.00
+surprise             1.81       1.27       1.48       1.66       1.12       1.01       1.16       1.16       1.11
+fear                 1.50       1.07       1.48       1.21       1.12       1.01       1.17       1.09       0.98
+disgust              1.95       1.10       1.75       1.76       1.35       1.24       1.22       1.04       0.86
+
+SPEAKER 7 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=0.5  picco_max_medio=1669 gradi/s  giunti=[('LeftHandRing1', 6), ('LeftHandMiddle2', 5), ('LeftHandRing2', 5)]
+  happiness  n= 8  frame_sospetti=0.5  picco_max_medio=1792 gradi/s  giunti=[('LeftHandRing1', 3), ('LeftHandMiddle2', 2), ('LeftHandRing2', 2)]
+  anger      n= 8  frame_sospetti=0.0  picco_max_medio=1381 gradi/s  giunti=[('LeftHandRing1', 4), ('LeftHandMiddle1', 1), ('LeftHandMiddle2', 1)]
+  sadness    n= 6  frame_sospetti=0.2  picco_max_medio=1629 gradi/s  giunti=[('LeftHandMiddle2', 4), ('LeftHandRing2', 2)]
+  contempt   n= 8  frame_sospetti=0.6  picco_max_medio=1692 gradi/s  giunti=[('LeftHandRing2', 6), ('RightHandMiddle2', 1), ('RightHandIndex2', 1)]
+  surprise   n= 8  frame_sospetti=0.5  picco_max_medio=1699 gradi/s  giunti=[('RightHandIndex2', 3), ('LeftHandMiddle2', 1), ('LeftHandIndex2', 1)]
+  fear       n= 8  frame_sospetti=0.4  picco_max_medio=1918 gradi/s  giunti=[('LeftHandRing2', 2), ('LeftHandRing1', 2), ('LeftHandMiddle2', 1)]
+  disgust    n= 8  frame_sospetti=1.4  picco_max_medio=2315 gradi/s  giunti=[('LeftHandRing2', 4), ('RightHandMiddle2', 2), ('LeftHandRing1', 1)]
+
+SPEAKER 8 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.059      0.017      0.040      0.053      0.126      0.362      0.579      0.067      0.039
+happiness    8      0.083      0.024      0.057      0.078      0.171      0.463      0.735      0.100      0.058
+anger        8      0.059      0.017      0.040      0.054      0.121      0.354      0.573      0.058      0.036
+sadness      6      0.075      0.022      0.052      0.064      0.126      0.310      0.504      0.098      0.051
+contempt     8      0.073      0.021      0.049      0.064      0.135      0.335      0.533      0.080      0.052
+surprise     8      0.078      0.022      0.053      0.071      0.154      0.370      0.582      0.089      0.051
+fear         8      0.075      0.022      0.052      0.070      0.161      0.343      0.531      0.078      0.050
+disgust      8      0.062      0.018      0.042      0.057      0.137      0.338      0.528      0.064      0.035
+  rapporto rispetto al neutro:
+happiness            1.39       1.42       1.42       1.48       1.36       1.28       1.27       1.49       1.48
+anger                1.00       0.97       1.00       1.03       0.96       0.98       0.99       0.86       0.91
+sadness              1.27       1.29       1.29       1.21       1.00       0.86       0.87       1.47       1.31
+contempt             1.22       1.22       1.22       1.21       1.07       0.93       0.92       1.20       1.34
+surprise             1.32       1.31       1.32       1.34       1.22       1.02       1.01       1.33       1.29
+fear                 1.27       1.30       1.30       1.32       1.27       0.95       0.92       1.17       1.28
+disgust              1.05       1.04       1.05       1.07       1.09       0.93       0.91       0.95       0.90
+
+SPEAKER 8 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.038      0.011      0.025      0.036      0.085      0.257      0.414      0.031      0.013
+happiness    8      0.058      0.016      0.040      0.056      0.124      0.356      0.576      0.062      0.024
+anger        8      0.039      0.011      0.026      0.038      0.087      0.260      0.417      0.025      0.011
+sadness      6      0.054      0.016      0.037      0.047      0.089      0.223      0.374      0.062      0.024
+contempt     8      0.050      0.014      0.033      0.046      0.095      0.238      0.380      0.046      0.020
+surprise     8      0.054      0.015      0.036      0.050      0.107      0.264      0.428      0.047      0.019
+fear         8      0.050      0.014      0.034      0.048      0.104      0.227      0.360      0.040      0.016
+disgust      8      0.042      0.012      0.028      0.040      0.094      0.239      0.379      0.030      0.013
+  rapporto rispetto al neutro:
+happiness            1.53       1.56       1.57       1.56       1.45       1.39       1.39       2.02       1.85
+anger                1.02       1.03       1.05       1.05       1.03       1.01       1.01       0.81       0.85
+sadness              1.41       1.47       1.47       1.32       1.04       0.87       0.90       2.00       1.83
+contempt             1.32       1.32       1.32       1.27       1.12       0.93       0.92       1.50       1.50
+surprise             1.42       1.42       1.43       1.40       1.25       1.03       1.03       1.53       1.42
+fear                 1.30       1.32       1.34       1.33       1.22       0.88       0.87       1.31       1.23
+disgust              1.09       1.09       1.10       1.10       1.11       0.93       0.92       0.96       0.98
+
+SPEAKER 8 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      5.036      2.520      4.973     37.004     69.665     57.604     50.820      6.206      6.468
+happiness    8      7.060      3.417      8.040     49.500     81.456     65.871     55.897      8.828      8.179
+anger        8      6.881      2.607      6.346     37.238     70.197     59.647     57.953      5.820      5.323
+sadness      6      6.921      3.149      5.940     34.772     67.560     58.719     56.087      9.381      7.536
+contempt     8      6.638      2.870      6.443     39.219     63.835     58.354     55.244      7.453      8.947
+surprise     8      6.311      3.030      6.502     42.470     63.552     54.901     49.060      8.489      7.109
+fear         8      6.221      3.187      6.668     39.569     64.630     54.138     49.486      8.094      7.122
+disgust      8      5.978      2.621      5.972     38.325     58.029     47.662     41.985      6.375      5.857
+  rapporto rispetto al neutro:
+happiness            1.40       1.36       1.62       1.34       1.17       1.14       1.10       1.42       1.26
+anger                1.37       1.03       1.28       1.01       1.01       1.04       1.14       0.94       0.82
+sadness              1.37       1.25       1.19       0.94       0.97       1.02       1.10       1.51       1.17
+contempt             1.32       1.14       1.30       1.06       0.92       1.01       1.09       1.20       1.38
+surprise             1.25       1.20       1.31       1.15       0.91       0.95       0.97       1.37       1.10
+fear                 1.24       1.26       1.34       1.07       0.93       0.94       0.97       1.30       1.10
+disgust              1.19       1.04       1.20       1.04       0.83       0.83       0.83       1.03       0.91
+
+SPEAKER 8 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=72.7  picco_max_medio=6185 gradi/s  giunti=[('RightForeArm', 13), ('RightHandPinky1', 3), ('LeftHandRing2', 3)]
+  happiness  n= 8  frame_sospetti=64.2  picco_max_medio=4040 gradi/s  giunti=[('RightHandRing2', 3), ('LeftHandMiddle2', 2), ('RightForeArm', 2)]
+  anger      n= 8  frame_sospetti=65.4  picco_max_medio=4654 gradi/s  giunti=[('LeftHandRing2', 2), ('RightHandRing2', 2), ('RightHandPinky1', 1)]
+  sadness    n= 6  frame_sospetti=69.2  picco_max_medio=6587 gradi/s  giunti=[('RightForeArm', 6)]
+  contempt   n= 8  frame_sospetti=90.1  picco_max_medio=6457 gradi/s  giunti=[('RightForeArm', 4), ('RightHand', 1), ('LeftFoot', 1)]
+  surprise   n= 8  frame_sospetti=52.5  picco_max_medio=5877 gradi/s  giunti=[('RightForeArm', 3), ('RightHandRing2', 3), ('LeftHandMiddle2', 1)]
+  fear       n= 8  frame_sospetti=46.9  picco_max_medio=4778 gradi/s  giunti=[('RightHandPinky1', 2), ('RightForeArm', 2), ('RightHandRing2', 2)]
+  disgust    n= 8  frame_sospetti=42.4  picco_max_medio=4263 gradi/s  giunti=[('RightForeArm', 2), ('RightHandRing2', 2), ('RightHandPinky1', 1)]
+
+SPEAKER 9 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.081      0.025      0.059      0.064      0.141      0.320      0.511      0.055      0.027
+happiness    9      0.092      0.029      0.066      0.073      0.177      0.413      0.632      0.068      0.032
+anger        8      0.085      0.026      0.061      0.067      0.164      0.383      0.588      0.047      0.020
+sadness      6      0.057      0.017      0.040      0.044      0.094      0.225      0.339      0.032      0.013
+contempt     8      0.076      0.023      0.054      0.057      0.117      0.281      0.422      0.049      0.021
+surprise     8      0.074      0.024      0.054      0.058      0.114      0.251      0.393      0.048      0.022
+fear         8      0.065      0.020      0.047      0.052      0.115      0.261      0.407      0.036      0.015
+disgust      8      0.069      0.021      0.049      0.054      0.115      0.261      0.416      0.033      0.013
+  rapporto rispetto al neutro:
+happiness            1.14       1.15       1.13       1.14       1.26       1.29       1.24       1.22       1.21
+anger                1.05       1.04       1.04       1.04       1.16       1.20       1.15       0.85       0.73
+sadness              0.70       0.68       0.68       0.69       0.67       0.70       0.66       0.58       0.51
+contempt             0.94       0.92       0.92       0.89       0.83       0.88       0.83       0.89       0.79
+surprise             0.92       0.94       0.92       0.91       0.81       0.79       0.77       0.87       0.81
+fear                 0.80       0.80       0.79       0.80       0.82       0.82       0.80       0.65       0.58
+disgust              0.86       0.82       0.84       0.84       0.82       0.82       0.81       0.60       0.50
+
+SPEAKER 9 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.060      0.018      0.044      0.049      0.090      0.188      0.289      0.033      0.012
+happiness    9      0.068      0.021      0.050      0.056      0.116      0.253      0.387      0.046      0.016
+anger        8      0.060      0.019      0.044      0.050      0.103      0.220      0.328      0.031      0.011
+sadness      6      0.043      0.013      0.031      0.034      0.051      0.106      0.150      0.021      0.008
+contempt     8      0.056      0.017      0.040      0.044      0.071      0.145      0.211      0.034      0.012
+surprise     8      0.054      0.017      0.040      0.044      0.069      0.134      0.198      0.030      0.011
+fear         8      0.047      0.015      0.034      0.038      0.066      0.129      0.194      0.025      0.009
+disgust      8      0.049      0.015      0.036      0.040      0.065      0.133      0.191      0.023      0.009
+  rapporto rispetto al neutro:
+happiness            1.15       1.16       1.14       1.14       1.29       1.34       1.34       1.38       1.32
+anger                1.01       1.01       1.01       1.01       1.15       1.16       1.14       0.92       0.93
+sadness              0.72       0.71       0.70       0.70       0.57       0.56       0.52       0.62       0.65
+contempt             0.94       0.92       0.91       0.88       0.79       0.77       0.73       1.01       0.99
+surprise             0.91       0.94       0.91       0.88       0.77       0.71       0.69       0.91       0.92
+fear                 0.79       0.79       0.77       0.78       0.74       0.69       0.67       0.75       0.78
+disgust              0.82       0.81       0.81       0.80       0.72       0.70       0.66       0.68       0.71
+
+SPEAKER 9 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      8.415      3.193      5.434     30.592     70.396     54.330     22.216      7.129      5.337
+happiness    9      9.796      3.555      6.215     38.643     76.516     60.938     26.615      8.223      6.362
+anger        8      8.767      3.266      6.079     37.453     73.625     55.488     25.652      6.976      4.988
+sadness      6      6.661      2.296      3.945     21.627     44.322     30.959     17.794      5.005      3.779
+contempt     8      7.645      3.164      5.262     24.213     53.548     38.097     16.108      6.148      4.522
+surprise     8      7.776      3.142      5.128     24.161     50.785     38.911     16.597      6.596      4.867
+fear         8      6.913      2.600      4.934     24.651     51.742     38.335     17.082      5.483      3.954
+disgust      8      7.371      2.622      5.205     25.386     49.959     39.846     16.962      5.448      3.782
+  rapporto rispetto al neutro:
+happiness            1.16       1.11       1.14       1.26       1.09       1.12       1.20       1.15       1.19
+anger                1.04       1.02       1.12       1.22       1.05       1.02       1.15       0.98       0.93
+sadness              0.79       0.72       0.73       0.71       0.63       0.57       0.80       0.70       0.71
+contempt             0.91       0.99       0.97       0.79       0.76       0.70       0.73       0.86       0.85
+surprise             0.92       0.98       0.94       0.79       0.72       0.72       0.75       0.93       0.91
+fear                 0.82       0.81       0.91       0.81       0.74       0.71       0.77       0.77       0.74
+disgust              0.88       0.82       0.96       0.83       0.71       0.73       0.76       0.76       0.71
+
+SPEAKER 9 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=3.4  picco_max_medio=2432 gradi/s  giunti=[('Neck1', 7), ('RightHandPinky1', 4), ('RightHandRing2', 4)]
+  happiness  n= 9  frame_sospetti=4.0  picco_max_medio=2750 gradi/s  giunti=[('RightHandPinky2', 4), ('Neck1', 1), ('LeftFoot', 1)]
+  anger      n= 8  frame_sospetti=0.8  picco_max_medio=2014 gradi/s  giunti=[('RightHandPinky2', 3), ('RightHandIndex2', 2), ('RightHandPinky1', 2)]
+  sadness    n= 6  frame_sospetti=0.2  picco_max_medio=1520 gradi/s  giunti=[('RightHandRing1', 2), ('RightHandPinky1', 1), ('LeftHandMiddle2', 1)]
+  contempt   n= 8  frame_sospetti=1.2  picco_max_medio=3259 gradi/s  giunti=[('RightHandIndex2', 2), ('LeftHand', 2), ('RightHandPinky1', 1)]
+  surprise   n= 8  frame_sospetti=0.5  picco_max_medio=1792 gradi/s  giunti=[('RightHandRing2', 4), ('RightHandPinky1', 3), ('Neck1', 1)]
+  fear       n= 8  frame_sospetti=0.4  picco_max_medio=1524 gradi/s  giunti=[('RightHandPinky1', 4), ('LeftHandRing2', 1), ('RightForeArm', 1)]
+  disgust    n= 8  frame_sospetti=0.2  picco_max_medio=1399 gradi/s  giunti=[('RightHandPinky1', 5), ('Neck1', 1), ('RightHandIndex2', 1)]
+
+SPEAKER 11 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.036      0.012      0.027      0.030      0.079      0.190      0.303      0.028      0.014
+happiness    8      0.033      0.011      0.025      0.028      0.085      0.200      0.335      0.017      0.009
+anger        8      0.029      0.010      0.022      0.025      0.073      0.189      0.292      0.013      0.008
+sadness      6      0.023      0.008      0.018      0.020      0.061      0.180      0.274      0.011      0.007
+contempt     8      0.025      0.008      0.019      0.022      0.073      0.217      0.339      0.012      0.007
+surprise     8      0.023      0.008      0.017      0.020      0.060      0.138      0.249      0.012      0.006
+fear         8      0.026      0.009      0.020      0.023      0.058      0.130      0.225      0.016      0.008
+disgust      7      0.022      0.008      0.017      0.020      0.058      0.143      0.252      0.012      0.007
+  rapporto rispetto al neutro:
+happiness            0.92       0.90       0.91       0.95       1.08       1.05       1.10       0.58       0.63
+anger                0.82       0.81       0.82       0.84       0.92       0.99       0.96       0.47       0.60
+sadness              0.63       0.66       0.65       0.67       0.77       0.95       0.90       0.39       0.47
+contempt             0.69       0.70       0.69       0.73       0.93       1.14       1.12       0.43       0.50
+surprise             0.63       0.65       0.63       0.68       0.75       0.73       0.82       0.43       0.45
+fear                 0.73       0.74       0.75       0.79       0.73       0.68       0.74       0.56       0.55
+disgust              0.62       0.66       0.64       0.67       0.74       0.75       0.83       0.43       0.50
+
+SPEAKER 11 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.027      0.009      0.020      0.023      0.060      0.149      0.234      0.019      0.008
+happiness    8      0.024      0.008      0.018      0.022      0.064      0.154      0.256      0.011      0.005
+anger        8      0.022      0.007      0.016      0.019      0.056      0.146      0.216      0.009      0.006
+sadness      6      0.017      0.006      0.013      0.016      0.046      0.137      0.202      0.008      0.005
+contempt     8      0.020      0.007      0.015      0.018      0.057      0.168      0.259      0.009      0.005
+surprise     8      0.017      0.006      0.013      0.016      0.045      0.105      0.187      0.009      0.004
+fear         8      0.019      0.006      0.015      0.018      0.043      0.098      0.171      0.009      0.004
+disgust      7      0.016      0.006      0.013      0.015      0.043      0.103      0.182      0.008      0.004
+  rapporto rispetto al neutro:
+happiness            0.89       0.89       0.89       0.94       1.06       1.04       1.09       0.61       0.63
+anger                0.79       0.82       0.80       0.84       0.92       0.98       0.93       0.49       0.69
+sadness              0.64       0.67       0.66       0.68       0.76       0.92       0.86       0.43       0.58
+contempt             0.72       0.74       0.73       0.77       0.95       1.13       1.11       0.48       0.60
+surprise             0.64       0.68       0.65       0.71       0.75       0.71       0.80       0.48       0.54
+fear                 0.68       0.71       0.71       0.76       0.72       0.66       0.73       0.50       0.54
+disgust              0.60       0.63       0.62       0.66       0.72       0.69       0.78       0.40       0.52
+
+SPEAKER 11 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      4.115      1.505      2.236     19.453     36.272     32.433     13.172      3.907      4.026
+happiness    8      4.492      1.440      2.568     19.053     44.238     40.677     14.191      3.114      3.060
+anger        8      4.361      1.316      2.503     17.133     38.699     27.932     11.833      2.438      2.515
+sadness      6      3.649      1.213      1.968     13.479     33.404     25.656     11.665      2.159      1.938
+contempt     8      4.270      1.254      2.170     19.772     43.871     31.624     12.088      2.346      2.049
+surprise     8      3.908      1.158      2.155     14.596     37.920     36.466     11.772      2.247      2.326
+fear         8      3.293      1.153      2.226     12.982     31.040     29.985     11.407      2.343      2.711
+disgust      7      3.335      1.167      2.168     13.814     33.499     31.082     12.240      1.965      1.927
+  rapporto rispetto al neutro:
+happiness            1.09       0.96       1.15       0.98       1.22       1.25       1.08       0.80       0.76
+anger                1.06       0.87       1.12       0.88       1.07       0.86       0.90       0.62       0.62
+sadness              0.89       0.81       0.88       0.69       0.92       0.79       0.89       0.55       0.48
+contempt             1.04       0.83       0.97       1.02       1.21       0.98       0.92       0.60       0.51
+surprise             0.95       0.77       0.96       0.75       1.05       1.12       0.89       0.58       0.58
+fear                 0.80       0.77       1.00       0.67       0.86       0.92       0.87       0.60       0.67
+disgust              0.81       0.77       0.97       0.71       0.92       0.96       0.93       0.50       0.48
+
+SPEAKER 11 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=2.9  picco_max_medio=5377 gradi/s  giunti=[('LeftForeArm', 7), ('LeftHandRing2', 6), ('RightHandRing2', 4)]
+  happiness  n= 8  frame_sospetti=0.8  picco_max_medio=2028 gradi/s  giunti=[('LeftHandRing2', 3), ('RightHandRing2', 2), ('LeftForeArm', 1)]
+  anger      n= 8  frame_sospetti=0.2  picco_max_medio=1714 gradi/s  giunti=[('LeftHandPinky1', 2), ('LeftHandMiddle2', 1), ('LeftHandRing2', 1)]
+  sadness    n= 6  frame_sospetti=0.7  picco_max_medio=1940 gradi/s  giunti=[('RightHandIndex2', 2), ('LeftHandIndex2', 1), ('LeftHandRing2', 1)]
+  contempt   n= 8  frame_sospetti=0.6  picco_max_medio=1933 gradi/s  giunti=[('LeftHandRing2', 3), ('LeftHandMiddle2', 2), ('RightHandRing2', 2)]
+  surprise   n= 8  frame_sospetti=0.6  picco_max_medio=1809 gradi/s  giunti=[('RightHandIndex2', 3), ('LeftHandRing2', 2), ('LeftHandPinky2', 2)]
+  fear       n= 8  frame_sospetti=1.2  picco_max_medio=1991 gradi/s  giunti=[('LeftHandRing2', 5), ('LeftHandPinky1', 1), ('RightHandRing2', 1)]
+  disgust    n= 7  frame_sospetti=0.6  picco_max_medio=1814 gradi/s  giunti=[('LeftHandRing2', 4), ('LeftHandRing1', 1), ('RightHandPinky1', 1)]
+
+SPEAKER 21 - velocita' di posizione normalizzata (lunghezze arto superiore / s): MEDIA sul tempo, poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.065      0.020      0.047      0.058      0.225      0.375      0.558      0.052      0.029
+happiness    8      0.178      0.047      0.120      0.140      0.488      0.696      0.955      0.143      0.086
+anger        8      0.116      0.033      0.075      0.095      0.358      0.572      0.759      0.086      0.042
+sadness      6      0.081      0.026      0.063      0.070      0.205      0.369      0.539      0.065      0.038
+contempt     8      0.081      0.026      0.060      0.064      0.178      0.253      0.387      0.054      0.027
+surprise     8      0.116      0.034      0.080      0.095      0.334      0.501      0.710      0.073      0.042
+fear         8      0.110      0.034      0.081      0.092      0.237      0.365      0.509      0.116      0.081
+disgust      8      0.087      0.028      0.063      0.072      0.149      0.242      0.391      0.066      0.039
+  rapporto rispetto al neutro:
+happiness            2.73       2.29       2.53       2.40       2.16       1.86       1.71       2.75       3.00
+anger                1.78       1.61       1.58       1.63       1.59       1.52       1.36       1.66       1.48
+sadness              1.25       1.28       1.33       1.21       0.91       0.98       0.97       1.25       1.33
+contempt             1.24       1.29       1.26       1.09       0.79       0.68       0.69       1.04       0.95
+surprise             1.78       1.68       1.69       1.63       1.48       1.34       1.27       1.40       1.46
+fear                 1.69       1.69       1.70       1.57       1.05       0.97       0.91       2.22       2.84
+disgust              1.34       1.36       1.34       1.24       0.66       0.65       0.70       1.26       1.35
+
+SPEAKER 21 - velocita' di posizione normalizzata: MEDIANA sul tempo (robusta ai picchi), poi media su sequenze
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24      0.047      0.015      0.035      0.044      0.120      0.188      0.261      0.030      0.013
+happiness    8      0.119      0.032      0.080      0.099      0.291      0.406      0.526      0.080      0.037
+anger        8      0.081      0.023      0.054      0.068      0.174      0.247      0.313      0.049      0.020
+sadness      6      0.057      0.018      0.043      0.050      0.109      0.161      0.218      0.034      0.015
+contempt     8      0.060      0.018      0.043      0.047      0.097      0.125      0.178      0.030      0.013
+surprise     8      0.086      0.025      0.059      0.072      0.196      0.285      0.383      0.048      0.023
+fear         8      0.079      0.025      0.058      0.067      0.132      0.197      0.269      0.066      0.029
+disgust      8      0.059      0.019      0.043      0.051      0.078      0.114      0.172      0.034      0.015
+  rapporto rispetto al neutro:
+happiness            2.55       2.14       2.33       2.27       2.43       2.16       2.01       2.71       2.83
+anger                1.73       1.58       1.57       1.55       1.45       1.32       1.20       1.66       1.52
+sadness              1.21       1.19       1.24       1.14       0.91       0.86       0.83       1.16       1.13
+contempt             1.28       1.24       1.23       1.09       0.81       0.67       0.68       1.02       0.98
+surprise             1.83       1.69       1.71       1.65       1.63       1.52       1.47       1.61       1.74
+fear                 1.70       1.70       1.69       1.54       1.10       1.05       1.03       2.22       2.23
+disgust              1.27       1.28       1.24       1.16       0.65       0.61       0.66       1.15       1.14
+
+SPEAKER 21 - velocita' angolare locale (gradi/s): media
+emozione     n      testa     tronco     spalle    braccia avambracci      polsi       dita     bacino      gambe
+neutral     24     15.907      3.947      9.489     46.835     54.248     46.708     24.011      7.622      6.651
+happiness    8     40.553      7.228     16.074     87.542     90.159     76.480     34.554     19.584     19.959
+anger        8     28.363      5.587     13.154     68.130     69.659     50.457     29.937     13.529     10.123
+sadness      6     22.313      4.683     11.048     50.030     63.723     47.318     25.071      9.945      7.723
+contempt     8     23.429      4.988     10.701     42.666     51.623     43.889     32.865      7.521      7.410
+surprise     8     22.064      5.699     13.058     67.756     69.384     57.986     33.144     13.123     11.814
+fear         8     19.209      4.994     10.316     48.424     59.712     45.656     29.646     16.629     16.635
+disgust      8     22.875      4.970     11.069     39.830     51.203     54.508     32.061      7.851      9.313
+  rapporto rispetto al neutro:
+happiness            2.55       1.83       1.69       1.87       1.66       1.64       1.44       2.57       3.00
+anger                1.78       1.42       1.39       1.45       1.28       1.08       1.25       1.78       1.52
+sadness              1.40       1.19       1.16       1.07       1.17       1.01       1.04       1.30       1.16
+contempt             1.47       1.26       1.13       0.91       0.95       0.94       1.37       0.99       1.11
+surprise             1.39       1.44       1.38       1.45       1.28       1.24       1.38       1.72       1.78
+fear                 1.21       1.27       1.09       1.03       1.10       0.98       1.23       2.18       2.50
+disgust              1.44       1.26       1.17       0.85       0.94       1.17       1.34       1.03       1.40
+
+SPEAKER 21 - frame sospetti per emozione (media per sequenza) e giunto col picco massimo piu' frequente
+  neutral    n=24  frame_sospetti=4.4  picco_max_medio=3475 gradi/s  giunti=[('LeftHandMiddle2', 9), ('RightHandMiddle2', 5), ('LeftHandRing2', 4)]
+  happiness  n= 8  frame_sospetti=6.8  picco_max_medio=4142 gradi/s  giunti=[('RightHandMiddle2', 2), ('RightHandRing2', 1), ('Neck', 1)]
+  anger      n= 8  frame_sospetti=12.6  picco_max_medio=4433 gradi/s  giunti=[('LeftHandMiddle2', 3), ('RightHandIndex2', 2), ('RightHandIndex1', 2)]
+  sadness    n= 6  frame_sospetti=2.2  picco_max_medio=2636 gradi/s  giunti=[('Neck', 3), ('LeftHandRing2', 2), ('LeftHandPinky2', 1)]
+  contempt   n= 8  frame_sospetti=24.2  picco_max_medio=14503 gradi/s  giunti=[('LeftForeArm', 8)]
+  surprise   n= 8  frame_sospetti=5.4  picco_max_medio=3182 gradi/s  giunti=[('LeftHandRing2', 3), ('RightHandMiddle2', 2), ('LeftHandIndex2', 1)]
+  fear       n= 8  frame_sospetti=4.4  picco_max_medio=2830 gradi/s  giunti=[('RightHandMiddle2', 2), ('LeftHandRing2', 1), ('LeftHandThumb2', 1)]
+  disgust    n= 8  frame_sospetti=9.8  picco_max_medio=4808 gradi/s  giunti=[('Neck1', 5), ('LeftHandRing2', 1), ('RightHandRing2', 1)]
+
+Fatto. File in: C:\dati\beat\out_all

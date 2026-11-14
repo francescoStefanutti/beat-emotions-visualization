@@ -1,0 +1,30 @@
+VERIFICA INDIPENDENTE - 120 sequenze (corpo 120, viso 120)
+
+CORPO (tolleranza 1.2e-04, i CSV sono arrotondati a 4 decimali)
+  sequenze con differenza massima > tolleranza: 0 su 120
+  max |diff| ang_mean         4.99e-05
+  max |diff| ang_median       5.07e-05
+  max |diff| pos_mean         5.00e-05
+  max |diff| pos_norm_mean    4.99e-05
+  max |diff| pos_norm_median  4.99e-05
+  max |diff| scala braccio     4.80e-04 | max_ang_speed 4.90e-02
+  frame sospetti diversi: 0 | giunto del picco diverso: 0
+    peggiori: 4_lawrence_0_23_23 diff 5.10e-05 (gambe/ang_median)
+    peggiori: 1_wayne_0_20_20 diff 5.00e-05 (bacino/pos_mean)
+    peggiori: 1_wayne_0_56_56 diff 5.00e-05 (testa/pos_norm_median)
+    peggiori: 1_wayne_0_67_67 diff 5.00e-05 (avambracci/pos_mean)
+    peggiori: 1_wayne_0_74_74 diff 5.00e-05 (polsi/ang_mean)
+  firme dei canali BVH distinte: 1 (1 = stesso ordine di canali in tutti i file)
+  etichette emozione (csv grezzo) diverse da sequences.csv: 0
+
+VISO (tolleranza 2.0e-05)
+  sequenze con differenza > tolleranza: 0 su 120
+  max |diff| mean     5.00e-06
+  max |diff| std      5.00e-06
+  max |diff| p5       5.00e-06
+  max |diff| p95      5.00e-06
+  max |diff| max      5.00e-06
+  max |diff| motion   5.00e-06
+  pesi: minimo 0.000, massimo 1.000 | numero di frame diverso da sequences.csv: 0 | dispersione del passo temporale max 0.0000 s
+
+SEGNALAZIONI (0)

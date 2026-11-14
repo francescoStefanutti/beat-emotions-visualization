@@ -1,0 +1,15 @@
+# raw BEAT files (17 GB): download them or link them into data/raw/
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

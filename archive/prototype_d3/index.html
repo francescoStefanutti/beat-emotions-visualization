@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAT – emozioni e movimento</title>
+<!-- ?v=N dopo i file locali: cambiarlo quando si modifica il codice, cosi' il browser non usa la copia vecchia -->
+<link rel="stylesheet" href="style.css?v=6">
+
+</head>
+<body>
+<h1>Come attori diversi performano le emozioni</h1>
+<div class="controls"><label>Riferimento del neutro<select id="ref"><option value="all">Tutte le neutre campionate (24 per speaker)</option><option value="late">Solo le ultime (seq 43–64, 8–9 per speaker)</option><option value="other">Altre emozioni dello stesso speaker</option></select></label></div>
+<p class="note">Il neutro è registrato prima delle emozioni e in alcuni speaker cambia durante la sessione (per esempio solomon cala, ayana sale). Con “solo le ultime” il confronto è con le sequenze neutre più vicine nel tempo alle emozioni. Con “altre emozioni” ogni emozione è confrontata con la media delle altre sei dello stesso speaker, tutte registrate dopo il neutro: resta ciò che è specifico di quell’emozione. I risultati che cambiano molto tra i riferimenti sono i meno solidi.</p>
+<h2>Riepilogo: quali parti del corpo cambiano in ogni emozione</h2>
+<p class="sub">Ogni cella è la mediana tra gli speaker del rapporto con il riferimento scelto in alto. Le colonne sono in due blocchi: il <b>gesto</b> (parti del corpo misurate rispetto al bacino) e lo <b>spostamento del corpo</b> (bacino e gambe misurati nel mondo: oscillazioni del peso, passi). Con “relativo al globale” ogni parte del gesto è divisa per il movimento complessivo del gesto nella stessa cella (media geometrica dei 7 gruppi del gesto), così resta solo ciò che è specifico di quella parte; bacino e gambe restano come rapporto con il riferimento. Clic su una cella: la griglia sotto passa a quel gruppo.</p>
+<div class="controls"><label>Misura<select id="mmode"><option value="rel">Relativo al movimento globale</option><option value="abs">Rapporto con il riferimento</option></select></label></div>
+<div class="wrap"><svg id="msvg" role="img" aria-label="Matrice emozione per parte del corpo"></svg></div>
+<div class="note">Bordo spesso = almeno 9 speaker su 10 vanno nella stessa direzione (sopra o sotto ×1). Differenze di pochi punti percentuali sono dentro l’incertezza del neutro (circa 5%). I gruppi non sono misure indipendenti: la mano segue il movimento di braccio e avambraccio, quindi anche il “relativo” va letto con cautela. Scott e solomon camminano molto: per loro bacino e gambe misurano soprattutto quanto camminano.</div>
+<h2>Silhouette: dove si muove di più o di meno</h2>
+<div class="controls"><label>Emozione<select id="semo"></select></label></div>
+<div class="note" id="scap"></div>
+<div class="wrap"><svg id="ssvg" role="img" aria-label="Scheletro colorato per gruppo corporeo"></svg></div>
+<div class="note">Ogni osso ha il valore della matrice (misura e riferimento scelti sopra) per l’emozione selezionata: arancio = più movimento, blu = meno, grigio = nessuna differenza. Lo scheletro è una posa media di una sola sequenza (wayne, neutro) e serve solo da disegno. I gruppi corrispondono ai giunti dello scheletro: «clavicole» è la base del collo (cerchio centrale), «spalle» l’attacco del braccio, «gomiti», «polsi» la mano. Ogni osso prende il colore del suo giunto finale: il tratto dalla spalla al gomito è colorato come «gomiti». Il cerchio all’altezza delle anche è il «bacino» e le ossa sotto sono le «gambe»: misurano lo spostamento del corpo nel mondo. Clic su una parte: la griglia passa a quel gruppo.</div>
+<h2>Viso: quali movimenti cambiano in ogni emozione</h2>
+<p class="sub">Ogni cella è un’unità del viso (un blendshape; sinistro e destro uniti quando quasi identici) e mostra la mediana tra gli speaker del rapporto con il riferimento. Predefinito: il confronto con le altre emozioni dello stesso speaker, perché rispetto al neutro il viso cambia quasi ovunque in tutte le emozioni (il neutro è registrato a parte: effetto di blocco). Passa il mouse su una cella per i numeri; clic: la griglia sotto passa a quell’unità con lo stesso riferimento.</p>
+<div class="controls"><label>Misura del viso<select id="fmetric"></select></label><label>Confronto con<select id="fref"><option value="other">Altre emozioni dello stesso speaker</option><option value="all">Neutro (tutte le sequenze)</option><option value="late">Neutro (solo le ultime)</option></select></label></div>
+<div class="wrap"><svg id="fsvg" role="img" aria-label="Matrice emozione per unità del viso"></svg></div>
+<div class="note">Arancio = l’emozione ha un valore più alto del riferimento, blu = più basso; colore pieno da ×1,5 (o ×0,67) in su. Bordo spesso = almeno 9 speaker su 10 nella stessa direzione (con almeno 8 speaker). Grigio = rapporto calcolabile per meno di 5 speaker (media del riferimento troppo bassa: “base ≈ 0”). Le associazioni tra unità ed emozioni sono osservazioni su 10 attori, non regole.</div>
+<h2>Dettaglio per speaker</h2>
+<p class="sub">Ogni punto è una sequenza. La posizione è il rapporto con la media del riferimento scelto in alto, per lo stesso speaker (scala log₂, ×1 = come il riferimento). La fascia grigia è l’intervallo di riferimento: con il neutro, min–max delle sequenze neutre (il rumore normale); con le altre emozioni, min–max delle loro medie, segnate da trattini sotto la fascia. Un effetto è netto solo se i punti escono dalla fascia.</p>
+<div class="controls">
+  <label>Metrica<select id="metric"></select></label>
+  <label>Gruppo<select id="group"></select></label>
+</div>
+<div class="wrap"><svg id="svg" role="img" aria-label="Griglia speaker per emozione"></svg></div>
+<div id="info">Clic su una cella per selezionarla.</div>
+<div class="legend">● pieno = fuori dalla fascia di riferimento · ○ vuoto = dentro la fascia · ╷ trattini = medie delle altre emozioni (solo con quel riferimento) · ▶ fuori scala (oltre ×4 o sotto ×¼: disegnato sul bordo, posizione non reale) · ■ BVH con frame mancanti · ✕ etichetta dubbia o viso fermo (esclusa dai conteggi) · barra verticale = media · ⚠ speaker con qualità dubbia (rumore di tracciamento del BVH, solo metriche del corpo)</div>
+<div class="note" id="meta"></div>
+<div class="note">Con 6–8 sequenze per cella i risultati sono indicativi, non statistiche forti. Colore della cella: arancio = valore più alto del riferimento, blu = più basso. Il neutro è registrato in un blocco separato: una differenza dal neutro può includere effetti di sessione, non solo l’emozione. Il neutro è un campione di fino a 24 sequenze equidistanti scelte tra quelle disponibili. Per il viso si guarda un blendshape alla volta (sinistro e destro uniti quando quasi identici); “base ≈ 0” = media del riferimento troppo bassa per un rapporto affidabile (soglia scelta da noi).</div>
+<div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="js/reference.js?v=6"></script>
+<script src="js/matrix_calc.js?v=6"></script>
+<script src="js/pose.js?v=6"></script>
+<script src="js/silhouette.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
+</body>
+</html>

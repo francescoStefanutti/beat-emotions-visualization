@@ -1,0 +1,74 @@
+# BEAT: how emotions change movement
+
+Interactive visualization of the [BEAT dataset](https://github.com/PantoMatrix/BEAT): 10 actors speaking with 7 acted emotions, recorded with full-body motion capture. The page shows how fast each part of the body moves in each emotion compared with the same actor speaking in a neutral way, how much the actors differ from each other, and how the movement unfolds over the words of the text.
+
+Data visualization project, course CSC_51052.
+
+## Open the visualization
+
+Open `web/index.html` in a browser (double-click it in the file explorer). An internet connection is needed for D3 and the fonts. All the data the page needs is already in `web/data/`.
+
+- **Menu**: 7 animated skeletons, one per emotion (real recordings of one actor).
+- **Emotion page**: click a body part on the skeleton, then choose a chart:
+  - **Speed**: neutral and the emotion side by side, one dot per actor;
+  - **Ratio to neutral**: each actor's speed divided by their own neutral speed;
+  - **Over time**: the 10 actors read the same text; their movement is aligned on the words, with the median actor, the middle half of the actors and one followed actor whose skeleton plays in sync.
+- `web/face.html`: a first version with the face (35 face units grouped into 15 named movements).
+
+## Repository layout
+
+```
+pipeline/                 Python scripts, run in this order
+  beat_preprocess.py      download (Hugging Face) and body metrics -> data/processed/*.csv
+  beat_extra.py           face metrics, d3_summary.json export, per-recording timelines
+  beat_verify.py          independent recomputation of the CSVs from the raw files (check)
+  export_web_data.py      data of the web page -> web/data/web_data.js
+  export_web_time.py      data of the "Over time" view -> web/data/time/
+data/
+  raw/                    BEAT files from Hugging Face (not in the repository, 17 GB)
+  processed/              results of the pipeline (CSV, JSON, reports)
+web/                      the visualization (HTML, CSS, JavaScript with D3 v7)
+docs/handoff_v3_it.md     full project notes: data, methods, checks, decisions, results (Italian)
+archive/                  first D3 prototype and older versions of the notes
+```
+
+Code comments and the project notes are in Italian.
+
+## Data
+
+The raw data comes from the Hugging Face dataset `H-Liu1997/BEAT`, folder `beat_english_v0.2.1`: English speech, 10 actors with 4 hours of recordings (ids 1, 2, 3, 4, 6, 7, 8, 9, 11, 21), 8 emotions. We use 780 recordings: 24 neutral ones per actor, evenly spaced, and all the emotional ones.
+
+`data/raw/` must contain the folder `beat_english_v0.2.1/` as downloaded. `beat_preprocess.py` downloads it there; if you already have it elsewhere, link it instead of copying, for example on Windows:
+
+```
+mklink /J data\raw C:\path\to\your\download
+```
+
+`data/processed/` and `web/data/` are already in the repository, so the page works and `export_web_data.py` runs without the raw files. The menu animations, `export_web_time.py`, `beat_verify.py` and the first two steps of the pipeline need the raw files.
+
+## Run the pipeline
+
+Python 3.9 or later. Install the libraries with `pip install -r requirements.txt`. Every script uses `data/` of this repository by default (`--root` changes it). From the repository folder:
+
+```
+python pipeline/beat_preprocess.py --emotions 0,1,2,3,4,5,6,7 --per-emotion 24 --extras --jobs 4
+python pipeline/beat_extra.py face
+python pipeline/beat_extra.py faceaudit
+python pipeline/beat_extra.py export
+python pipeline/beat_verify.py --sample 120
+python pipeline/export_web_data.py
+python pipeline/export_web_time.py
+```
+
+- `beat_preprocess.py` downloads what is missing (add `--skip-download` to reuse `data/processed/listing.json` and the files already in `data/raw/`). With 4 processes it takes about 3 minutes on 780 recordings, plus the download time.
+- `beat_preprocess.py` always writes to `data/processed/`: copy the folder first if you want to keep the previous results.
+- `export_web_time.py` reads 70 recordings and takes about 5 minutes.
+
+## How the numbers are made (short version)
+
+- Speed of each joint over a step of 1/30 s, in arm lengths per second. Arms, hands and head are measured relative to the pelvis (gestures); pelvis and legs in the room (moving around).
+- One number per recording: the median speed over time, averaged over the joints of a body part.
+- Comparison with the same actor's neutral recordings, because actors differ a lot (up to 4 times) even when neutral.
+- The results were recomputed with independent code (`beat_verify.py` and a second implementation): no differences beyond rounding.
+
+Details, limits and the reasons behind each choice are in `docs/handoff_v3_it.md`.

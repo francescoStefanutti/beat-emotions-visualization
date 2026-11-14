@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAT · emotions and movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <h1>How emotions change movement</h1>
+  <p class="lead">BEAT dataset · 10 actors performing 7 emotions. How fast each part of the body moves, compared with the same actor speaking in a neutral way.</p>
+</header>
+
+<main>
+  <section id="screen-menu" class="stage" aria-labelledby="menu-title">
+    <div class="stage-inner">
+      <p class="stage-eyebrow">Character select</p>
+      <h2 id="menu-title" class="stage-title">Choose an emotion</h2>
+      <div id="cards" class="cards"></div>
+      <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button><p class="stage-note" id="stage-note"></p></div>
+    </div>
+  </section>
+
+  <section id="screen-emotion" hidden>
+    <div class="emo-bar">
+      <button type="button" class="back" id="back">← All emotions</button>
+      <h2 id="emo-title" class="emo-title"></h2>
+    </div>
+    <div class="split">
+      <div class="picker">
+        <p class="hint">Click a body part</p>
+        <svg id="skeleton" viewBox="0 0 220 330" role="img" aria-label="Skeleton: click a body part"></svg>
+        <div id="part-buttons" class="part-buttons"></div>
+      </div>
+      <div class="result">
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Chart type">
+            <button type="button" data-plot="speed" aria-pressed="true">Speed</button>
+            <button type="button" data-plot="ratio" aria-pressed="false">Ratio to neutral</button>
+            <button type="button" data-plot="time" aria-pressed="false">Over time</button>
+          </div>
+          <div class="compare" id="compare">
+            <span class="compare-label">Compare</span>
+            <span id="chips" class="chips"></span>
+            <div class="add-wrap">
+              <button type="button" id="add" class="add" aria-expanded="false" aria-controls="add-menu">+ Add emotion</button>
+              <div id="add-menu" class="add-menu" hidden></div>
+            </div>
+          </div>
+        </div>
+        <h3 id="plot-title" class="plot-title"></h3>
+        <p class="sub" id="plot-sub"></p>
+        <svg id="plot" class="plot" role="img" aria-label="One dot per actor for each condition"></svg>
+        <div id="time-view" class="time-view" hidden>
+          <div class="time-controls">
+            <button type="button" id="time-play" class="back">▶ Play</button>
+            <span id="time-clock" class="time-clock">0.0 s</span>
+            <label class="follow">Follow <select id="time-actor"></select></label>
+          </div>
+          <div class="legend time-legend" id="time-legend"></div>
+          <div class="time-row">
+            <svg id="time-skel" class="time-skel" viewBox="0 0 200 300" role="img" aria-label="Skeleton of the followed actor"></svg>
+            <svg id="time-chart" class="plot" role="img" aria-label="Speed over the text, one line per actor"></svg>
+          </div>
+          <p id="time-words" class="time-words"></p>
+        </div>
+        <div class="how" id="how"></div>
+      </div>
+    </div>
+  </section>
+  <p class="footer-link"><a href="face.html">Face view (first version) →</a></p>
+</main>
+<div id="tip" class="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data/web_data.js?v=11"></script>
+<script src="js/pose.js?v=11"></script>
+<script src="js/body.js?v=11"></script>
+<script src="js/rows.js?v=11"></script>
+<script src="js/menu.js?v=11"></script>
+<script src="js/timeview.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
+</body>
+</html>

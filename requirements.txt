@@ -1,0 +1,5 @@
+# versions used for the results in data/processed (Python 3.9.13)
+numpy==2.0.2
+scipy==1.13.1            # beat_verify.py
+huggingface_hub==1.8.0   # download in beat_preprocess.py
+matplotlib==3.9.4        # optional: skeleton check image in beat_preprocess.py

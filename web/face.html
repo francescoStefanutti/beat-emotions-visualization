@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAT · face</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header class="top">
+  <h1>How emotions change movement</h1>
+  <p><a href="index.html">← Back to the body view</a></p>
+  <p class="lead">BEAT dataset · 10 actors · each value compares an emotion with the same actor’s neutral recordings. ×1 means no change, ×2 twice as much, ×0.5 half.</p>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-body" aria-controls="view-body" aria-selected="true">Body</button>
+    <button type="button" role="tab" id="tab-face" aria-controls="view-face" aria-selected="false">Face</button>
+  </nav>
+  <fieldset class="emotions">
+    <legend>Emotions</legend>
+    <div id="emotion-boxes" class="boxes"></div>
+  </fieldset>
+</header>
+
+<main>
+  <section id="view-body" role="tabpanel" aria-labelledby="tab-body" class="view">
+    <div class="split">
+      <div class="picker">
+        <p class="hint">Click a body part</p>
+        <svg id="skeleton" viewBox="0 0 220 330" role="img" aria-label="Skeleton: click a body part"></svg>
+        <div id="part-buttons" class="part-buttons"></div>
+      </div>
+      <div class="result">
+        <h2 id="body-title"></h2>
+        <p class="sub" id="body-sub"></p>
+        <svg id="body-plot" class="plot" role="img" aria-label="Dot plot of actors per emotion"></svg>
+        <div class="how">
+          <p><b>How to read it.</b> Each row is an emotion; each dot is one actor (the average of their 6–9 recordings of that emotion, divided by the average of their 24 neutral recordings). Orange = moves more than in neutral, blue = less. The thick line is the median actor; the gray band covers the middle half of the actors. Hover a dot to follow one actor in every row; click to keep them highlighted.</p>
+          <p><b>What is measured.</b> The typical speed of the joints in this part (median over time), measured relative to the pelvis for head, trunk, arms and hands, and in the room for legs and pelvis (walking, shifting weight). Parts made of several joint groups average their ratios.</p>
+          <p class="muted">Dashed dots: catherine, whose skeleton tracking is noisier than the others’.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-face" role="tabpanel" aria-labelledby="tab-face" class="view" hidden>
+    <div class="split">
+      <div class="picker">
+        <p class="hint">Click a part of the face</p>
+        <svg id="face" viewBox="0 0 240 300" role="img" aria-label="Face: click a zone"></svg>
+        <div id="zone-buttons" class="part-buttons"></div>
+      </div>
+      <div class="result">
+        <div class="controls">
+          <label>Measure
+            <select id="face-measure">
+              <option value="intensity">Intensity: how much, on average</option>
+              <option value="movement">Movement: how much it changes over time</option>
+            </select>
+          </label>
+          <label>Compare with
+            <select id="face-baseline">
+              <option value="neutral">Each actor’s neutral recordings</option>
+              <option value="others">Each actor’s other emotions</option>
+            </select>
+          </label>
+        </div>
+        <h2 id="face-title"></h2>
+        <p class="sub" id="face-sub"></p>
+        <div class="scroll"><table id="face-table" class="heat"></table></div>
+        <h3 id="move-title"></h3>
+        <svg id="face-plot" class="plot" role="img" aria-label="Dot plot of actors per emotion for one face movement"></svg>
+        <div class="how">
+          <p><b>How to read it.</b> The table shows the median actor for every movement of this part of the face; below it, the selected movement with one dot per actor. Click a column to change movement.</p>
+          <p><b>Which baseline.</b> The neutral recordings come first in each session, and compared with them almost every face movement changes in every emotion. Comparing with the actor’s other emotions removes this and shows what is specific to one emotion.</p>
+          <p class="muted">Some actors barely use a movement in the baseline (for example brows lowered): their ratio is not computed, and the row says how many actors are left.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data/web_data.js?v=1"></script>
+<script src="js/pose.js?v=1"></script>
+<script src="js/dotplot.js?v=1"></script>
+<script src="js/body.js?v=1"></script>
+<script src="js/face.js?v=1"></script>
+<script src="js/face_main.js?v=1"></script>
+</body>
+</html>
