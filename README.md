@@ -9,14 +9,14 @@ Data visualization project, course CSC_51052.
 Open `web/index.html` in a browser (double-click it in the file explorer). An internet connection is needed for D3 and the fonts. All the data the page needs is already in `web/data/`.
 
 - **Menu**: 7 animated skeletons, one per emotion (real recordings of one actor).
-- **Emotion page**: click a body part on the skeleton, then choose a chart:
+- **Emotion page**: switch between **Body** and **Face** while keeping the emotion and comparisons. In Body, select a body part and choose a chart:
   - **Speed**: neutral and the emotion side by side, one dot per actor;
   - **Ratio to neutral**: each actor's speed divided by their own neutral speed;
   - **Over time**: the 10 actors read the same text; their movement is aligned on the words, with the median actor, the middle half of the actors and one followed actor whose skeleton plays in sync.
     Drag a window in the full-reading overview, or enter From/To seconds, to zoom into an interval. **Full reading** resets it.
-- Hover an actor's dot to follow them across rows; moving away clears the hover. Click to select an actor and show their individual recordings as small ticks (Speed and Ratio). Click again, use **Clear selection**, or press Escape to clear it. Recording values are also available in a table.
+- Hover an actor's dot to follow them across rows; moving away clears the hover. Click to select an actor and show their individual recordings as small ticks (Body and Face). Click again, use **Clear selection**, or press Escape to clear it. Recording values are also available in a table.
 - Speed/Ratio changes and emotion filtering retain the same dots and animate the axis before the dots (unless reduced motion is requested). The menu skeletons always autoplay, as before.
-- `web/face.html`: a first version with the face (35 face units grouped into 15 named movements).
+- **Face**, within the emotion page: select an area and named movement, then view absolute **Movement** or **Intensity**, or a ratio to **Neutral** / **Other emotions**. The same actor dots, comparisons and recording details apply. Face timelines will be added when available. The old `web/face.html` address redirects here; its separate Body view has been removed.
 
 ## Repository layout
 
@@ -86,6 +86,16 @@ Details, limits and the reasons behind each choice are in `docs/handoff_v3_it.md
 
 ## Checks
 
-`python tests/verify_web_export.py` checks every exported recording value against the processed CSVs and verifies that previous metrics and menu animations match the version in Git HEAD.
+`python tests/verify_web_export.py` checks every exported recording value against the processed CSVs and summary cells and verifies that previous metrics and menu animations match the version in Git HEAD.
 
-For interaction regression checks, serve the repository root (`python -m http.server 8766 --directory .`) and open `http://localhost:8766/tests/browser.html`. The page checks hover clearing, persistent dots, rapid view changes, recording details, keyboard navigation, narrow layouts, time zoom and Face filtering. D3 and Ubuntu load from the internet.
+For interaction regression checks, serve the repository root (`python -m http.server 8766 --directory .`) and open `http://localhost:8766/tests/browser.html`. The page checks hover clearing, persistent dots, rapid view changes, recording details, keyboard navigation, narrow layouts, time zoom, integrated Body/Face navigation and face reference thresholds. D3 and Ubuntu load from the internet.
+
+## Interface decisions
+
+The homepage keeps the dataset introduction and emotion skeletons, without recording numbers or the actor caption.
+Emotion screens use compact part/feature titles and only the legend needed to read the marks. Methodology, tracking
+quality and data caveats stay in the project notes for the report. Catherine now uses the same solid marks as every
+other actor; the underlying quality flags and numerical data have not been changed.
+
+Body speed uses a log axis. Absolute facial movement/intensity uses a linear axis starting at zero, including zero
+values; face ratios use a log axis centered on ×1, with near-zero references omitted according to the existing export.

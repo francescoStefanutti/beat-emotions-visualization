@@ -285,3 +285,15 @@ Proposals only, nothing applied yet. Ordered by expected value for the project.
   Zoom retains a fixed vertical scale for the same emotion/part; the playhead, words and skeleton stay synchronized.
 - Speed remains the default. Skeleton encoding and the current limits text remain unchanged by explicit group decision.
 - Ubuntu replaces all three font families on both active pages, at the group's request.
+
+## Follow-up interface decisions (Nov 19, 2026)
+
+- Body and Face now share the emotion screen, actor linking and comparison controls (L1/L3 coordinated views).
+  The old separate Body view is removed; `face.html` redirects. Face provides absolute movement/intensity and ratios,
+  plus individual recordings. No time view is shown for Face before its timeline data exist.
+- Absolute face values use aligned linear axes beginning at zero, retaining actors whose value is zero (L2/L4).
+  Ratios retain log scales and the ×1 reference (L6); near-zero facial references remain excluded by the existing rule.
+- Titles, menu labels and explanations are shortened by explicit group request. The minimum legend, reference,
+  units and smoothing remain visible (L4/§9); methodology and quality discussion stay in the report notes.
+- Catherine is rendered with normal solid marks and no visible tracking warning by explicit group request.
+  Numerical quality flags and scientific notes remain unchanged for the report.

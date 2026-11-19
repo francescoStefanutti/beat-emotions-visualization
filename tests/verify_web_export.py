@@ -17,6 +17,9 @@ original = parse_web(subprocess.check_output(['git', 'show', 'HEAD:web/data/web_
 original['body'].pop('recordings', None)
 without_recordings = json.loads(json.dumps(current))
 without_recordings['body'].pop('recordings')
+for key in ['values', 'recordings', 'min_reference']:
+    original['face'].pop(key, None)
+    without_recordings['face'].pop(key, None)
 assert without_recordings == original, 'Existing metrics or menu animation changed'
 source = json.loads((ROOT / 'data/processed/d3_summary.json').read_text())
 cells = {(c['speaker'], c['emotion_code'], c['group']): c for c in source['cells'] if c['metric'] == 'pos_norm_median'}
@@ -35,9 +38,22 @@ for part in current['body']['parts']:
                 count += 1
             assert abs(mean(r['v'] for r in recordings) - current['body']['speed'][part['id']][emotion][actor]) <= 5.2e-5
 assert all(r['seq'] != 1 for r in current['body']['recordings']['hands']['1']['9'])
+all_cells = {(c['metric'], c['speaker'], c['emotion_code'], c['group']): c for c in source['cells']}
+face_count = 0
+for measure, metric in [('intensity', 'bs_mean'), ('movement', 'bs_motion')]:
+    assert current['face']['min_reference'][measure] == source['meta']['min_neutral'][metric]
+    for move in current['face']['movements']:
+        for emotion, actors in current['face']['values'][measure][move['id']].items():
+            for actor, value in actors.items():
+                cell = all_cells[(metric, int(actor), int(emotion), move['unit'])]
+                assert value == cell['mean']
+                records = current['face']['recordings'][measure][move['id']][emotion][actor]
+                assert records == cell['values'], 'Face recording exclusion or value changed'
+                assert abs(mean(r['v'] for r in records) - value) <= 5.1e-7
+                face_count += len(records)
 with tempfile.TemporaryDirectory() as directory:
     out = Path(directory) / 'web_data.js'
     out.write_text((ROOT / 'web/data/web_data.js').read_text())
     subprocess.run([sys.executable, str(ROOT / 'pipeline/export_web_data.py'), '--reuse-menu', '--out', str(out)], check=True, capture_output=True)
     assert parse_web(out.read_text()) == current, 'Export is not reproducible'
-print(f'PASS: {count} per-recording values agree with the source; exclusions, all previous metrics and menu preserved.')
+print(f'PASS: {count} body + {face_count} face recording values agree with the source; exclusions, previous metrics and menu preserved; export reproducible.')

@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <h1>How emotions change movement</h1>
-  <p class="lead">BEAT dataset · 10 actors performing 7 emotions. How fast each part of the body moves, compared with the same actor speaking in a neutral way.</p>
+  <p class="lead" id="home-intro">BEAT dataset · 10 actors performing 7 emotions. How movement changes compared with each actor’s neutral recordings.</p>
 </header>
 
 <main id="content">
@@ -25,7 +25,7 @@
       <p class="stage-eyebrow">Character select</p>
       <h2 id="menu-title" class="stage-title">Choose an emotion</h2>
       <div id="cards" class="cards"></div>
-      <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button><p class="stage-note" id="stage-note"></p></div>
+      <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button></div>
     </div>
   </section>
 
@@ -33,16 +33,25 @@
     <div class="emo-bar">
       <button type="button" class="back" id="back">← All emotions</button>
       <h2 id="emo-title" class="emo-title"></h2>
+      <div class="seg view-switch" role="group" aria-label="Movement domain">
+        <button type="button" data-view="body" aria-pressed="true">Body</button>
+        <button type="button" data-view="face" aria-pressed="false">Face</button>
+      </div>
     </div>
     <div class="split">
-      <div class="picker">
+      <div class="picker" id="body-picker">
         <p class="hint">Click a body part</p>
         <svg id="skeleton" viewBox="0 0 220 330" aria-hidden="true"></svg><!-- the buttons below do the same for keyboard and screen readers -->
         <div id="part-buttons" class="part-buttons"></div>
       </div>
+      <div class="picker" id="face-picker" hidden>
+        <p class="hint">Choose a face area</p>
+        <svg id="face" viewBox="0 0 240 300" aria-hidden="true"></svg>
+        <div id="zone-buttons" class="part-buttons"></div>
+      </div>
       <div class="result">
         <div class="toolbar">
-          <div class="seg" role="group" aria-label="Chart type">
+          <div class="seg" id="chart-types" role="group" aria-label="Chart type">
             <button type="button" data-plot="speed" aria-pressed="true">Speed</button>
             <button type="button" data-plot="ratio" aria-pressed="false">Ratio to neutral</button>
             <button type="button" data-plot="time" aria-pressed="false">Over time</button>
@@ -56,8 +65,12 @@
             </div>
           </div>
         </div>
+        <div class="controls" id="face-controls" hidden>
+          <label>Measure <select id="face-measure"><option value="movement">Movement</option><option value="intensity">Intensity</option></select></label>
+          <label>Movement <select id="face-move"></select></label>
+          <label id="face-baseline-control" hidden>Compare with <select id="face-baseline"><option value="neutral">Neutral</option><option value="others">Other emotions</option></select></label>
+        </div>
         <h3 id="plot-title" class="plot-title" aria-live="polite"></h3>
-        <p class="sub" id="plot-sub"></p>
         <div id="actor-selection" class="actor-selection" hidden><span id="selected-actor"></span><button type="button" id="clear-actor" class="back">Clear selection</button></div>
         <svg id="plot" class="plot" role="group" aria-label="One dot per actor for each condition. Tab to the dots, then use the arrow keys"></svg>
         <div id="recording-detail" class="recording-detail" hidden>
@@ -83,7 +96,7 @@
               <button type="button" id="time-apply" class="back">Zoom to interval</button>
               <button type="button" id="time-reset" class="back">Full reading</button>
             </div>
-            <p class="hint">Drag across the overview or enter an interval to zoom. Drag the selected window to move it.</p>
+            <p class="hint">Drag to select or move a time window.</p>
             <svg id="time-overview" class="plot" role="img" aria-label="Full reading overview. Use the From and To controls to set the same zoom interval with the keyboard."></svg>
           </div>
           <p id="time-words" class="time-words"></p>
@@ -92,18 +105,18 @@
       </div>
     </div>
   </section>
-  <p class="footer-link"><a href="face.html">Face view (first version) →</a></p>
 </main>
 <div id="tip" class="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="data/web_data.js?v=14"></script>
+<script src="data/web_data.js?v=15"></script>
 <script src="js/pose.js?v=13"></script>
 <script src="js/a11y.js?v=14"></script>
 <script src="js/body.js?v=13"></script>
-<script src="js/rows.js?v=14"></script>
-<script src="js/menu.js?v=17"></script>
-<script src="js/timeview.js?v=14"></script>
-<script src="js/main.js?v=14"></script>
+<script src="js/face.js?v=13"></script>
+<script src="js/rows.js?v=15"></script>
+<script src="js/menu.js?v=18"></script>
+<script src="js/timeview.js?v=15"></script>
+<script src="js/main.js?v=15"></script>
 </body>
 </html>

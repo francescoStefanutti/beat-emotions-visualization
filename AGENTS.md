@@ -61,7 +61,8 @@ and every line of D3 (the s09 lab is individual).
 - The menu skeletons animate **immediately and always** when the site opens (also when the OS asks for reduced motion);
   the Pause button stops them.
 - The menu uses actor **wayne** (effects are more visible), even though sophie is the most typical actor.
-- **catherine** (speaker 8, noisier tracking) is drawn **dashed everywhere** (dots and the followed line).
+- **catherine** uses the same solid marks as other actors (latest group request, 19 Nov). Do not restore special
+  dashes or the tracking warning in the UI. Preserve quality flags and scientific notes for the report.
 - In "Over time" the individual gray actor lines were **removed** (too busy): only median line, middle-half band and one
   followed actor.
 - The current visual style (Ubuntu throughout, gray-blue interface, dark "Character select"
@@ -90,8 +91,8 @@ data/
   raw/                    BEAT raw files (NOT in git; on Francesco's PC a junction to C:\dati\beat\hf)
   processed/              pipeline results (in git): CSVs, d3_summary.json, reports, timelines
 web/                      the visualization
-  index.html              main page: emotion menu -> emotion screen (Speed / Ratio to neutral / Over time)
-  face.html               first version with Body and Face tabs (older, still works)
+  index.html              emotion menu -> shared Body/Face emotion screen
+  face.html               compatibility redirect to the integrated face view (no old Body page)
   style.css               all styles, design tokens, light + dark theme
   data/web_data.js        window.VIZ1_DATA (generated)
   data/time/              window.VIZ1_TIME / window.VIZ1_SKEL files (generated, ~11 MB, loaded on demand)
@@ -102,7 +103,8 @@ web/                      the visualization
   js/menu.js              initMenu(): the 7 animated skeleton cards
   js/timeview.js          initTimeView(): the "Over time" view (chart + followed skeleton + words)
   js/main.js              index.html controller: state, URL hash, screens, chips, chart text
-  js/dotplot.js, face.js, face_main.js   face.html (shared rows renderer adapter, face picker, controller)
+  js/face.js              clickable face-area picker used in the emotion screen
+                          old dotplot.js and face_main.js removed; main.js controls both domains
 docs/
   course_guidelines.md    course rules mapped to this project + proposed changes (English)
   handoff_v3_it.md        full scientific notes (Italian)
@@ -163,7 +165,7 @@ phones), `wav` (audio).
 | 4 | lawrence | 70.9 | |
 | 6 | carla | 74.1 | |
 | 7 | sophie | 70.1 | most typical actor, cleanest tracking: reference reading of "Over time" |
-| 8 | catherine | 62.5 | **doubtful tracking** (angular speeds ~2.6× others): flagged, drawn dashed |
+| 8 | catherine | 62.5 | **doubtful tracking** (angular speeds ~2.6× others): flagged in data; normal solid marks in UI |
 | 9 | miranda | 68.3 | recordings 2–8 missing |
 | 11 | nidal | 77.8 | low baseline; 11:118 labelled neutral |
 | 21 | ayana | 66.6 | recordings 1–8 missing |
@@ -284,7 +286,10 @@ body: { parts: [{id, label, groups}], unit: "arm lengths per second",
         ratio: {partId: {emotionCode(1..7): {actorId: value}}},
         recordings: {partId: {emotionCode(0..7): {actorId: [{seq, v}]}}} }
 face: { zones: [{id, label}], movements: [{id, label, zone, unit}],
-        ratio: {"intensity"|"movement": {"neutral"|"others": {movementId: {emotionCode: {actorId: ratio|null}}}}} }
+        ratio: {"intensity"|"movement": {"neutral"|"others": {movementId: {emotionCode: {actorId: ratio|null}}}}},
+        values: {measure: {movementId: {emotionCode(0..7): {actorId: value}}}},
+        recordings: {measure: {movementId: {emotionCode(0..7): {actorId: [{seq,v}]}}}},
+        min_reference: {intensity: 0.02, movement: 0.02} }
 menu: { actor: 1, name: "wayne", loops: {emotionCode: {seq, start_s, fps: 15, joints: [[name, parentIndex]], frames: [[x,y,…]]}} }
 ```
 
@@ -301,23 +306,29 @@ coordinates, front view).
 ## 8. The web application
 
 ### 8.1 Screens (index.html)
-- **Menu** (`#screen-menu`): dark "stage" with 7 cards (`menu.js`), each a looping 6 s skeleton of wayne in that
-  emotion, same scale for all, 15 poses/s, autoplay, Play/Pause.
-- **Emotion screen** (`#screen-emotion`): skeleton picker with 5 parts (+ the same 5 as buttons), chart type
-  (segmented control): **Speed** (rows: neutral + chosen emotions, one dot per actor, shared log axis, right column
-  "median … / k of 10 faster than neutral"), **Ratio to neutral** (rows: chosen emotions, log axis centred on ×1,
-  "k of n actors above ×1"), **Over time** (one emotion; median line + middle-half band + followed actor, word marks,
-  synchronized skeleton, Play, click/arrow keys to move). "+ Add emotion" adds rows (Speed and Ratio only).
-- Rows chart encoding (`rows.js`): band = middle half of the actors (25th–75th percentile), thick line = median actor,
-  dots jittered deterministically by actor id, values outside the axis drawn as triangles at the edge, hover = follow an
-  actor across rows (dashed connector), click/Enter = pin, catherine dashed.
-- `face.html`: Body tab (older dot plot of ratios) and Face tab (zone picker, table emotions × movements, dot plot),
-  menus for measure (intensity/movement) and reference (neutral/other emotions).
+- **Menu**: seven skeleton cards, emotion names and Pause. The dataset introduction appears only here; recording
+  numbers and the menu-actor caption were removed at the group's request.
+- **Emotion screen**: shared **Body / Face** switch, emotion comparisons, actor selection and recording details.
+  Body has the five-part skeleton picker and Speed / Ratio / Over time. Face has six clickable areas and 15 named
+  movements, a Movement / Intensity measure selector, absolute values or ratios to Neutral / Other emotions.
+- Both use `drawRows`: one dot per actor, IQR band and median; hover follows an actor and click shows individual
+  recordings. Emotion colors identify rows in both domains. Catherine has no special styling or visible warning.
+- Body speeds use a log axis; absolute face values use a linear axis from zero (zero values are retained). Ratios
+  use the shared log axis around ×1; face actors with near-zero references are omitted, as in the existing export.
+- Face Over time is not offered until face timeline data are available. Body Over time keeps median, middle-half
+  band, followed actor, synchronized skeleton and time-window brush. Actor options show names only.
+- Headings use the part/area plus its components/feature in parentheses, e.g. `Arms (shoulders and elbows)`.
+  Visible explanatory text is deliberately short: marks, reference, units, interaction and time smoothing. Scientific
+  detail and quality caveats belong in the project notes/report (group request).
+- `face.html` only redirects to the integrated Face view. Its duplicate Body page and old controller are removed.
 
 ### 8.2 State and URL (main.js)
-`S = { screen, primary, compare[], part, plot: "speed"|"ratio"|"time", hover, pinned }`. The hash keeps the whole view:
-`index.html#anger?part=hands&chart=ratio&with=sadness,fear&actor=wayne` (`#anger` alone and `#menu` also work;
-`hashchange` re-reads it). `syncHash()` runs after every render and pin.
+`S = {screen, primary, compare[], view: "body"|"face", part, plot: "speed"|"ratio"|"time", zone, move,
+measure: "movement"|"intensity", baseline: "neutral"|"others", hover, pinned}`.
+Body links remain compatible. Face links add, for example:
+`#happiness?view=face&chart=ratio&zone=mouth&move=smile&measure=intensity&ref=others&with=sadness&actor=wayne`.
+Switching Body/Face preserves emotion, comparisons and selected actor. Face + time links fall back to absolute values;
+returning to Body restores its previous chart. The hash is updated after each render and pin.
 
 ### 8.3 Code conventions
 - Plain ES5-style JS, one global init function per file, no modules, no build, no framework. D3 v7.8.5 from cdnjs.
@@ -402,18 +413,21 @@ The group reviewed the proposals in `docs/course_guidelines.md`:
 2. **Keyed, staged transitions**: implemented for Body and Face (L5, P5/P7).
 3. **Within-actor variability**: implemented on click in the main Speed and Ratio views. Small ticks show each
    recording on the same axis; a table provides the values. Part values average the same member groups as Speed.
-   Ratio ticks divide each recording by the actor's mean neutral speed; they are not confidence intervals (L4).
+   Body ratio ticks divide each recording by the actor's mean neutral speed. Face ticks use the chosen neutral or
+   other-emotion reference; these spreads are not confidence intervals (L4).
    `export_web_data.py --reuse-menu` regenerates these values without BVH files, preserving the existing menu.
 4. **Default chart**: keep Speed (explicit group decision).
 5. **Picker ratio encoding**: deferred; keep selected-part highlighting unchanged (explicit group decision).
-6. **Additional data-limits note**: deferred; keep current text (explicit group decision).
+6. **Visible copy**: shortened at the latest group request. Keep only what is needed to read marks and references;
+   methods and quality caveats stay in the documentation/report.
 7. **Expand joint groups**: future work, not now.
 8. **Time overview + detail**: implemented, with a full-reading strip, brush, From/To controls and reset (L5/L6).
    Playback, word marks, tooltips and keyboard navigation follow the selected interval; actor changes retain it.
-9. **Face**: shares persistent dots, transitions and the same hover/clear selection behaviour as the main page.
+9. **Face**: integrated in the emotion screen, sharing actor rows, transitions, comparisons and per-recording details.
+   Its previous separate page now redirects; no face timeline until its data are added.
 10. **Report**: still pending; format and deadline unknown.
 
-Ubuntu is used throughout both active pages. Hover clears on leaving a dot, chart or browser window; only an explicit
+Ubuntu is used throughout the active visualization. Hover clears on leaving a dot, chart or browser window; only an explicit
 click/Enter selection persists. Click again, Clear selection, the chart background or Escape clears that selection.
 
 Verification instructions: see the README's Checks section. Tests live in `tests/verify_web_export.py` and

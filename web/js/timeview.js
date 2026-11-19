@@ -46,8 +46,8 @@ function initTimeView(tip, hideTip) {
     var svg = d3.select(chart).attr("viewBox", [0, 0, W, H]);
     svg.selectAll("*").remove();
     var lg = document.getElementById("time-legend"); lg.textContent = "";
-    [["", S.color, "median actor"], ["band", S.color, "middle half of the actors"],
-     ["", "var(--ink)", T.actors[S.actor].name + " (followed)"], ["dash", null, "×1 = their typical speed in neutral"]].forEach(function (it) {
+    [["", S.color, "median"], ["band", S.color, "middle half"],
+     ["", "var(--ink)", T.actors[S.actor].name], ["dash", null, "×1 = neutral"]].forEach(function (it) {
       var sp = document.createElement("span"), i = document.createElement("i");
       if (it[0]) i.className = it[0]; if (it[1]) i.style.setProperty("--c", it[1]);
       sp.appendChild(i); sp.appendChild(document.createTextNode(it[2])); lg.appendChild(sp);
@@ -79,7 +79,7 @@ function initTimeView(tip, hideTip) {
     var line = d3.line().defined(function (v) { return v != null; }).x(function (v, k) { return xt(k); }).y(cy);
     svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 3).attr('clip-path', 'url(#time-clip)');
     followed = svg.append("path").attr("d", line(smoothed(S.actor))).attr("fill", "none").attr("stroke", "var(--ink)")
-      .attr("stroke-width", 1.4).attr("stroke-dasharray", S.actor === "8" ? "4 3" : null).attr('clip-path', 'url(#time-clip)');
+      .attr("stroke-width", 1.4).attr('clip-path', 'url(#time-clip)');
     // words of the reference reading, as small marks under the axis
     var wy = H - B + 26;
     var range = S.window || [0, T.duration];
@@ -87,7 +87,7 @@ function initTimeView(tip, hideTip) {
       svg.append("rect").attr("class", "word").attr("x", x(Math.max(range[0], w[0]))).attr("y", wy).attr("width", Math.max(1, x(Math.min(range[1], w[1])) - x(Math.max(range[0], w[0])) - 0.5)).attr("height", 8)
         .attr("rx", 1).attr("fill", "var(--mark)").attr("fill-opacity", 0.45);
     });
-    svg.append("text").attr("x", L).attr("y", H - 4).text("words of the text (sophie’s reading); other actors are stretched to match");
+    svg.append("text").attr("x", L).attr("y", H - 4).text("text time (sophie’s reading)");
     playhead = svg.append("line").attr("y1", TOP - 6).attr("y2", wy + 10).attr("stroke", "var(--ink)").attr("stroke-width", 1.5).attr("stroke-opacity", 0.8);
     var hit = svg.append("rect").attr("x", L).attr("y", TOP).attr("width", W - L - R).attr("height", H - B - TOP + 40).attr("fill", "transparent").style("cursor", "pointer");
     function at(ev) { var p = d3.pointer(ev, chart); return Math.max(range[0], Math.min(range[1] - 0.01, x.invert(p[0]))); }
@@ -290,7 +290,7 @@ function initTimeView(tip, hideTip) {
           actorSel.textContent = "";
           Object.keys(S.T.actors).sort(function (p, q) { return S.T.actors[p].name < S.T.actors[q].name ? -1 : 1; }).forEach(function (id) {
             var a = S.T.actors[id];
-            actorSel.add(new Option(a.name + " (" + Math.round(100 * a.coverage) + "% of the words)", id));
+            actorSel.add(new Option(a.name, id));
           });
           if (!S.T.actors[S.actor]) S.actor = String(S.T.ref_actor);
           actorSel.value = String(S.actor); S.actor = actorSel.value;

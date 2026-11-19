@@ -14,14 +14,16 @@ function drawRows(svgNode, cfg) {
     state.dots = svg.append('g').attr('class', 'actor-dots');
   }
   state.cfg = cfg;
-  var x = d3.scaleLog().domain(ax.domain).range([L, W - R]);
+  var linear = ax.type === 'linear';
+  var x = (linear ? d3.scaleLinear() : d3.scaleLog()).domain(ax.domain).range([L, W - R]);
+  function valid(v) { return v != null && Number.isFinite(v) && (linear ? v >= 0 : v > 0); }
   function cx(v) { return x(Math.max(ax.domain[0], Math.min(ax.domain[1], v))); }
   function outside(v) { return v < ax.domain[0] || v > ax.domain[1]; }
   var dots = [], records = [];
   rows.forEach(function (row, i) {
     var cy = T + i * RH + RH / 2, key = row.key == null ? row.label : row.key;
     row.__cy = cy; row.__key = key;
-    row.values.filter(function (d) { return d.v != null && d.v > 0; }).forEach(function (d) {
+    row.values.filter(function (d) { return valid(d.v); }).forEach(function (d) {
       dots.push(Object.assign({}, d, { key: key + '|' + d.id, color: cfg.dotColor ? cfg.dotColor(d) : row.color,
         row: key, rowIndex: i, cy: cy + (((d.id * 3) % 7) - 3) * 3 - 4 }));
     });
@@ -30,7 +32,7 @@ function drawRows(svgNode, cfg) {
     });
   });
   // The signature excludes hover and pin styling, so pointer movement cannot interrupt an animation.
-  var signature = JSON.stringify([ax.domain, ax.label, rows.map(function (r) { return [r.__key, r.right]; }),
+  var signature = JSON.stringify([ax.type, ax.domain, ax.label, rows.map(function (r) { return [r.__key, r.right]; }),
     dots.map(function (d) { return [d.key, d.v, d.color]; }), records.map(function (d) { return [d.key, d.v]; })]);
   var changed = signature !== state.signature, animate = changed && state.signature != null &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,7 +78,7 @@ function drawRows(svgNode, cfg) {
     rr.select('.bullet').attr('fill', function (r) { return r.color; }).attr('visibility', cfg.noBullet ? 'hidden' : 'visible');
     rr.select('.row-label').text(function (r) { return r.label; });
     rr.each(function (r) {
-      var g = d3.select(this), v = r.values.map(function (d) { return d.v; }).filter(function (v) { return v != null && v > 0; }).sort(d3.ascending);
+      var g = d3.select(this), v = r.values.map(function (d) { return d.v; }).filter(valid).sort(d3.ascending);
       g.select('.empty-row').attr('visibility', v.length ? 'hidden' : 'visible');
       g.select('.iqr').attr('visibility', v.length ? 'visible' : 'hidden').attr('fill', cfg.grayBand ? 'var(--band)' : r.color).attr('fill-opacity', cfg.grayBand ? 1 : 0.16);
       g.select('.median').attr('visibility', v.length ? 'visible' : 'hidden');
@@ -122,9 +124,9 @@ function drawRows(svgNode, cfg) {
   marks.select('.dot-triangle').attr('visibility', function (d) { return outside(d.v) ? 'visible' : 'hidden'; })
     .attr('d', function (d) { return d.v > ax.domain[1] ? 'M-5,-6L6,0L-5,6Z' : 'M5,-6L-6,0L5,6Z'; });
   marks.selectAll('.dot-circle,.dot-triangle').attr('fill', function () { return d3.select(this.parentNode).datum().color; })
-    .attr('stroke', function () { var d = d3.select(this.parentNode).datum(); return d.doubtful || d.id === hl ? 'var(--ink)' : 'color-mix(in srgb, ' + d.color + ' 60%, var(--dot-edge))'; })
+    .attr('stroke', function () { var d = d3.select(this.parentNode).datum(); return d.id === hl ? 'var(--ink)' : 'color-mix(in srgb, ' + d.color + ' 60%, var(--dot-edge))'; })
     .attr('stroke-width', function () { return d3.select(this.parentNode).datum().id === hl ? 2 : 1.5; })
-    .attr('stroke-dasharray', function () { return d3.select(this.parentNode).datum().doubtful ? '2 2' : null; });
+    .attr('stroke-dasharray', null);
   marks.select('.name').text(function (d) { return d.name; }).attr('visibility', function (d) { return d.id === hl ? 'visible' : 'hidden'; });
   var ticks = state.recordings.selectAll('g.recording').data(records, function (d) { return d.key; }).join(function (enter) {
     var g = enter.append('g').attr('class', 'recording'); g.append('path'); g.append('title'); return g;

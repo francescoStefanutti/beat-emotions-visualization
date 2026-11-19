@@ -32,8 +32,7 @@ function initMenu(container, onPick) {
     var handDots = hands.map(function () { return svg.append("circle").attr("r", 3.2).attr("fill", "var(--c)"); });
     var bar = document.createElement("span"); bar.className = "bar";
     var nm = document.createElement("span"); nm.className = "name"; nm.textContent = e.name;
-    var meta = document.createElement("span"); meta.className = "meta"; meta.textContent = "recording " + loop.seq;
-    card.appendChild(bar); card.appendChild(nm); card.appendChild(meta);
+    card.appendChild(bar); card.appendChild(nm);
     container.appendChild(card);
     figures.push({ frames: loop.frames, J: J, bones: bones, head: head, hi: hi, hands: hands, handDots: handDots });
   });
@@ -49,8 +48,6 @@ function initMenu(container, onPick) {
     fig.hands.forEach(function (h, n) { fig.handDots[n].attr("cx", px(f[2 * h])).attr("cy", py(f[2 * h + 1])); });
   }
   figures.forEach(function (fig) { pose(fig, 0); });
-  document.getElementById("stage-note").textContent = "Every skeleton is the same actor (" + M.name + ") in a real recording of that emotion: " +
-    "6 typical seconds, played in a loop, all at the same scale.";
   var playBtn = document.getElementById("stage-play");
 
   var timer = null, k = 0;   // 15 poses per second, like the data: a simple timer is enough

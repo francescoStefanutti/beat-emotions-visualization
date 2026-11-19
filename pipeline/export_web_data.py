@@ -158,9 +158,15 @@ def main():
     else:
         menu = {"actor": MENU_ACTOR, "name": next(s["name"] for s in actors if s["id"] == MENU_ACTOR), "loops": menu_loops(a.root)}
     face = {}
+    face_values, face_recordings = {}, {}
     for mname, metric in FACE_MEASURES.items():
         face[mname] = {"neutral": {}, "others": {}}
+        face_values[mname], face_recordings[mname] = {}, {}
         for mid, _, _, unit in FACE_MOVES:
+            face_values[mname][mid] = {
+                e: {s: C[(metric, s, e, unit)]["mean"] for s in ids} for e in range(8)}
+            face_recordings[mname][mid] = {
+                e: {s: C[(metric, s, e, unit)]["values"] for s in ids} for e in range(8)}
             for base, key in (("neutral", "ratio"), ("others", "ratio_other")):
                 face[mname][base][mid] = {e: {s: r4(C[(metric, s, e, unit)].get(key)) for s in ids} for e in emos}
     counts = {s: {e: C[("pos_norm_median", s, e, "testa")]["n"] for e in [0] + emos} for s in ids}
@@ -174,7 +180,8 @@ def main():
                  "unit": "arm lengths per second"},
         "face": {"zones": [{"id": z, "label": l} for z, l in FACE_ZONES],
                  "movements": [{"id": m, "label": l, "zone": z, "unit": u} for m, l, z, u in FACE_MOVES],
-                 "ratio": face},
+                 "ratio": face, "values": face_values, "recordings": face_recordings,
+                 "min_reference": {"intensity": 0.02, "movement": 0.02}},
         "menu": menu,
     }
     out.parent.mkdir(parents=True, exist_ok=True)

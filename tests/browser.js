@@ -28,6 +28,18 @@
       frame.scrollIntoView({block:'start'});
     });
   });
+  await load('index.html#menu');
+  await check('Homepage has only emotion names; intro is home-only and menu still animates',async function () {
+    var e=env();
+    assert(!e.d.getElementById('home-intro').hidden,'Homepage intro missing');
+    assert(e.d.querySelectorAll('#cards .card').length===7,'Emotion cards missing');
+    assert(!e.d.querySelector('#stage-note, #cards .meta'),'Old menu annotations remain');
+    var bone=e.d.querySelector('#cards line'), before=bone.getAttribute('x2'); await wait(250);
+    assert(bone.getAttribute('x2')!==before,'Menu does not autoplay');
+    e.d.querySelector('#cards .card').click();
+    assert(e.d.getElementById('home-intro').hidden,'Intro remains on emotion page');
+    assert(!/speed in neutral|where the arm attaches|measured in the room/.test(e.d.getElementById('plot-title').textContent),'Verbose title remains');
+  });
   await load('index.html#anger?part=hands&chart=speed&with=sadness');
   await check('Ubuntu across headings, controls and chart labels',async function () {
     await env().d.fonts.ready;
@@ -122,28 +134,63 @@
     var e=env(), chart=e.d.getElementById('time-chart'), min=chart.getAttribute('aria-valuemin'), select=e.d.getElementById('time-actor');
     select.value='8'; select.dispatchEvent(new e.w.Event('change')); await wait(650);
     assert(chart.getAttribute('aria-valuemin')===min,'Actor change lost zoom');
-    assert(e.d.querySelector('#time-chart path[stroke-dasharray="4 3"]'),'Catherine line is not dashed');
+    assert(!e.d.querySelector('#time-chart path[stroke-dasharray="4 3"]'),'Catherine still has a special dash');
+    assert(Array.from(select.options).every(function (o) { return !o.textContent.includes('%'); }),'Word percentages remain');
     assert(!e.d.querySelector('#time-chart path[d*="NaN"]'),'Invalid SVG coordinates');
   });
-  await load('face.html');
-  await check('Face hover clears and filtering preserves keyed nodes',async function () {
-    var e=env(), n=dot(3,1,'#face-plot'), chart=e.d.getElementById('face-plot');
-    event(n,'mouseenter'); assert(dot(3,1,'#face-plot')===n,'Face dot replaced on hover');
-    event(n,'mouseleave'); assert(chart.__rowsChart.cfg.highlight==null,'Face highlight stuck');
-    e.d.getElementById('emo-3').click(); await wait(650);
-    assert(dot(3,1,'#face-plot')===n,'Other emotion filtering replaced node');
-    e.d.getElementById('emo-3').click(); await wait(650);
-    assert(e.d.querySelectorAll('#face-plot .dot').length===70,'Face rows not restored');
-    event(n,'click',{bubbles:true}); assert(!e.d.getElementById('actor-selection').hidden,'Face pin missing');
-    e.d.getElementById('clear-actor').click(); assert(chart.__rowsChart.cfg.highlight==null,'Face pin stuck');
+  await load('index.html#anger?view=face&chart=speed&with=sadness');
+  await check('Face shares the emotion screen, absolute rows and actor hover',async function () {
+    var e=env(), n=dot(3,2), chart=e.d.getElementById('plot');
+    assert(e.d.getElementById('body-picker').hidden && !e.d.getElementById('face-picker').hidden,'Face picker not integrated');
+    assert(e.d.querySelector('[data-plot="time"]').hidden,'Unavailable face timeline is offered');
+    assert(e.d.getElementById('home-intro').hidden,'Intro remains in Face');
+    assert(chart.__rowsChart.cfg.axis.type==='linear','Face absolute values need a zero-based axis');
+    event(n,'mouseenter'); assert(dot(3,2)===n,'Face hover replaced dot'); event(n,'mouseleave');
+    assert(chart.__rowsChart.cfg.highlight==null,'Face highlight stuck');
+    e.d.querySelector('[aria-label="Remove sadness"]').click(); await wait(650);
+    assert(dot(3,2)===n && e.d.querySelectorAll('#plot .dot').length===20,'Face comparison filtering lost nodes');
+    event(n,'click',{bubbles:true}); assert(!e.d.getElementById('recording-detail').hidden,'Face recordings not shown');
+    assert(e.d.querySelectorAll('#plot .recording').length===32,'Expected 24 neutral + 8 emotional face recordings');
   });
-  await check('Face supports zero selected emotions and rapid re-add',async function () {
-    var e=env(); e.d.querySelectorAll('.boxes input').forEach(function (n) { if(n.checked)n.click(); }); await wait(650);
-    assert(e.d.querySelectorAll('#face-plot .dot').length===0,'Dots remain with no emotions');
-    assert(e.d.querySelector('#face-plot .empty-chart'),'Empty-state message missing');
-    e.d.getElementById('emo-1').click(); e.d.getElementById('emo-1').click(); e.d.getElementById('emo-1').click(); await wait(650);
-    assert(e.d.querySelectorAll('#face-plot .dot').length===10,'Rapid filtering duplicates dots');
-    assert(!dot(3,1,'#face-plot').hasAttribute('aria-hidden'),'Re-added face dot is inaccessible');
+  await check('Body/Face switching preserves emotion, actor and comparisons',async function () {
+    var e=env(); e.d.querySelector('[data-view="body"]').click(); await wait(650);
+    assert(!e.d.getElementById('body-picker').hidden && e.d.getElementById('face-picker').hidden,'Body picker missing');
+    assert(e.d.getElementById('selected-actor').textContent==='solomon','Switch lost selected actor');
+    assert(e.d.getElementById('emo-title').textContent==='anger','Switch lost emotion');
+    assert(!e.d.querySelector('[data-plot="time"]').hidden,'Body timeline not restored');
+    e.d.querySelector('[data-view="face"]').click(); await wait(650);
+    assert(e.w.location.hash.includes('view=face'),'Face state not in shareable URL');
+    e.d.getElementById('clear-actor').click();
+  });
+  await check('Face ratio baselines match exported neutral/other-emotion values',async function () {
+    var e=env(); e.d.querySelector('[data-plot="ratio"]').click(); await wait(650);
+    assert(Math.abs(dot(3,2).__data__.v-e.w.VIZ1_DATA.face.ratio.movement.neutral.smile[2][3])<1e-10,'Neutral ratio differs');
+    var select=e.d.getElementById('face-baseline'); select.value='others'; select.dispatchEvent(new e.w.Event('change')); await wait(650);
+    assert(Math.abs(dot(3,2).__data__.v-e.w.VIZ1_DATA.face.ratio.movement.others.smile[2][3])<1e-10,'Other-emotion ratio differs');
+    assert(e.d.querySelector('[data-plot="ratio"]').textContent==='Ratio to other emotions','Baseline label not updated');
+  });
+  await check('Face feature/measure changes and low-reference ratios remain valid',async function () {
+    var e=env(); e.d.querySelector('#zone-buttons [data-id="jaw"]').click();
+    var measure=e.d.getElementById('face-measure'); measure.value='intensity'; measure.dispatchEvent(new e.w.Event('change')); await wait(650);
+    var move=e.d.getElementById('face-move'); move.value='jaw_forward'; move.dispatchEvent(new e.w.Event('change')); await wait(650);
+    var expected=Object.values(e.w.VIZ1_DATA.face.ratio.intensity.others.jaw_forward[2]).filter(function (v) { return v!=null && v>0; }).length;
+    assert(e.d.querySelectorAll('#plot .dot').length===expected,'Low-baseline actors not omitted correctly');
+    assert(!e.d.querySelector('#plot [transform*="NaN"]'),'Invalid face chart coordinates');
+    e.d.querySelector('[data-plot="speed"]').click(); await wait(650);
+    assert(e.d.querySelectorAll('#plot .dot').length===20,'Absolute view omits zero or small values');
+    assert(e.d.querySelector('[data-plot="speed"]').textContent==='Intensity','Measure label not updated');
+    assert(!e.d.querySelector('#plot .dot-circle[stroke-dasharray]'),'An actor still has a special dash');
+  });
+  await check('Face exclusions are preserved in individual recording details',async function () {
+    var e=env(); dot(7,0).dispatchEvent(new e.w.MouseEvent('click',{bubbles:true})); await wait(650);
+    var expected=e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[0][7].length+e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[2][7].length;
+    assert(e.d.querySelectorAll('#plot .recording').length===expected,'Face excluded recordings returned');
+    assert(e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[0][7].every(function (r) { return r.seq!==28 && r.seq!==31; }),'Frozen-face recordings included');
+  });
+  await check('Legacy face address redirects to the integrated view without old Body tab',async function () {
+    await load('face.html'); var e=env();
+    assert(e.w.location.pathname.endsWith('/index.html') && e.w.location.hash.includes('view=face'),'Legacy address did not redirect');
+    assert(!e.d.getElementById('tab-body') && !e.d.getElementById('body-plot'),'Legacy Body page remains');
   });
   await check('No runtime errors or rejected data loads',function () { assert(errors.length===0,errors.join('; ')); });
   document.getElementById('status').textContent=failures ? failures+' checks failed' : 'All checks passed';
