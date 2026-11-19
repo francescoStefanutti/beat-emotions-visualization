@@ -64,14 +64,41 @@ select { font: inherit; font-size: var(--fs-s); color: var(--ink); background: v
 .part:hover .bone, .part:hover .blob { stroke: var(--muted); }
 .part.on .bone, .part.on .blob { stroke: var(--pick); }
 .part.on .blob.fillable { fill: var(--soft); }
-.face-outline { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
-.zone .shape { fill: var(--soft); stroke: var(--idle); stroke-width: 2.5; transition: stroke 120ms, fill 120ms; }
-.zone .line { fill: none; stroke: var(--idle); stroke-width: 5; stroke-linecap: round; transition: stroke 120ms; }
-.zone .hit { fill: transparent; stroke: transparent; }
-.zone { cursor: pointer; }
-.zone:hover .shape, .zone:hover .line { stroke: var(--muted); }
-.zone.on .shape { stroke: var(--pick); fill: var(--band); }
-.zone.on .line { stroke: var(--pick); }
+/* Sculpted face picker: neutral material, with the emotion hue reserved for selection (L2/L3). */
+.face-portrait {
+  --face-light: #f1f5f9; --face-mid: #cbd5e1; --face-shadow: #a4b1c2; --face-deep: #75859b;
+  --face-contour: #66758a; --face-lip: #9ba8bb; --face-sclera: #f8fafc; --face-iris: #8494a9; --face-pupil: #425065;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .face-portrait {
+  --face-light: #d5dee8; --face-mid: #aab8ca; --face-shadow: #7c8da5; --face-deep: #4d5e78;
+  --face-contour: #4b5d77; --face-lip: #788ba5; --face-sclera: #dce5ef; --face-iris: #70849e; --face-pupil: #34455e;
+} }
+:root[data-theme="dark"] .face-portrait {
+  --face-light: #d5dee8; --face-mid: #aab8ca; --face-shadow: #7c8da5; --face-deep: #4d5e78;
+  --face-contour: #4b5d77; --face-lip: #788ba5; --face-sclera: #dce5ef; --face-iris: #70849e; --face-pupil: #34455e;
+}
+.face-portrait path { stroke-linecap: round; stroke-linejoin: round; }
+.face-portrait .portrait-contour { stroke: var(--face-shadow); stroke-width: 0.65; }
+.face-portrait .portrait-ear, .face-portrait .portrait-detail { stroke: var(--face-deep); stroke-width: 1.1; }
+.face-portrait .portrait-highlight { stroke: var(--face-light); stroke-width: 1.4; }
+.face-portrait .portrait-jawline { stroke: var(--face-shadow); stroke-width: 1.2; opacity: 0.6; }
+.face-portrait .portrait-lid { stroke: var(--face-contour); stroke-width: 1.5; }
+.face-portrait .portrait-lower-lid { stroke: var(--face-shadow); stroke-width: 0.85; }
+.face-portrait .portrait-nostril { stroke: var(--face-deep); stroke-width: 1.3; opacity: 0.7; }
+.face-portrait .portrait-lip-seam { stroke: var(--face-contour); stroke-width: 0.95; }
+.face-portrait .zone { cursor: pointer; }
+.face-portrait .zone > :not(.portrait-hit) { pointer-events: none; }
+.face-portrait .portrait-hit { stroke: none; pointer-events: all; }
+.face-portrait .portrait-feature { transition: fill 160ms, stroke 160ms, opacity 160ms; }
+.face-portrait .portrait-region { fill: var(--pick); fill-opacity: 0; stroke: var(--pick); stroke-width: 1.1; stroke-opacity: 0; transition: fill-opacity 160ms, stroke-opacity 160ms; }
+.face-portrait .zone:hover .portrait-region { fill-opacity: 0.12; stroke-opacity: 0.6; }
+.face-portrait .zone.on .portrait-region { fill-opacity: 0.22; stroke-opacity: 1; stroke: color-mix(in srgb, var(--pick) 78%, var(--ink)); }
+.face-portrait .zone:hover .portrait-feature { stroke: var(--pick); }
+.face-portrait .zone.on .portrait-feature { stroke: color-mix(in srgb, var(--pick) 78%, var(--ink)); opacity: 1; }
+.face-portrait .zone.on .portrait-brow,
+.face-portrait .zone.on .portrait-upper-lip { fill: color-mix(in srgb, var(--pick) 70%, var(--face-lip)); }
+.face-portrait .zone.on .portrait-lower-lip { fill: color-mix(in srgb, var(--pick) 40%, var(--face-light)); }
+.face-portrait .zone.on .portrait-lip-seam { stroke-width: 1.2; }
 svg text { font: 400 11px var(--font-body); fill: var(--muted); }
 svg .ink { fill: var(--ink); }
 svg .strong { fill: var(--ink); font-weight: 700; }
