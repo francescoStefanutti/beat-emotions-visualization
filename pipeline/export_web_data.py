@@ -23,12 +23,7 @@ import csv
 import json
 import sys
 from pathlib import Path
-
-import numpy as np
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import beat_preprocess as pb   # noqa: E402
-import beat_extra as ex    # noqa: E402
+from statistics import mean
 
 BODY_PARTS = [   # id, etichetta, gruppi dell'export (nomi di giunti: "spalle" = clavicole, "braccia" = spalle, "avambracci" = gomiti)
     ("head", "Head", ["testa"]),
@@ -69,14 +64,36 @@ def body_speeds(C, ids):
     """speed[parte][codice][attore] (codice 0 = neutro) e ratio[parte][codice][attore] per le emozioni."""
     speed, ratio = {}, {}
     for pid, _, groups in BODY_PARTS:
-        speed[pid] = {e: {s: float(np.mean([C[("pos_norm_median", s, e, g)]["mean"] for g in groups])) for s in ids}
+        speed[pid] = {e: {s: mean([C[("pos_norm_median", s, e, g)]["mean"] for g in groups]) for s in ids}
                       for e in range(8)}
         ratio[pid] = {e: {s: r4(speed[pid][e][s] / speed[pid][0][s]) for s in ids} for e in range(1, 8)}
         speed[pid] = {e: {s: r4(v) for s, v in row.items()} for e, row in speed[pid].items()}
     return speed, ratio
 
 
+def body_recordings(C, ids):
+    """Le stesse medie di gruppi del grafico Speed, una per registrazione (esclusioni gia' applicate)."""
+    recordings = {}
+    for pid, _, groups in BODY_PARTS:
+        recordings[pid] = {}
+        for code in range(8):
+            recordings[pid][code] = {}
+            for sp in ids:
+                members = [{v["seq"]: v["v"] for v in C[("pos_norm_median", sp, code, g)]["values"]} for g in groups]
+                keys = set(members[0])
+                if any(set(m) != keys for m in members):
+                    raise ValueError("Recording groups disagree: %s, actor %s, emotion %s" % (pid, sp, code))
+                recordings[pid][code][sp] = [
+                    {"seq": seq, "v": round(mean([m[seq] for m in members]), 6)} for seq in sorted(keys)]
+    return recordings
+
+
 def menu_loops(root):
+    import numpy as np
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import beat_preprocess as pb
+    import beat_extra as ex
+
     out = Path(root) / "processed"
     with open(out / "activity_by_group.csv", newline="", encoding="utf-8") as f:
         grp = [r for r in csv.DictReader(f) if int(r["speaker"]) == MENU_ACTOR]
@@ -124,6 +141,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "data"), help="cartella dei dati: raw/ (BEAT scaricato) e processed/ (risultati)")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "web" / "data" / "web_data.js"))
+    ap.add_argument("--reuse-menu", action="store_true", help="riusa il menu del file --out esistente: nessun BVH o numpy necessario")
     a = ap.parse_args()
     D = json.loads((Path(a.root) / "processed" / "d3_summary.json").read_text(encoding="utf-8"))
     C = {(c["metric"], c["speaker"], c["emotion_code"], c["group"]): c for c in D["cells"]}
@@ -131,6 +149,14 @@ def main():
     ids = [s["id"] for s in actors]
     emos = [c for c, _ in EMOTION_ORDER]
     speed, ratio = body_speeds(C, ids)
+    out = Path(a.out)
+    if a.reuse_menu:
+        existing = out.read_text(encoding="utf-8").split("window.VIZ1_DATA = ", 1)[1].strip().removesuffix(";")
+        menu = json.loads(existing)["menu"]
+        if menu["actor"] != MENU_ACTOR or set(menu["loops"]) != {str(c) for c in emos}:
+            raise ValueError("Existing menu does not match the configured actor and emotions")
+    else:
+        menu = {"actor": MENU_ACTOR, "name": next(s["name"] for s in actors if s["id"] == MENU_ACTOR), "loops": menu_loops(a.root)}
     face = {}
     for mname, metric in FACE_MEASURES.items():
         face[mname] = {"neutral": {}, "others": {}}
@@ -144,13 +170,13 @@ def main():
         "emotions": [{"code": c, "name": n} for c, n in EMOTION_ORDER],
         "actors": actors, "counts": counts,
         "body": {"parts": [{"id": p, "label": l, "groups": g} for p, l, g in BODY_PARTS], "speed": speed, "ratio": ratio,
+                 "recordings": body_recordings(C, ids),
                  "unit": "arm lengths per second"},
         "face": {"zones": [{"id": z, "label": l} for z, l in FACE_ZONES],
                  "movements": [{"id": m, "label": l, "zone": z, "unit": u} for m, l, z, u in FACE_MOVES],
                  "ratio": face},
-        "menu": {"actor": MENU_ACTOR, "name": next(s["name"] for s in actors if s["id"] == MENU_ACTOR), "loops": menu_loops(a.root)},
+        "menu": menu,
     }
-    out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     text = "// Generato da pipeline/export_web_data.py: non modificare a mano.\nwindow.VIZ1_DATA = " + \
            json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + ";\n"

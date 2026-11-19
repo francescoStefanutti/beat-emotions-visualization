@@ -64,7 +64,7 @@ and every line of D3 (the s09 lab is individual).
 - **catherine** (speaker 8, noisier tracking) is drawn **dashed everywhere** (dots and the followed line).
 - In "Over time" the individual gray actor lines were **removed** (too busy): only median line, middle-half band and one
   followed actor.
-- The current visual style (Bricolage Grotesque + Atkinson Hyperlegible, gray-blue interface, dark "Character select"
+- The current visual style (Ubuntu throughout, gray-blue interface, dark "Character select"
   menu) was chosen after trying alternatives (a burgundy "theatre playbill" theme was tried and rejected in November).
   Do not restyle without being asked.
 - Emotion colors and order are fixed (section 8.4).
@@ -102,7 +102,7 @@ web/                      the visualization
   js/menu.js              initMenu(): the 7 animated skeleton cards
   js/timeview.js          initTimeView(): the "Over time" view (chart + followed skeleton + words)
   js/main.js              index.html controller: state, URL hash, screens, chips, chart text
-  js/dotplot.js, face.js, face_main.js   face.html (older dot plot, face picker, controller)
+  js/dotplot.js, face.js, face_main.js   face.html (shared rows renderer adapter, face picker, controller)
 docs/
   course_guidelines.md    course rules mapped to this project + proposed changes (English)
   handoff_v3_it.md        full scientific notes (Italian)
@@ -130,7 +130,7 @@ python pipeline/beat_extra.py faceaudit
 python pipeline/beat_extra.py export
 python pipeline/beat_extra.py timeline --seqs 1:79,1:50,3:78,3:39    # optional, after export
 python pipeline/beat_verify.py --sample 120
-python pipeline/export_web_data.py
+python pipeline/export_web_data.py           # or --reuse-menu to preserve existing animation without raw files
 python pipeline/export_web_time.py                                   # ~5 min, reads 70 BVH
 ```
 
@@ -281,7 +281,8 @@ actors:   [{id, name, doubtful}]
 counts:   {actorId: {emotionCode: n recordings}}          # 0 = neutral
 body: { parts: [{id, label, groups}], unit: "arm lengths per second",
         speed: {partId: {emotionCode(0..7): {actorId: value}}},
-        ratio: {partId: {emotionCode(1..7): {actorId: value}}} }
+        ratio: {partId: {emotionCode(1..7): {actorId: value}}},
+        recordings: {partId: {emotionCode(0..7): {actorId: [{seq, v}]}}} }
 face: { zones: [{id, label}], movements: [{id, label, zone, unit}],
         ratio: {"intensity"|"movement": {"neutral"|"others": {movementId: {emotionCode: {actorId: ratio|null}}}}} }
 menu: { actor: 1, name: "wayne", loops: {emotionCode: {seq, start_s, fps: 15, joints: [[name, parentIndex]], frames: [[x,y,…]]}} }
@@ -320,22 +321,24 @@ coordinates, front view).
 
 ### 8.3 Code conventions
 - Plain ES5-style JS, one global init function per file, no modules, no build, no framework. D3 v7.8.5 from cdnjs.
-- Charts are SVG with a fixed `viewBox` (rows chart 680 wide; time chart 640×300), redrawn on each state change
-  (`selectAll("*").remove()`); there are no keyed transitions yet (a proposed improvement).
+- Charts are SVG with a fixed `viewBox` (rows chart 680 wide; time chart 640×300). Body and Face dot charts share
+  `drawRows`, with persistent joins keyed by emotion + actor. Data changes animate the axis (150 ms), then dots
+  (340 ms after a 160 ms delay); hover only changes emphasis. Rapid updates interrupt prior transitions. Reduced
+  motion skips these transitions; menu autoplay remains unchanged. The time chart still redraws when its window changes.
 - Data loading: `<script>` tags with `.js` files (no `fetch`), time data loaded on demand by injecting a script tag.
 - An `<svg>` has no `.hidden` property: use `toggleAttribute("hidden", …)`; CSS has `[hidden]{display:none!important}`.
 - Animations use `setInterval` (not `requestAnimationFrame`, which stops in hidden/background panes).
 - Accessibility (`a11y.js`, added 14 Nov after a Web Interface Guidelines review): each dot chart is one Tab stop; arrow
   keys move between actors (left/right) and rows (up/down); focus shows the tooltip; Enter pins; Escape leaves. Because
-  charts redraw on hover, `restoreDotFocus()` gives focus back to the same dot (key = actor id + row). The time chart is
+  charts retain their dots on hover, focus stays on the same actor and row; `restoreDotFocus()` also handles removed rows. The time chart is
   a `role="slider"` (arrows ±1 s, Shift ±5 s, PageUp/Down ±10 s, Home/End) with an `aria-valuetext` description. The
   picker skeleton SVGs are `aria-hidden` because the buttons do the same. Skip link, `theme-color` metas, `aria-live`
   plot title. Mouse clicks on dots do not move focus (mousedown preventDefault).
 
 ### 8.4 Visual system (style.css)
 - Tokens at the top of `style.css`: type scale 12/14/16/20/25/32 px, spacing in 4 px steps, radii 6/10 px + pills,
-  light and dark themes via `prefers-color-scheme` (and `data-theme` override). Fonts: Bricolage Grotesque (titles),
-  Atkinson Hyperlegible Next (text), Atkinson Hyperlegible Mono (numbers); tabular figures.
+  light and dark themes via `prefers-color-scheme` (and `data-theme` override). Ubuntu for titles, text, UI and
+  numbers (group request, 19 Nov); weights 400/500/700 and tabular figures.
 - **Color rule**: saturated color only for the data (emotions). Interface (selected buttons, playhead, focus) uses ink.
 - **Emotion colors** (CSS vars `--emo-*`, validated for color-vision deficiency on adjacent pairs, light / dark):
   happiness `#eda100` / `#c98500`, sadness `#2a78d6` / `#3987e5`, anger `#eb6834` / `#d95926`, surprise `#1baf7a` /
@@ -392,25 +395,29 @@ not gesture meaning.
 
 ---
 
-## 11. Open work (prioritized; none applied yet unless marked)
+## 11. Work status (group decisions, 19 Nov)
 
-From `docs/course_guidelines.md` appendix, updated 19 Nov:
-1. **Overview first**: a 7 × 5 grid (emotions × body parts), each cell a tiny strip of the 10 actors' ratios on a shared
-   log axis with the ×1 line; click → current detail view. Biggest gap vs the course (L1, L3, L8).
-2. **Keyed, staged transitions** (Speed ↔ Ratio, adding/removing rows) instead of redraw (L5, P5, P7).
-3. **Within-actor variability**: show each actor's individual recordings when highlighted (needs a per-recording export
-   from `d3_summary.json` `cells[].values`) (L4).
-4. Make **Ratio to neutral the default** chart (L6).
-5. **Brushing & linking skeleton ↔ chart**: encode the median ratio on the picker parts (line width, or a diverging
-   scale that cannot be confused with emotion hues) (L1, L3, L2).
-6. A visible **"limits of the data"** note (block effect, catherine, aggregation choice) (L4).
-7. **Expand on demand**: split a part into its joint groups (L8, L6).
-8. Over time: overview strip + brushable window (L5, L6); say "centered" for the smoothing in the text.
-9. Face page: same treatment, or drop it from the final presentation.
-10. Report (design rationale, uncertainty encoding, limits, decisions) — format unknown.
+The group reviewed the proposals in `docs/course_guidelines.md`:
+1. **Overview grid** (7 × 5): discuss with the professor first; not implemented.
+2. **Keyed, staged transitions**: implemented for Body and Face (L5, P5/P7).
+3. **Within-actor variability**: implemented on click in the main Speed and Ratio views. Small ticks show each
+   recording on the same axis; a table provides the values. Part values average the same member groups as Speed.
+   Ratio ticks divide each recording by the actor's mean neutral speed; they are not confidence intervals (L4).
+   `export_web_data.py --reuse-menu` regenerates these values without BVH files, preserving the existing menu.
+4. **Default chart**: keep Speed (explicit group decision).
+5. **Picker ratio encoding**: deferred; keep selected-part highlighting unchanged (explicit group decision).
+6. **Additional data-limits note**: deferred; keep current text (explicit group decision).
+7. **Expand joint groups**: future work, not now.
+8. **Time overview + detail**: implemented, with a full-reading strip, brush, From/To controls and reset (L5/L6).
+   Playback, word marks, tooltips and keyboard navigation follow the selected interval; actor changes retain it.
+9. **Face**: shares persistent dots, transitions and the same hover/clear selection behaviour as the main page.
+10. **Report**: still pending; format and deadline unknown.
 
-Done since the guidelines were written: keyboard/screen-reader access, URL state, contrast fixes, smoothing text
-checked (≈ 1 s is correct).
+Ubuntu is used throughout both active pages. Hover clears on leaving a dot, chart or browser window; only an explicit
+click/Enter selection persists. Click again, Clear selection, the chart background or Escape clears that selection.
+
+Verification instructions: see the README's Checks section. Tests live in `tests/verify_web_export.py` and
+`tests/browser.html` (serve the repository root). Existing keyboard access, URL state and emotion colors are preserved.
 
 Open questions for the teacher (20 Nov): the overview grid idea; how much statistical uncertainty is expected; final
 deliverable format and deadline.

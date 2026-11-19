@@ -4,9 +4,9 @@
 :root {
   --bg: #f6f7f9; --surface: #ffffff; --ink: #1b2230; --muted: #596273; --line: #dde1e8; --soft: #eef1f5; --band: #dfe4ec;
   --up: #c4560a; --down: #2160a8; --mark: #8a93a3; --idle: #8a93a3; --dot-edge: #000;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --font-data: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Ubuntu", system-ui, sans-serif;
+  --font-body: "Ubuntu", system-ui, sans-serif;
+  --font-data: "Ubuntu", system-ui, sans-serif;
   /* type scale (ratio 1.25 around a 16px body) */
   --fs-xs: 0.75rem; --fs-s: 0.875rem; --fs-m: 1rem; --fs-l: 1.25rem; --fs-xl: 1.5625rem; --fs-xxl: 2rem;
   /* spacing scale (4px steps) */
@@ -27,7 +27,7 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--fs-m)/1.55 var(--font-body); font-variant-numeric: tabular-nums;
   padding: 0 max(16px, env(safe-area-inset-right, 0px)) 3rem max(16px, env(safe-area-inset-left, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: var(--fs-xxl); font-weight: 800; letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-xxl); font-weight: 700; letter-spacing: -0.01em; }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-l); margin-top: var(--sp-3); }
 p { margin: 0; }
@@ -199,3 +199,19 @@ button, select, a, .card, .dot, .part, .zone, #time-chart { touch-action: manipu
 #time-chart:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 table.heat th.col button { all: unset; cursor: pointer; display: block; text-align: center; }
 table.heat th.col button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+
+/* Recording details (L4) and an accessible overview/detail time window (L5/L6). */
+button, input, select, textarea { font-family: var(--font-body); }
+.actor-selection { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; font-size: var(--fs-s); }
+.recording-detail { display: grid; gap: var(--sp-2); max-width: 70ch; font-size: var(--fs-s); }
+.recording-detail summary { cursor: pointer; font-weight: 500; padding-block: var(--sp-2); }
+.recording-table { border-collapse: collapse; width: 100%; text-align: left; }
+.recording-table th, .recording-table td { padding: var(--sp-1) var(--sp-3); border-bottom: 1px solid var(--line); }
+.time-navigation { display: grid; gap: var(--sp-2); }
+.time-window-controls { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: end; }
+.time-window-controls label { display: grid; gap: var(--sp-1); font-size: var(--fs-s); }
+.time-window-controls input { width: 6rem; max-width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); padding: var(--sp-2); }
+#time-overview .selection { fill: var(--ink); fill-opacity: 0.1; stroke: var(--ink); }
+#time-overview .handle { fill: var(--ink); }
+#time-overview .overlay { touch-action: none; }
+@media (max-width: 52rem) { .picker { position: static; } }

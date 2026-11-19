@@ -9,7 +9,9 @@ function initTimeView(tip, hideTip) {
   var chart = document.getElementById("time-chart"), skelSvg = document.getElementById("time-skel");
   var wordsEl = document.getElementById("time-words"), clock = document.getElementById("time-clock");
   var playBtn = document.getElementById("time-play"), actorSel = document.getElementById("time-actor");
-  var S = { emo: null, part: "hands", color: "var(--ink)", actor: 7, t: 6, timer: null, T: null, skel: null, token: 0, cache: {} };
+  var startInput = document.getElementById('time-start'), endInput = document.getElementById('time-end');
+  var overview = document.getElementById('time-overview'), overviewHead;
+  var S = { emo: null, part: "hands", color: "var(--ink)", actor: 7, t: 6, timer: null, T: null, skel: null, token: 0, cache: {}, window:null };
   var W = 640, H = 300, L = 46, R = 14, TOP = 18, B = 52;
 
   function loadScript(src) {
@@ -53,7 +55,7 @@ function initTimeView(tip, hideTip) {
     var all = [];
     ids.forEach(function (id) { smoothed(id).forEach(function (v) { if (v != null) all.push(v); }); });
     var YMIN = 0.25, ymax = Math.max(2, Math.min(8, d3.quantile(all.slice().sort(d3.ascending), 0.99) * 1.15));
-    x = d3.scaleLinear().domain([0, T.duration]).range([L, W - R]);
+    x = d3.scaleLinear().domain(S.window || [0, T.duration]).range([L, W - R]);
     y = d3.scaleLog().domain([YMIN, ymax]).range([H - B, TOP]);
     var med = [], q1 = [], q3 = [];
     for (var k = 0; k < n; k++) {
@@ -61,31 +63,34 @@ function initTimeView(tip, hideTip) {
       med.push(d3.median(col)); q1.push(d3.quantile(col, 0.25)); q3.push(d3.quantile(col, 0.75));
     }
     S.stats = { med: med, q1: q1, q3: q3, n: n };   // also read by frame() for the keyboard description
+    svg.append('defs').append('clipPath').attr('id', 'time-clip').append('rect')
+      .attr('x', L).attr('y', TOP).attr('width', W - L - R).attr('height', H - B - TOP);
     var xt = function (k) { return x((k + 0.5) * T.dt); }, cy = function (v) { return y(Math.max(YMIN, Math.min(ymax, v))); };
     [0.25, 0.5, 1, 2, 4, 8].filter(function (g) { return g >= YMIN && g <= ymax; }).forEach(function (g) {
       svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(g)).attr("y2", y(g)).attr("stroke", g === 1 ? "var(--ink)" : "var(--line)")
         .attr("stroke-opacity", g === 1 ? 0.5 : 1).attr("stroke-dasharray", g === 1 ? "5 4" : null);
       svg.append("text").attr("class", "data").attr("x", L - 6).attr("y", y(g) + 4).attr("text-anchor", "end").text("×" + g);
     });
-    d3.range(10, T.duration, 10).forEach(function (s) {   // no "0 s": it would sit on the y axis labels
+    x.ticks(6).filter(function (s) { return x(s) > L + 10; }).forEach(function (s) {
       svg.append("text").attr("class", "data").attr("x", x(s)).attr("y", H - B + 16).attr("text-anchor", "middle").text(s + " s");
     });
     svg.append("path").attr("d", d3.area().x(function (d, k) { return xt(k); }).y0(function (d, k) { return cy(q1[k]); }).y1(function (d, k) { return cy(q3[k]); })(med))
-      .attr("fill", S.color).attr("fill-opacity", 0.18);
+      .attr("fill", S.color).attr("fill-opacity", 0.18).attr('clip-path', 'url(#time-clip)');
     var line = d3.line().defined(function (v) { return v != null; }).x(function (v, k) { return xt(k); }).y(cy);
-    svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 3);
+    svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 3).attr('clip-path', 'url(#time-clip)');
     followed = svg.append("path").attr("d", line(smoothed(S.actor))).attr("fill", "none").attr("stroke", "var(--ink)")
-      .attr("stroke-width", 1.4).attr("stroke-dasharray", S.actor === "8" ? "4 3" : null);
+      .attr("stroke-width", 1.4).attr("stroke-dasharray", S.actor === "8" ? "4 3" : null).attr('clip-path', 'url(#time-clip)');
     // words of the reference reading, as small marks under the axis
     var wy = H - B + 26;
-    T.words.forEach(function (w) {
-      svg.append("rect").attr("class", "word").attr("x", x(w[0])).attr("y", wy).attr("width", Math.max(1, x(w[1]) - x(w[0]) - 0.5)).attr("height", 8)
+    var range = S.window || [0, T.duration];
+    T.words.filter(function (w) { return w[1] >= range[0] && w[0] <= range[1]; }).forEach(function (w) {
+      svg.append("rect").attr("class", "word").attr("x", x(Math.max(range[0], w[0]))).attr("y", wy).attr("width", Math.max(1, x(Math.min(range[1], w[1])) - x(Math.max(range[0], w[0])) - 0.5)).attr("height", 8)
         .attr("rx", 1).attr("fill", "var(--mark)").attr("fill-opacity", 0.45);
     });
     svg.append("text").attr("x", L).attr("y", H - 4).text("words of the text (sophie’s reading); other actors are stretched to match");
     playhead = svg.append("line").attr("y1", TOP - 6).attr("y2", wy + 10).attr("stroke", "var(--ink)").attr("stroke-width", 1.5).attr("stroke-opacity", 0.8);
     var hit = svg.append("rect").attr("x", L).attr("y", TOP).attr("width", W - L - R).attr("height", H - B - TOP + 40).attr("fill", "transparent").style("cursor", "pointer");
-    function at(ev) { var p = d3.pointer(ev, chart); return Math.max(0, Math.min(T.duration - 0.01, x.invert(p[0]))); }
+    function at(ev) { var p = d3.pointer(ev, chart); return Math.max(range[0], Math.min(range[1] - 0.01, x.invert(p[0]))); }
     hit.on("mousemove", function (ev) {
       var t = at(ev), k = Math.min(n - 1, Math.floor(t / T.dt)), w = wordAt(t), a = T.actors[S.actor];
       tip(ev, "<b>" + t.toFixed(1) + " s</b>" + (w ? " · “" + w[2] + "”" : "") + "<br>median actor ×" + med[k].toFixed(2) +
@@ -93,6 +98,68 @@ function initTimeView(tip, hideTip) {
     }).on("mouseleave", hideTip).on("click", function (ev) { S.t = at(ev); frame(); });   // click = jump to that moment
     frame();
   }
+
+  // Full-reading context + brush. Number inputs provide the same operation without dragging (L5/L6).
+  function updateWindowLabel() {
+    var w = S.window || [0, S.T.duration];
+    startInput.max = endInput.max = S.T.duration.toFixed(1);
+    startInput.value = w[0].toFixed(1); endInput.value = w[1].toFixed(1);
+    document.getElementById('time-window-label').textContent = (S.window ? 'Showing ' : 'Full reading: ') +
+      w[0].toFixed(1) + '–' + w[1].toFixed(1) + ' s of ' + S.T.duration.toFixed(1) + ' s';
+    document.getElementById('time-reset').disabled = !S.window;
+  }
+  function selectWindow(w) {
+    stop(); hideTip();
+    S.window = w && w[1] - w[0] < S.T.duration - 0.05 ? w : null;
+    var range = S.window || [0, S.T.duration];
+    S.t = Math.max(range[0], Math.min(range[1] - 0.05, S.t));
+    updateWindowLabel(); drawChart();
+  }
+  function drawOverview() {
+    var T = S.T, OH = 100, ox = d3.scaleLinear().domain([0,T.duration]).range([L,W-R]);
+    var oy = y.copy().range([62,10]), stats = S.stats;
+    var svg = d3.select(overview).attr('viewBox',[0,0,W,OH]); svg.selectAll('*').remove();
+    svg.append('path').attr('d',d3.area().x(function (d,k) { return ox((k+0.5)*T.dt); })
+      .y0(function (d,k) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],stats.q1[k]))); })
+      .y1(function (d,k) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],stats.q3[k]))); })(stats.med))
+      .attr('fill',S.color).attr('fill-opacity',0.18);
+    svg.append('line').attr('x1',L).attr('x2',W-R).attr('y1',oy(1)).attr('y2',oy(1)).attr('stroke','var(--muted)').attr('stroke-dasharray','3 3');
+    svg.append('path').attr('d',d3.line().x(function (d,k) { return ox((k+0.5)*T.dt); })
+      .y(function (d) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],d))); })(stats.med)).attr('fill','none').attr('stroke',S.color).attr('stroke-width',1.5);
+    svg.selectAll('rect.word').data(T.words).join('rect').attr('class','word').attr('x',function (w) { return ox(w[0]); }).attr('y',68)
+      .attr('width',function (w) { return Math.max(0.5,ox(w[1])-ox(w[0])-0.5); }).attr('height',5).attr('fill','var(--mark)');
+    svg.selectAll('text.tick').data(ox.ticks(6)).join('text').attr('class','tick data').attr('x',ox).attr('y',92).attr('text-anchor','middle').text(function (s) { return s+' s'; });
+    overviewHead = svg.append('line').attr('y1',6).attr('y2',76).attr('stroke','var(--ink)').attr('pointer-events','none');
+    var brush = d3.brushX().extent([[L,6],[W-R,76]]).on('end',function (ev) {
+      if (!ev.sourceEvent) return;
+      if (!ev.selection) { selectWindow(null); return; }
+      var w = ev.selection.map(ox.invert);
+      var min = Math.min(1,T.duration), width = Math.max(min,w[1]-w[0]);
+      w[0] = Math.max(0,Math.min(T.duration-width,w[0])); w[1] = Math.min(T.duration,w[0]+width);
+      selectWindow(w);
+      brushG.call(brush.move,(S.window || [0,T.duration]).map(ox));
+    });
+    var brushG = svg.append('g').attr('class','time-brush').call(brush);
+    brushG.call(brush.move,(S.window || [0,T.duration]).map(ox));
+    overview.__resetWindow = function () { selectWindow(null); brushG.call(brush.move,[0,T.duration].map(ox)); };
+    overview.__setWindow = function (w) { selectWindow(w); brushG.call(brush.move,(S.window || [0,T.duration]).map(ox)); };
+    updateWindowLabel(); frame();
+  }
+  function applyInterval() {
+    if (!S.T) return;
+    var lo = startInput.valueAsNumber, hi = endInput.valueAsNumber;
+    endInput.setCustomValidity('');
+    if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo < 0 || hi > S.T.duration + 0.001 || hi-lo < 1) {
+      endInput.setCustomValidity('Choose an interval of at least 1 second within this reading.'); endInput.reportValidity(); return;
+    }
+    overview.__setWindow([lo,hi]);
+  }
+  document.getElementById('time-apply').addEventListener('click',applyInterval);
+  document.getElementById('time-reset').addEventListener('click',function () { if (S.T && overview.__resetWindow) overview.__resetWindow(); });
+  [startInput,endInput].forEach(function (input) {
+    input.addEventListener('input',function () { endInput.setCustomValidity(''); });
+    input.addEventListener('keydown',function (ev) { if (ev.key==='Enter') { ev.preventDefault(); applyInterval(); } });
+  });
   var SMOOTH = 5;   // extra moving average in the page (0.5 s), on top of the 0.5 s of the export: about 1 s in total
   function smoothed(id) {
     var key = S.emo + '|' + id + '|' + S.part, c = S.cache[key];
@@ -133,11 +200,16 @@ function initTimeView(tip, hideTip) {
     clock.textContent = S.t.toFixed(1) + " s";
     if (S.stats) {   // the chart is a slider for the keyboard and screen readers (arrow keys move the playhead)
       var k = Math.min(S.stats.n - 1, Math.floor(S.t / S.T.dt)), w = wordAt(S.t), f = smoothed(S.actor)[k];
-      chart.setAttribute("aria-valuemax", S.T.duration.toFixed(1));
+      var range = S.window || [0,S.T.duration];
+      chart.setAttribute('aria-valuemin',range[0].toFixed(1));
+      chart.setAttribute("aria-valuemax", range[1].toFixed(1));
       chart.setAttribute("aria-valuenow", S.t.toFixed(1));
       chart.setAttribute("aria-valuetext", S.t.toFixed(1) + " s" + (w ? ", “" + w[2] + "”" : "") +
         ", median actor ×" + S.stats.med[k].toFixed(2) + ", middle half ×" + S.stats.q1[k].toFixed(2) + " to ×" + S.stats.q3[k].toFixed(2) +
         (f != null ? ", " + a.name + " ×" + f.toFixed(2) : ""));
+    }
+    if (overviewHead) {
+      var ox = d3.scaleLinear().domain([0,S.T.duration]).range([L,W-R]); overviewHead.attr('x1',ox(S.t)).attr('x2',ox(S.t));
     }
     var near = S.T.words.filter(function (w) { return w[1] >= S.t - 1.5 && w[0] <= S.t + 1.5; });
     wordsEl.textContent = "";
@@ -157,23 +229,29 @@ function initTimeView(tip, hideTip) {
   }
   function loadActor() {
     var tok = ++S.token;
+    S.skel = null; sc = null; d3.select(skelSvg).selectAll('*').remove();
     followed && followed.attr("d", null);
     drawChart();
+    drawOverview();
     ensureSkel(S.emo, S.actor).then(function () {
       if (tok !== S.token) return;
       S.skel = window.VIZ1_SKEL[S.emo + "_" + S.actor]; drawSkelBase(); frame();
+    }).catch(function () {
+      if (tok === S.token) wordsEl.textContent = 'The skeleton for this actor could not be loaded. Try another actor.';
     });
   }
 
   // ---------------------------------------------------------------- play
   function stop() { if (S.timer) clearInterval(S.timer); S.timer = null; playBtn.textContent = "▶ Play"; }
   playBtn.addEventListener("click", function () {
+    if (!S.T) return;
     if (S.timer) { stop(); return; }
-    if (S.t >= S.T.duration - 0.1) S.t = 0;
+    var range = S.window || [0,S.T.duration];
+    if (S.t >= range[1] - 0.1) S.t = range[0];
     playBtn.textContent = "❚❚ Pause";
     S.timer = setInterval(function () {
       S.t += 0.1;
-      if (S.t >= S.T.duration - 0.05) { S.t = S.T.duration - 0.05; stop(); }
+      if (S.t >= range[1] - 0.05) { S.t = range[1] - 0.05; stop(); }
       frame();
     }, 100);
   });
@@ -184,27 +262,30 @@ function initTimeView(tip, hideTip) {
   chart.setAttribute("aria-label", "Moment of the text. Arrow keys move through the recording");
   chart.addEventListener("keydown", function (ev) {
     if (!S.T) return;
-    var step = ev.shiftKey ? 5 : 1, end = S.T.duration - 0.05, t = S.t;
+    var range = S.window || [0,S.T.duration];
+    var step = ev.shiftKey ? 5 : 1, end = range[1] - 0.05, t = S.t;
     if (ev.key === "ArrowRight" || ev.key === "ArrowUp") t += step;
     else if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") t -= step;
     else if (ev.key === "PageUp") t += 10;
     else if (ev.key === "PageDown") t -= 10;
-    else if (ev.key === "Home") t = 0;
+    else if (ev.key === "Home") t = range[0];
     else if (ev.key === "End") t = end;
     else return;
     ev.preventDefault();
-    S.t = Math.max(0, Math.min(end, t)); frame();
+    S.t = Math.max(range[0], Math.min(end, t)); frame();
   });
 
   return {
     show: function (emotionName, partId, color, onReady) {
       var sameEmo = S.emo === emotionName;
       S.emo = emotionName; S.part = partId; S.color = color;
-      if (!sameEmo) { stop(); S.T = null; S.skel = null; S.t = 6; }
+      if (!sameEmo) { stop(); S.T = null; S.skel = null; S.t = 6; S.window = null; overviewHead = null; }
+      playBtn.disabled = true;
       var tok = ++S.token;
       ensureTime(emotionName).then(function () {
         if (tok !== S.token) return;
         S.T = window.VIZ1_TIME[emotionName];
+        playBtn.disabled = false;
         if (!sameEmo || !actorSel.options.length) {
           actorSel.textContent = "";
           Object.keys(S.T.actors).sort(function (p, q) { return S.T.actors[p].name < S.T.actors[q].name ? -1 : 1; }).forEach(function (id) {
@@ -217,10 +298,11 @@ function initTimeView(tip, hideTip) {
         loadActor();
         if (onReady) onReady(S.T);
       }, function () {
+        if (tok !== S.token) return;
         d3.select(chart).selectAll("*").remove();
         wordsEl.textContent = "The time data for " + emotionName + " is missing: run pipeline/export_web_time.py.";
       });
     },
-    hide: function () { stop(); }
+    hide: function () { ++S.token; stop(); hideTip(); }
   };
 }

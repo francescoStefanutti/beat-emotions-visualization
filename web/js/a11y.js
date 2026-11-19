@@ -8,8 +8,7 @@
 //                    Focus = hover (highlight + tooltip), Enter or Space = click (keep the actor highlighted),
 //                    Escape = leave the highlight.
 //   restoreDotFocus(svgNode, marks)
-//                    the charts are redrawn on every hover, which removes the focused dot: call this at the end of
-//                    the drawing to give the focus back to the same dot (same actor, same row).
+//                    restore focus after a data change removes a focused mark. Hover keeps the same DOM nodes.
 function plainText(html) {
   return html.replace(/<br\s*\/?>/g, ", ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 }
@@ -46,11 +45,12 @@ function keyboardDots(svgNode, marks, cfg, tipHtml) {
     .on("mousedown", function (ev) { ev.preventDefault(); })   // the mouse does not move the focus: hover handles it
     .on("focus", function (ev, d) {
       svgNode.__focusKey = dotKey(d);
-      if (d.id !== cfg.highlight) cfg.onHover(d.id);   // redraws the chart; restoreDotFocus brings the focus back
+      marks.attr('tabindex', function (m) { return dotKey(m) === svgNode.__focusKey ? 0 : -1; });
+      if (d.id !== cfg.highlight) cfg.onHover(d.id);   // updates emphasis; persistent dots keep their focus
       else cfg.tip(ev, tipHtml(d));
     })
     .on("blur", function () {
-      setTimeout(function () {   // after a redraw the focus is already back on a dot of this chart
+      setTimeout(function () {   // allow focus to move to another dot before clearing the highlight
         if (svgNode.contains(document.activeElement) || svgNode.__focusKey == null) return;
         svgNode.__focusKey = null; cfg.hideTip(); cfg.onHover(null);
       }, 0);
@@ -60,7 +60,7 @@ function keyboardDots(svgNode, marks, cfg, tipHtml) {
       if (k === "Enter" || k === " ") { ev.preventDefault(); cfg.onPick(d.id); }
       else if (k === "ArrowRight" || k === "ArrowLeft") { ev.preventDefault(); move(d, k === "ArrowRight" ? 1 : -1, 0); }
       else if (k === "ArrowDown" || k === "ArrowUp") { ev.preventDefault(); move(d, 0, k === "ArrowDown" ? 1 : -1); }
-      else if (k === "Escape") { svgNode.__focusKey = null; ev.target.blur(); cfg.hideTip(); cfg.onHover(null); }
+      else if (k === "Escape") { svgNode.__focusKey = null; ev.target.blur(); cfg.hideTip(); if (cfg.onClear) cfg.onClear(); else cfg.onHover(null); }
     });
 }
 

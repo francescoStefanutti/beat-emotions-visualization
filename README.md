@@ -13,6 +13,9 @@ Open `web/index.html` in a browser (double-click it in the file explorer). An in
   - **Speed**: neutral and the emotion side by side, one dot per actor;
   - **Ratio to neutral**: each actor's speed divided by their own neutral speed;
   - **Over time**: the 10 actors read the same text; their movement is aligned on the words, with the median actor, the middle half of the actors and one followed actor whose skeleton plays in sync.
+    Drag a window in the full-reading overview, or enter From/To seconds, to zoom into an interval. **Full reading** resets it.
+- Hover an actor's dot to follow them across rows; moving away clears the hover. Click to select an actor and show their individual recordings as small ticks (Speed and Ratio). Click again, use **Clear selection**, or press Escape to clear it. Recording values are also available in a table.
+- Speed/Ratio changes and emotion filtering retain the same dots and animate the axis before the dots (unless reduced motion is requested). The menu skeletons always autoplay, as before.
 - `web/face.html`: a first version with the face (35 face units grouped into 15 named movements).
 
 ## Repository layout
@@ -44,7 +47,15 @@ The raw data comes from the Hugging Face dataset `H-Liu1997/BEAT`, folder `beat_
 mklink /J data\raw C:\path\to\your\download
 ```
 
-`data/processed/` and `web/data/` are already in the repository, so the page works and `export_web_data.py` runs without the raw files. The menu animations, `export_web_time.py`, `beat_verify.py` and the first two steps of the pipeline need the raw files.
+`data/processed/` and `web/data/` are already in the repository, so the whole page, including its animations, works without raw files. Regenerating the menu animations, `export_web_time.py`, `beat_verify.py` and the first two steps of the pipeline need the raw files.
+
+To refresh body/face metrics and individual recording values while keeping the existing menu animations:
+
+```
+python pipeline/export_web_data.py --reuse-menu
+```
+
+This reads the existing `web/data/web_data.js` to preserve its menu and uses only Python's standard library. Without `--reuse-menu`, the export regenerates the menu from raw BVH files and needs NumPy.
 
 ## Run the pipeline
 
@@ -72,3 +83,9 @@ python pipeline/export_web_time.py
 - The results were recomputed with independent code (`beat_verify.py` and a second implementation): no differences beyond rounding.
 
 Details, limits and the reasons behind each choice are in `docs/handoff_v3_it.md`.
+
+## Checks
+
+`python tests/verify_web_export.py` checks every exported recording value against the processed CSVs and verifies that previous metrics and menu animations match the version in Git HEAD.
+
+For interaction regression checks, serve the repository root (`python -m http.server 8766 --directory .`) and open `http://localhost:8766/tests/browser.html`. The page checks hover clearing, persistent dots, rapid view changes, recording details, keyboard navigation, narrow layouts, time zoom and Face filtering. D3 and Ubuntu load from the internet.

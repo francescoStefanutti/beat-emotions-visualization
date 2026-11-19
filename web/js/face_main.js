@@ -24,19 +24,26 @@
     tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
   }
   function hideTip() { tipEl.hidden = true; }
+  function clearActor() {
+    S.hover = null; S.pinned = null; hideTip();
+    ['body-plot', 'face-plot'].forEach(function (id) { document.getElementById(id).__focusKey = null; });
+    redrawPlots();
+  }
+  document.getElementById('clear-actor').addEventListener('click', clearActor);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') clearActor(); });
   function emoRows() { return D.emotions.filter(function (e) { return S.emotions.has(e.code); }); }
   function rowsFrom(table, withDoubt) {
     return emoRows().map(function (e) {
       var r = table[e.code];
-      return { label: e.name, values: D.actors.map(function (a) {
+      return { key:e.code, label: e.name, values: D.actors.map(function (a) {
         return { id: a.id, name: a.name, v: r[a.id], n: D.counts[a.id][e.code], doubtful: withDoubt && a.doubtful };
       }) };
     });
   }
   function plotCfg(rows, refLabel) {
-    return { rows: rows, refLabel: refLabel, highlight: S.hover != null ? S.hover : S.pinned, tip: tip, hideTip: hideTip,
-      onHover: function (id) { S.hover = id; redrawPlots(); },
-      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; redrawPlots(); } };
+    return { rows: rows, refLabel: refLabel, highlight: S.hover != null ? S.hover : S.pinned, pinned:S.pinned, tip: tip, hideTip: hideTip, onClear:clearActor,
+      onHover: function (id) { if (S.hover === id) return; S.hover = id; redrawPlots(); },
+      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; hideTip(); redrawPlots(); } };
   }
 
   // ---------------------------------------------------------------- emotions filter and tabs
@@ -134,9 +141,11 @@
   }
 
   function redrawPlots() {
+    document.getElementById('actor-selection').hidden = S.pinned == null;
+    document.getElementById('selected-actor').textContent = S.pinned == null ? '' : 'Selected actor: ' + NAME[S.pinned];
     if (S.tab === "body") drawDotPlot(document.getElementById("body-plot"), plotCfg(rowsFrom(D.body.ratio[S.part], true), REF.neutral));
     else drawDotPlot(document.getElementById("face-plot"), plotCfg(rowsFrom(D.face.ratio[S.measure][S.baseline][S.move], false), REF[S.baseline]));
   }
-  function render() { hideTip(); if (S.tab === "body") renderBody(); else renderFace(); }
+  function render() { S.hover = null; hideTip(); if (S.tab === "body") renderBody(); else renderFace(); redrawPlots(); }
   setTab(location.hash === "#body" ? "body" : "face");   // pagina del viso (face.html): parte dalla scheda Face
 })();

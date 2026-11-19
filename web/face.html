@@ -8,9 +8,9 @@
 <title>BEAT · face</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -29,6 +29,7 @@
 </header>
 
 <main id="content">
+  <div id="actor-selection" class="actor-selection" hidden><span id="selected-actor"></span><button type="button" id="clear-actor" class="back">Clear selection</button></div>
   <section id="view-body" role="tabpanel" aria-labelledby="tab-body" class="view">
     <div class="split">
       <div class="picker">
@@ -88,12 +89,13 @@
 <div id="tip" class="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="data/web_data.js?v=13"></script>
+<script src="data/web_data.js?v=14"></script>
 <script src="js/pose.js?v=13"></script>
-<script src="js/a11y.js?v=13"></script>
-<script src="js/dotplot.js?v=13"></script>
+<script src="js/a11y.js?v=14"></script>
+<script src="js/rows.js?v=14"></script>
+<script src="js/dotplot.js?v=14"></script>
 <script src="js/body.js?v=13"></script>
 <script src="js/face.js?v=13"></script>
-<script src="js/face_main.js?v=13"></script>
+<script src="js/face_main.js?v=14"></script>
 </body>
 </html>

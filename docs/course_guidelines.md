@@ -91,7 +91,7 @@ movement *on average*, but actors differ a lot) is about variability, so this is
 
 **Should**
 - **Frequency framing**: "8 of 10 actors move their hands faster" is easier to grasp than a probability (L4).
-- Make clear which layer of variability is shown: between actors (dots), within actor between recordings (not shown yet),
+- Make clear which layer of variability is shown: between actors (dots), within actor between recordings (now shown on click in Speed/Ratio),
   within a recording over time (over-time view).
 - Sparse data → raw points (+ violin only if there are enough points; with 10 actors, no violin).
 - Smoothing is a model: state the window width and that it is centered (L5).
@@ -205,8 +205,7 @@ data). The tokens live at the top of `web/style.css`.
   focus) uses ink and grays, so it never competes with or gets confused with an emotion.
 - **Hierarchy**: data marks are the strongest ink on the page; the picker skeleton, gridlines and frames stay light.
   Charts sit on a plain surface without borders.
-- **Type**: Bricolage Grotesque for titles, Atkinson Hyperlegible Next for text and UI, Atkinson Hyperlegible Mono for
-  numbers; tabular figures everywhere. One scale: 12 / 14 / 16 / 20 / 25 / 32 px. Body 16 px; explanations at 14 px in
+- **Type**: Ubuntu throughout titles, text, UI and numbers (group request, Nov 19); tabular figures everywhere. One scale: 12 / 14 / 16 / 20 / 25 / 32 px. Body 16 px; explanations at 14 px in
   ink (not gray) with lines ≤ 70 characters.
 - **Spacing**: multiples of 4 px (4, 8, 12, 16, 24, 32, 48). **Radii**: 6 px controls, 10 px panels, pills for chips.
 - **Contrast**: text ≥ 4.5:1 and graphical marks ≥ 3:1 against their background (WCAG), in light and dark mode.
@@ -273,3 +272,16 @@ Proposals only, nothing applied yet. Ordered by expected value for the project.
     principles), or be left out of the final presentation if time is short.
 11. **For Nov 20**: show the menu → emotion → over-time flow, then ask the teacher about (a) the overview grid idea,
     (b) how much statistical uncertainty they expect us to show, (c) the final deliverable format and deadline.
+
+## Implementation decisions (Nov 19, 2026)
+
+- The overview grid remains a question for the professor; expanding joint groups is deferred.
+- Persistent actor/emotion joins and staged axis → dot transitions now apply to Body and Face (L5, P5, P7). Hover
+  changes emphasis without replacing dots; explicit selection has a visible Clear selection button and Escape support.
+- Clicking an actor in the main Speed/Ratio chart shows individual recordings as ticks and in a table (L4). The export
+  averages the same groups per recording as the summary dots; ratio ticks use the actor's mean neutral speed. These
+  show variation between recordings, not confidence intervals or population uncertainty.
+- The time view now provides a full-reading context strip, brushable interval and equivalent number inputs (L5/L6).
+  Zoom retains a fixed vertical scale for the same emotion/part; the playhead, words and skeleton stay synchronized.
+- Speed remains the default. Skeleton encoding and the current limits text remain unchanged by explicit group decision.
+- Ubuntu replaces all three font families on both active pages, at the group's request.

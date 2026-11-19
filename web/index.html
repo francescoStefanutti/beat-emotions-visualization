@@ -8,9 +8,9 @@
 <title>BEAT · emotions and movement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -58,7 +58,12 @@
         </div>
         <h3 id="plot-title" class="plot-title" aria-live="polite"></h3>
         <p class="sub" id="plot-sub"></p>
+        <div id="actor-selection" class="actor-selection" hidden><span id="selected-actor"></span><button type="button" id="clear-actor" class="back">Clear selection</button></div>
         <svg id="plot" class="plot" role="group" aria-label="One dot per actor for each condition. Tab to the dots, then use the arrow keys"></svg>
+        <div id="recording-detail" class="recording-detail" hidden>
+          <p id="recording-caption" aria-live="polite"></p>
+          <details><summary>Recording values</summary><div class="scroll"><table class="recording-table"><thead><tr><th scope="col">Condition</th><th scope="col">Recording</th><th scope="col">Value</th></tr></thead><tbody id="recording-values"></tbody></table></div></details>
+        </div>
         <div id="time-view" class="time-view" hidden>
           <div class="time-controls">
             <button type="button" id="time-play" class="back">▶ Play</button>
@@ -69,6 +74,17 @@
           <div class="time-row">
             <svg id="time-skel" class="time-skel" viewBox="0 0 200 300" role="img" aria-label="Skeleton of the followed actor"></svg>
             <svg id="time-chart" class="plot"></svg><!-- timeview.js makes it a slider: arrow keys move the playhead -->
+          </div>
+          <div class="time-navigation">
+            <p id="time-window-label" class="hint" aria-live="polite">Full reading</p>
+            <div class="time-window-controls">
+              <label>From (s) <input id="time-start" type="number" min="0" step="0.1" value="0"></label>
+              <label>To (s) <input id="time-end" type="number" min="0" step="0.1" value="1"></label>
+              <button type="button" id="time-apply" class="back">Zoom to interval</button>
+              <button type="button" id="time-reset" class="back">Full reading</button>
+            </div>
+            <p class="hint">Drag across the overview or enter an interval to zoom. Drag the selected window to move it.</p>
+            <svg id="time-overview" class="plot" role="img" aria-label="Full reading overview. Use the From and To controls to set the same zoom interval with the keyboard."></svg>
           </div>
           <p id="time-words" class="time-words"></p>
         </div>
@@ -81,13 +97,13 @@
 <div id="tip" class="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="data/web_data.js?v=13"></script>
+<script src="data/web_data.js?v=14"></script>
 <script src="js/pose.js?v=13"></script>
-<script src="js/a11y.js?v=13"></script>
+<script src="js/a11y.js?v=14"></script>
 <script src="js/body.js?v=13"></script>
-<script src="js/rows.js?v=13"></script>
+<script src="js/rows.js?v=14"></script>
 <script src="js/menu.js?v=17"></script>
-<script src="js/timeview.js?v=13"></script>
-<script src="js/main.js?v=13"></script>
+<script src="js/timeview.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>

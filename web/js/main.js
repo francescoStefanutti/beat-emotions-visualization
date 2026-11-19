@@ -31,6 +31,15 @@
     tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
   }
   function hideTip() { tipEl.hidden = true; }
+  function clearActor() {
+    S.hover = null; S.pinned = null;
+    document.getElementById('plot').__focusKey = null;
+    hideTip(); renderPlot(); syncHash();
+  }
+  document.getElementById('clear-actor').addEventListener('click', clearActor);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && S.screen === 'emotion' && S.plot !== 'time') clearActor();
+  });
 
   // ---------------------------------------------------------------- screens
   var menu = initMenu(document.getElementById("cards"), function (code) { openEmotion(code); });
@@ -134,13 +143,17 @@
   }
   function median(values) { return d3.median(values.filter(function (v) { return v != null; })); }
   function plotCfg(rows, axis) {
-    return { rows: rows, axis: axis, highlight: S.hover != null ? S.hover : S.pinned, tip: tip, hideTip: hideTip,
-      onHover: function (id) { S.hover = id; renderPlot(); },
-      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; renderPlot(); syncHash(); } };
+    return { rows: rows, axis: axis, highlight: S.hover != null ? S.hover : S.pinned, pinned:S.pinned, tip: tip, hideTip: hideTip,
+      recordingUnit:S.plot === 'speed' ? 'arm lengths/s' : '× neutral', onClear:clearActor,
+      onHover: function (id) { if (S.hover === id) return; S.hover = id; renderPlot(); },
+      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; hideTip(); renderPlot(); syncHash(); } };
   }
   function speedAxis(part) {
     var all = [];
     for (var c = 0; c <= 7; c++) D.actors.forEach(function (a) { var v = B.speed[part][c][a.id]; if (v != null) all.push(v); });
+    if (S.pinned != null && B.recordings) {
+      [0].concat(codes()).forEach(function (code) { B.recordings[part][code][S.pinned].forEach(function (r) { all.push(r.v); }); });
+    }
     var lo = d3.min(all) / 1.15, hi = d3.max(all) * 1.15;
     return { domain: [lo, hi], ticks: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2].filter(function (t) { return t >= lo && t <= hi; }),
              tickText: function (v) { return String(v); }, ref: null };
@@ -150,14 +163,14 @@
     var names = codes().map(function (c) { return EMO[c].name; });
     var rows, axis, how;
     if (S.plot === "speed") {
-      var nRow = { label: "neutral", color: color(0), values: actorRows(sp[0], function (a, v) {
+      var nRow = { key:0, label: "neutral", color: color(0), values: actorRows(sp[0], function (a, v) {
         return { id: a.id, name: a.name, v: v, doubtful: a.doubtful,
                  tip: "<b>" + a.name + "</b> · neutral<br>" + f3(v) + " arm lengths/s<br>average of " + D.counts[a.id][0] + " recordings" };
       }) };
       nRow.right = ["median " + f3(median(nRow.values.map(function (d) { return d.v; }))), D.actors.length + " actors"];
       rows = [nRow].concat(codes().map(function (code) {
         var faster = 0;
-        var r = { label: EMO[code].name, color: color(code), values: actorRows(sp[code], function (a, v) {
+        var r = { key:code, label: EMO[code].name, color: color(code), values: actorRows(sp[code], function (a, v) {
           var ratio = rt[code][a.id]; if (ratio > 1) faster++;
           return { id: a.id, name: a.name, v: v, doubtful: a.doubtful,
                    tip: "<b>" + a.name + "</b> · " + EMO[code].name + "<br>" + f3(v) + " arm lengths/s (" + D.counts[a.id][code] + " recordings)" +
@@ -173,7 +186,7 @@
         "The colored band covers the middle half of the actors and the thick line is the median actor. Actors differ a lot even in neutral, so a dot in the emotion row is best compared with the same actor in the neutral row: hover a dot to follow that actor, click to keep them highlighted.</p>";
     } else {
       rows = codes().map(function (code) {
-        var r = { label: EMO[code].name, color: color(code), values: actorRows(rt[code], function (a, v) {
+        var r = { key:code, label: EMO[code].name, color: color(code), values: actorRows(rt[code], function (a, v) {
           return { id: a.id, name: a.name, v: v, doubtful: a.doubtful,
                    tip: "<b>" + a.name + "</b> · " + EMO[code].name + "<br>×" + f2(v) + " compared with their neutral<br>" +
                         f3(sp[code][a.id]) + " vs " + f3(sp[0][a.id]) + " arm lengths/s" };
@@ -188,15 +201,39 @@
       how = "<p><b>How to read it.</b> Each dot is one actor: their speed in the emotion divided by their own speed in neutral. ×1 means no change, ×2 twice as fast, ×0.5 half. " +
         "The colored band covers the middle half of the actors and the thick line is the median actor. Hover a dot to follow one actor; click to keep them highlighted.</p>";
     }
+    var selected = D.actors.find(function (a) { return a.id === S.pinned; });
+    document.getElementById('actor-selection').hidden = !selected;
+    document.getElementById('selected-actor').textContent = selected ? 'Selected actor: ' + selected.name : '';
+    var detail = document.getElementById('recording-detail');
+    detail.hidden = !selected || !B.recordings;
+    if (selected && B.recordings) {
+      rows.forEach(function (r) {
+        r.recordings = B.recordings[part.id][r.key][selected.id].map(function (v) {
+          return {seq:v.seq, v:S.plot === 'speed' ? v.v : v.v / sp[0][selected.id]};
+        });
+      });
+      document.getElementById('recording-caption').textContent = selected.name + ': each small tick below a row is one recording. ' +
+        (S.plot === 'speed' ? 'Ticks use the same speed axis as the dots.' : 'Each recording is divided by this actor’s mean neutral speed; ×1 is that baseline.') +
+        ' The large dot remains the actor’s average. These are differences between recordings, not confidence intervals.';
+      var tbody = document.getElementById('recording-values'); tbody.textContent = '';
+      rows.forEach(function (r) {
+        r.recordings.forEach(function (v) {
+          var tr = tbody.insertRow();
+          [r.label, v.seq, (S.plot === 'speed' ? f3(v.v) + ' arm lengths/s' : '×' + f3(v.v))].forEach(function (t) { tr.insertCell().textContent = t; });
+        });
+      });
+    }
     document.getElementById("plot-sub").textContent = PART_TEXT[part.id];
     drawRows(document.getElementById("plot"), plotCfg(rows, axis));
     document.getElementById("how").innerHTML = how +
       "<p><b>What is measured.</b> The typical speed of the joints in this part (median over time, in arm lengths per second so that tall and short actors compare), " +
       "relative to the pelvis for head, trunk, arms and hands, and in the room for legs and pelvis. Parts made of two joint groups average them.</p>" +
+      "<p>Click an actor’s dot to show their individual recordings; click it again, use Clear selection, or press Escape to clear it.</p>" +
       "<p class=\"muted\">Dashed dots: catherine, whose skeleton tracking is noisier than the others’.</p>";
   }
 
   function render() {
+    S.hover = null; hideTip();
     if (S.screen !== "emotion") return;
     var code = S.primary, title = document.getElementById("emo-title");
     title.textContent = ""; title.style.setProperty("--c", color(code));
@@ -209,6 +246,7 @@
     document.getElementById("compare").hidden = timeMode;
     document.getElementById("plot").toggleAttribute("hidden", timeMode);   // an <svg> has no .hidden property
     document.getElementById("time-view").hidden = !timeMode;
+    if (timeMode) { document.getElementById('actor-selection').hidden = true; document.getElementById('recording-detail').hidden = true; }
     if (timeMode) { closeAdd(); renderTime(); } else { timeView.hide(); renderChips(); renderPlot(); }
     syncHash();
   }
@@ -228,7 +266,7 @@
       "of the actors (the lowest and highest quarter are left out): where the band is narrow the actors move alike, where it is wide they don’t.</p>" +
       "<p><b>Follow an actor.</b> Choose one in the menu: their line is the thin dark line (light in dark mode) and their skeleton plays on the left, with their own timing. " +
       "Press Play to move through the text, click the chart to jump, or focus the chart and use the arrow keys.</p>" +
-      "<p class=\"muted\">Lines are averaged over about one second, and the vertical axis is logarithmic (×2 and ×0.5 are at the same distance from ×1). Moments beyond the axis are drawn on its edge; the tooltip gives the real value. " +
+      "<p class=\"muted\">Lines use a centered average over about one second, and the vertical axis is logarithmic (×2 and ×0.5 are at the same distance from ×1). Moments beyond the axis are drawn on its edge; the tooltip gives the real value. " +
       "When catherine is followed her line is dashed (noisier tracking). The actor menu shows how many of sophie’s words each actor reads (the others are added, skipped or changed).</p>";
   }
 
