@@ -60,6 +60,7 @@ function initTimeView(tip, hideTip) {
       var col = ids.map(function (id) { return smoothed(id)[k]; }).filter(function (v) { return v != null; }).sort(d3.ascending);
       med.push(d3.median(col)); q1.push(d3.quantile(col, 0.25)); q3.push(d3.quantile(col, 0.75));
     }
+    S.stats = { med: med, q1: q1, q3: q3, n: n };   // also read by frame() for the keyboard description
     var xt = function (k) { return x((k + 0.5) * T.dt); }, cy = function (v) { return y(Math.max(YMIN, Math.min(ymax, v))); };
     [0.25, 0.5, 1, 2, 4, 8].filter(function (g) { return g >= YMIN && g <= ymax; }).forEach(function (g) {
       svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(g)).attr("y2", y(g)).attr("stroke", g === 1 ? "var(--ink)" : "var(--line)")
@@ -74,7 +75,7 @@ function initTimeView(tip, hideTip) {
     var line = d3.line().defined(function (v) { return v != null; }).x(function (v, k) { return xt(k); }).y(cy);
     svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 3);
     followed = svg.append("path").attr("d", line(smoothed(S.actor))).attr("fill", "none").attr("stroke", "var(--ink)")
-      .attr("stroke-width", 1.8).attr("stroke-dasharray", S.actor === "8" ? "4 3" : null);
+      .attr("stroke-width", 1.4).attr("stroke-dasharray", S.actor === "8" ? "4 3" : null);
     // words of the reference reading, as small marks under the axis
     var wy = H - B + 26;
     T.words.forEach(function (w) {
@@ -82,7 +83,7 @@ function initTimeView(tip, hideTip) {
         .attr("rx", 1).attr("fill", "var(--mark)").attr("fill-opacity", 0.45);
     });
     svg.append("text").attr("x", L).attr("y", H - 4).text("words of the text (sophie’s reading); other actors are stretched to match");
-    playhead = svg.append("line").attr("y1", TOP - 6).attr("y2", wy + 10).attr("stroke", S.color).attr("stroke-width", 2);
+    playhead = svg.append("line").attr("y1", TOP - 6).attr("y2", wy + 10).attr("stroke", "var(--ink)").attr("stroke-width", 1.5).attr("stroke-opacity", 0.8);
     var hit = svg.append("rect").attr("x", L).attr("y", TOP).attr("width", W - L - R).attr("height", H - B - TOP + 40).attr("fill", "transparent").style("cursor", "pointer");
     function at(ev) { var p = d3.pointer(ev, chart); return Math.max(0, Math.min(T.duration - 0.01, x.invert(p[0]))); }
     hit.on("mousemove", function (ev) {
@@ -130,6 +131,14 @@ function initTimeView(tip, hideTip) {
     var a = S.T.actors[S.actor];
     playhead.attr("x1", x(S.t)).attr("x2", x(S.t));
     clock.textContent = S.t.toFixed(1) + " s";
+    if (S.stats) {   // the chart is a slider for the keyboard and screen readers (arrow keys move the playhead)
+      var k = Math.min(S.stats.n - 1, Math.floor(S.t / S.T.dt)), w = wordAt(S.t), f = smoothed(S.actor)[k];
+      chart.setAttribute("aria-valuemax", S.T.duration.toFixed(1));
+      chart.setAttribute("aria-valuenow", S.t.toFixed(1));
+      chart.setAttribute("aria-valuetext", S.t.toFixed(1) + " s" + (w ? ", “" + w[2] + "”" : "") +
+        ", median actor ×" + S.stats.med[k].toFixed(2) + ", middle half ×" + S.stats.q1[k].toFixed(2) + " to ×" + S.stats.q3[k].toFixed(2) +
+        (f != null ? ", " + a.name + " ×" + f.toFixed(2) : ""));
+    }
     var near = S.T.words.filter(function (w) { return w[1] >= S.t - 1.5 && w[0] <= S.t + 1.5; });
     wordsEl.textContent = "";
     near.forEach(function (w) {
@@ -169,6 +178,23 @@ function initTimeView(tip, hideTip) {
     }, 100);
   });
   actorSel.addEventListener("change", function () { S.actor = actorSel.value; loadActor(); });
+
+  // keyboard: the chart is one Tab stop; arrows move the playhead by 1 s (Shift: 5 s), Page Up/Down by 10 s, Home/End
+  chart.setAttribute("tabindex", "0"); chart.setAttribute("role", "slider"); chart.setAttribute("aria-valuemin", "0");
+  chart.setAttribute("aria-label", "Moment of the text. Arrow keys move through the recording");
+  chart.addEventListener("keydown", function (ev) {
+    if (!S.T) return;
+    var step = ev.shiftKey ? 5 : 1, end = S.T.duration - 0.05, t = S.t;
+    if (ev.key === "ArrowRight" || ev.key === "ArrowUp") t += step;
+    else if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") t -= step;
+    else if (ev.key === "PageUp") t += 10;
+    else if (ev.key === "PageDown") t -= 10;
+    else if (ev.key === "Home") t = 0;
+    else if (ev.key === "End") t = end;
+    else return;
+    ev.preventDefault();
+    S.t = Math.max(0, Math.min(end, t)); frame();
+  });
 
   return {
     show: function (emotionName, partId, color, onReady) {

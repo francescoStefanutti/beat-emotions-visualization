@@ -61,12 +61,13 @@ function drawDotPlot(svgNode, cfg) {
       .attr("stroke-dasharray", d.doubtful ? "2 2" : null);
     m.append("text").attr("class", "ink name").attr("x", 9).attr("y", -7).style("font-size", "11px").attr("visibility", "hidden").text(d.name);
   });
-  marks.on("mouseenter", function (ev, d) {
-      cfg.onHover(d.id);
-      cfg.tip(ev, "<b>" + d.name + "</b> · " + d.row + "<br>" + fmt(d.v) + " compared with " + cfg.refLabel +
-        (d.n ? "<br>" + d.n + " recordings" : "") + (Math.abs(Math.log2(d.v)) > HI ? "<br>(beyond the axis)" : "") +
-        (d.doubtful ? "<br>noisier skeleton tracking" : ""));
-    })
+  var tipHtml = function (d) {
+    return "<b>" + d.name + "</b> · " + d.row + "<br>" + fmt(d.v) + " compared with " + cfg.refLabel +
+      (d.n ? "<br>" + d.n + " recordings" : "") + (Math.abs(Math.log2(d.v)) > HI ? "<br>(beyond the axis)" : "") +
+      (d.doubtful ? "<br>noisier skeleton tracking" : "");
+  };
+  keyboardDots(svgNode, marks, cfg, tipHtml);   // a11y.js: one Tab stop, arrow keys between dots, Enter to keep one highlighted
+  marks.on("mouseenter", function (ev, d) { cfg.onHover(d.id); cfg.tip(ev, tipHtml(d)); })
     .on("mousemove", function (ev, d) { cfg.tip(ev, null); })
     .on("mouseleave", function () { cfg.onHover(null); cfg.hideTip(); })
     .on("click", function (ev, d) { cfg.onPick(d.id); });
@@ -76,4 +77,5 @@ function drawDotPlot(svgNode, cfg) {
   marks.style("opacity", function (d) { return hl == null || d.id === hl ? 1 : 0.22; });
   marks.select("text.name").attr("visibility", function (d) { return d.id === hl ? "visible" : "hidden"; });
   marks.filter(function (d) { return d.id === hl; }).raise().select("circle").attr("r", 7).attr("stroke", "var(--ink)").attr("stroke-width", 2);
+  restoreDotFocus(svgNode, marks);
 }

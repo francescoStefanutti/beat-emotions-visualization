@@ -17,15 +17,17 @@
   var S = { screen: "menu", primary: null, compare: [], part: "hands", plot: "speed", hover: null, pinned: null };
   function color(code) { return code === 0 ? "var(--emo-neutral)" : "var(--emo-" + EMO[code].name + ")"; }
   function codes() { return [S.primary].concat(S.compare); }
-  function f2(v) { return v.toFixed(2); }
-  function f3(v) { return v.toFixed(3); }
+  var NF2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var NF3 = new Intl.NumberFormat("en", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  function f2(v) { return NF2.format(v); }
+  function f3(v) { return NF3.format(v); }
 
   var tipEl = document.getElementById("tip");
-  function tip(ev, html) {
+  function tip(ev, html) {   // ev: a mouse event, or a focus event when the keyboard is used (a11y.js tipPoint)
     if (html != null) tipEl.innerHTML = html;
     tipEl.hidden = false;
-    var x = ev.clientX + 14, y = ev.clientY + 14;
-    if (x + tipEl.offsetWidth > window.innerWidth - 8) x = ev.clientX - tipEl.offsetWidth - 14;
+    var p = tipPoint(ev), x = p[0] + 14, y = p[1] + 14;
+    if (x + tipEl.offsetWidth > window.innerWidth - 8) x = p[0] - tipEl.offsetWidth - 14;
     tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
   }
   function hideTip() { tipEl.hidden = true; }
@@ -34,18 +36,48 @@
   var menu = initMenu(document.getElementById("cards"), function (code) { openEmotion(code); });
   var timeView = initTimeView(tip, hideTip);
   function setHash(h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
+  // The address keeps the whole view, so a link opens exactly what is on screen:
+  //   #anger?part=hands&chart=ratio&with=sadness,fear&actor=wayne   (old links like #anger still work)
+  function syncHash() {
+    if (S.screen !== "emotion") { setHash("menu"); return; }
+    var q = ["part=" + S.part, "chart=" + S.plot];
+    if (S.compare.length) q.push("with=" + S.compare.map(function (c) { return EMO[c].name; }).join(","));
+    var a = D.actors.find(function (x) { return x.id === S.pinned; });
+    if (a) q.push("actor=" + a.name);
+    setHash(EMO[S.primary].name + "?" + q.join("&"));
+  }
+  function readHash() {   // -> true if the address names an emotion (then that view is opened)
+    var h = decodeURIComponent(location.hash.slice(1)), i = h.indexOf("?");
+    var e = D.emotions.find(function (x) { return x.name === (i < 0 ? h : h.slice(0, i)); });
+    if (!e) return false;
+    var q = {};
+    (i < 0 ? "" : h.slice(i + 1)).split("&").forEach(function (kv) { var j = kv.indexOf("="); if (j > 0) q[kv.slice(0, j)] = kv.slice(j + 1); });
+    S.primary = e.code; S.hover = null;
+    S.part = B.parts.some(function (p) { return p.id === q.part; }) ? q.part : S.part;
+    S.plot = ["speed", "ratio", "time"].indexOf(q.chart) >= 0 ? q.chart : S.plot;
+    S.compare = [];
+    (q["with"] || "").split(",").forEach(function (n) {
+      var c = D.emotions.find(function (x) { return x.name === n; });
+      if (c && c.code !== e.code && S.compare.indexOf(c.code) < 0) S.compare.push(c.code);
+    });
+    var a = D.actors.find(function (x) { return x.name === q.actor; });
+    S.pinned = a ? a.id : null;
+    go("emotion"); window.scrollTo(0, 0);
+    return true;
+  }
+  window.addEventListener("hashchange", function () { if (!readHash()) go("menu"); });   // a link pasted into the address bar
   function go(screen) {
     S.screen = screen;
     document.getElementById("screen-menu").hidden = screen !== "menu";
     document.getElementById("screen-emotion").hidden = screen !== "emotion";
     if (screen === "menu") { menu.start(); timeView.hide(); } else menu.stop();
-    closeAdd(); hideTip(); render();
+    closeAdd(); hideTip(); render(); syncHash();
   }
   function openEmotion(code) {
     S.primary = code; S.compare = []; S.hover = null; S.pinned = null;
-    setHash(EMO[code].name); go("emotion"); window.scrollTo(0, 0);
+    go("emotion"); window.scrollTo(0, 0);
   }
-  document.getElementById("back").addEventListener("click", function () { setHash("menu"); go("menu"); });
+  document.getElementById("back").addEventListener("click", function () { go("menu"); });
 
   // ---------------------------------------------------------------- skeleton picker
   var skel = document.getElementById("skeleton");
@@ -104,7 +136,7 @@
   function plotCfg(rows, axis) {
     return { rows: rows, axis: axis, highlight: S.hover != null ? S.hover : S.pinned, tip: tip, hideTip: hideTip,
       onHover: function (id) { S.hover = id; renderPlot(); },
-      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; renderPlot(); } };
+      onPick: function (id) { S.pinned = S.pinned === id ? null : id; S.hover = null; renderPlot(); syncHash(); } };
   }
   function speedAxis(part) {
     var all = [];
@@ -178,6 +210,7 @@
     document.getElementById("plot").toggleAttribute("hidden", timeMode);   // an <svg> has no .hidden property
     document.getElementById("time-view").hidden = !timeMode;
     if (timeMode) { closeAdd(); renderTime(); } else { timeView.hide(); renderChips(); renderPlot(); }
+    syncHash();
   }
 
   // ---------------------------------------------------------------- over time (timeview.js)
@@ -193,13 +226,12 @@
       "divided by their own typical speed in neutral (×1, dashed line), and stretch it so that the same words line up with sophie’s reading: " +
       "a point on the horizontal axis is the same moment of the text for everyone. The colored line is the median actor and the band covers the middle half " +
       "of the actors (the lowest and highest quarter are left out): where the band is narrow the actors move alike, where it is wide they don’t.</p>" +
-      "<p><b>Follow an actor.</b> Choose one in the menu: their line is drawn in white and their skeleton plays on the left, with their own timing. " +
-      "Press Play to move through the text, or click the chart to jump.</p>" +
+      "<p><b>Follow an actor.</b> Choose one in the menu: their line is the thin dark line (light in dark mode) and their skeleton plays on the left, with their own timing. " +
+      "Press Play to move through the text, click the chart to jump, or focus the chart and use the arrow keys.</p>" +
       "<p class=\"muted\">Lines are averaged over about one second, and the vertical axis is logarithmic (×2 and ×0.5 are at the same distance from ×1). Moments beyond the axis are drawn on its edge; the tooltip gives the real value. " +
       "When catherine is followed her line is dashed (noisier tracking). The actor menu shows how many of sophie’s words each actor reads (the others are added, skipped or changed).</p>";
   }
 
-  // ---------------------------------------------------------------- start: #anger opens that emotion, anything else the menu
-  var start = D.emotions.find(function (e) { return "#" + e.name === location.hash; });
-  if (start) openEmotion(start.code); else go("menu");
+  // ---------------------------------------------------------------- start: #anger?part=... opens that view, anything else the menu
+  if (!readHash()) go("menu");
 })();

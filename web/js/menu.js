@@ -57,7 +57,8 @@ function initMenu(container, onPick) {
   function tick() { k++; figures.forEach(function (fig) { pose(fig, k % fig.frames.length); }); }
   function play() { if (timer == null) timer = setInterval(tick, 1000 / M.loops[D.emotions[0].code].fps); playBtn.textContent = "❚❚ Pause"; }
   function pause() { if (timer != null) clearInterval(timer); timer = null; playBtn.textContent = "▶ Play"; }
-  var wanted = true;   // autoplay (requested by the group); the button pauses
+  // autoplay as soon as the site opens, always (requested by the group); the Pause button stops it
+  var wanted = true;
   playBtn.addEventListener("click", function () { wanted = timer == null; if (wanted) play(); else pause(); });
   return {
     start: function () { if (wanted) play(); else pause(); },

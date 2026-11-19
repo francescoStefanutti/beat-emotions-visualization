@@ -19,8 +19,8 @@
   function tip(ev, html) {
     if (html != null) tipEl.innerHTML = html;
     tipEl.hidden = false;
-    var x = ev.clientX + 14, y = ev.clientY + 14;
-    if (x + tipEl.offsetWidth > window.innerWidth - 8) x = ev.clientX - tipEl.offsetWidth - 14;
+    var p = tipPoint(ev), x = p[0] + 14, y = p[1] + 14;   // a11y.js: mouse position, or next to the focused dot
+    if (x + tipEl.offsetWidth > window.innerWidth - 8) x = p[0] - tipEl.offsetWidth - 14;
     tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
   }
   function hideTip() { tipEl.hidden = true; }
@@ -101,8 +101,16 @@
     var thead = tab.createTHead().insertRow();
     thead.appendChild(document.createElement("th"));
     moves.forEach(function (m) {
-      var th = document.createElement("th"); th.className = "col" + (m.id === S.move ? " on" : ""); th.scope = "col"; th.textContent = m.label;
-      th.title = "Blendshape " + m.unit; th.addEventListener("click", function () { S.move = m.id; render(); });
+      // the column header is a real button (keyboard); clicking any cell of the column does the same with the mouse
+      var th = document.createElement("th"); th.className = "col" + (m.id === S.move ? " on" : ""); th.scope = "col";
+      var hb = document.createElement("button"); hb.type = "button"; hb.textContent = m.label;
+      hb.setAttribute("aria-pressed", String(m.id === S.move)); th.appendChild(hb);
+      th.title = "Blendshape " + m.unit;
+      th.addEventListener("click", function () {
+        var kb = document.activeElement === hb;   // the table is rebuilt: give the focus back to the new header button
+        S.move = m.id; render();
+        if (kb) { var nb = document.querySelector("#face-table th.col.on button"); if (nb) nb.focus(); }
+      });
       thead.appendChild(th);
     });
     var tb = tab.createTBody();

@@ -61,15 +61,19 @@ function drawRows(svgNode, cfg) {
   marks.each(function (d) {
     var m = d3.select(this), off = outside(d.v);
     var shape = off ? m.append("path").attr("d", d.v > ax.domain[1] ? "M-5,-6L6,0L-5,6Z" : "M5,-6L-6,0L5,6Z") : m.append("circle").attr("r", 5.5);
-    shape.attr("fill", d.color).attr("stroke", d.doubtful ? "var(--ink)" : "var(--surface)").attr("stroke-width", 1.5)
+    // edge = a darker shade of the dot's own color: light hues (happiness, surprise, contempt) stay visible on white
+    shape.attr("fill", d.color).attr("stroke", d.doubtful ? "var(--ink)" : "color-mix(in srgb, " + d.color + " 60%, var(--dot-edge))").attr("stroke-width", 1.5)
       .attr("stroke-dasharray", d.doubtful ? "2 2" : null);
     m.append("text").attr("class", "ink name").attr("x", 9).attr("y", -8).style("font-size", "11px").attr("visibility", "hidden").text(d.name);
   });
-  marks.on("mouseenter", function (ev, d) { cfg.onHover(d.id); cfg.tip(ev, d.tip + (outside(d.v) ? "<br>(beyond the axis)" : "")); })
+  var tipHtml = function (d) { return d.tip + (outside(d.v) ? "<br>(beyond the axis)" : ""); };
+  keyboardDots(svgNode, marks, cfg, tipHtml);   // a11y.js: one Tab stop, arrow keys between dots, Enter to keep one highlighted
+  marks.on("mouseenter", function (ev, d) { cfg.onHover(d.id); cfg.tip(ev, tipHtml(d)); })
     .on("mousemove", function (ev) { cfg.tip(ev, null); })
     .on("mouseleave", function () { cfg.onHover(null); cfg.hideTip(); })
     .on("click", function (ev, d) { cfg.onPick(d.id); });
   marks.style("opacity", function (d) { return hl == null || d.id === hl ? 1 : 0.22; });
   marks.select("text.name").attr("visibility", function (d) { return d.id === hl ? "visible" : "hidden"; });
   marks.filter(function (d) { return d.id === hl; }).raise().select("circle").attr("r", 7).attr("stroke", "var(--ink)").attr("stroke-width", 2);
+  restoreDotFocus(svgNode, marks);
 }
