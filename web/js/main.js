@@ -53,7 +53,6 @@
     S.primary=emotion.code; S.hover=null; S.view=q.view==='face' ? 'face' : 'body';
     S.part=B.parts.some(function (p) { return p.id===q.part; }) ? q.part : 'hands';
     S.plot=['speed','ratio','time'].indexOf(q.chart)>=0 ? q.chart : 'speed';
-    if (S.view==='face' && S.plot==='time') S.plot='speed';
     if (S.view==='body') bodyPlot=S.plot;
     S.zone=F.zones.some(function (z) { return z.id===q.zone; }) ? q.zone : 'mouth';
     var moves=F.movements.filter(function (m) { return m.zone===S.zone; });
@@ -93,11 +92,10 @@
     if(S.view===b.dataset.view)return;
     if(S.view==='body')bodyPlot=S.plot;
     S.view=b.dataset.view;
-    S.plot=S.view==='body' ? bodyPlot : (S.plot==='time' ? 'speed' : S.plot);
+    S.plot=S.view==='body' ? bodyPlot : S.plot;
     el('plot').__focusKey=null; render();
   }); });
   segButtons.forEach(function (b) { b.addEventListener('click',function () {
-    if(S.view==='face' && b.dataset.plot==='time')return;
     S.plot=b.dataset.plot; if(S.view==='body')bodyPlot=S.plot; render();
   }); });
   el('face-measure').addEventListener('change',function (ev) { S.measure=ev.target.value; render(); });
@@ -219,10 +217,9 @@
     el('face-measure').value=S.measure; el('face-baseline').value=S.baseline;
     d3.select(el('face-move')).selectAll('option').data(F.movements.filter(function (m) { return m.zone===S.zone; }),function (m) { return m.id; }).join('option')
       .attr('value',function (m) { return m.id; }).text(function (m) { return m.label; }); el('face-move').value=S.move;
-    el('face-baseline-control').hidden=!face || S.plot!=='ratio';
+    el('face-baseline-control').hidden=!face || S.plot==='speed';
     segButtons.forEach(function (b) {
       b.setAttribute('aria-pressed',String(b.dataset.plot===S.plot));
-      b.hidden=face && b.dataset.plot==='time';
       if(b.dataset.plot==='speed')b.textContent=face ? (S.measure==='intensity' ? 'Intensity' : 'Movement') : 'Speed';
       if(b.dataset.plot==='ratio')b.textContent=face && S.baseline==='others' ? 'Ratio to other emotions' : 'Ratio to neutral';
     });
@@ -233,9 +230,12 @@
   }
   function renderTime() {
     el('plot-title').textContent=chartData().title;
-    timeView.show(EMO[S.primary].name,S.part,color(S.primary));
-    el('how').innerHTML='<p><b>How to read it.</b> Same words aligned across actors. ×1 = each actor’s neutral speed. Play, click or use arrow keys to move.</p>'+
-      '<p><b>What is measured.</b> Joint speed with a centered average over ~1 s.</p>';
+    var face=S.view==='face', ref=face && S.baseline==='others' ? 'other emotions' : 'neutral';
+    timeView.show(EMO[S.primary].name,face ? {view:'face',move:S.move,measure:S.measure,baseline:S.baseline} : {view:'body',part:S.part},color(S.primary));
+    el('how').innerHTML='<p><b>How to read it.</b> Same words aligned across actors. ×1 = '+(face ? (S.baseline==='others' ? 'the actor’s own level in the other emotions' : 'the actor’s own neutral level') : 'each actor’s neutral speed')+
+      '. Play, click or use arrow keys to move.'+(face ? ' Actors with a near-zero reference are left out.' : '')+'</p>'+
+      '<p><b>What is measured.</b> '+(face ? (S.measure==='intensity' ? 'Facial weight' : 'How fast the facial weight changes') : 'Joint speed')+
+      ' with a centered average over ~1 s.</p>';
   }
   if(!readHash())go('menu');
 })();

@@ -11,7 +11,8 @@ function initTimeView(tip, hideTip) {
   var playBtn = document.getElementById("time-play"), actorSel = document.getElementById("time-actor");
   var startInput = document.getElementById('time-start'), endInput = document.getElementById('time-end');
   var overview = document.getElementById('time-overview'), overviewHead;
-  var S = { emo: null, part: "hands", color: "var(--ink)", actor: 7, t: 6, timer: null, T: null, skel: null, token: 0, cache: {}, window:null };
+  var S = { emo: null, part: "hands", color: "var(--ink)", actor: 7, t: 6, timer: null, T: null, skel: null, token: 0, cache: {}, window:null,
+            mode: "body", move: null, measure: "movement", baseline: "neutral", FT: null };
   var W = 640, H = 300, L = 46, R = 14, TOP = 18, B = 52;
 
   function loadScript(src) {
@@ -26,6 +27,9 @@ function initTimeView(tip, hideTip) {
   function ensureSkel(name, id) {
     var key = name + "_" + id;
     return window.VIZ1_SKEL && window.VIZ1_SKEL[key] ? Promise.resolve() : loadScript("data/time/skel_" + key + ".js?v=1");
+  }
+  function ensureFace(name) {
+    return window.VIZ1_FACE_TIME && window.VIZ1_FACE_TIME[name] ? Promise.resolve() : loadScript("data/time/face_" + name + ".js?v=1");
   }
   function actorTime(t, anchors, dur) {   // reference time -> followed actor's time (same rule as pipeline/export_web_time.py)
     var last = anchors[anchors.length - 1];
@@ -46,15 +50,22 @@ function initTimeView(tip, hideTip) {
     var svg = d3.select(chart).attr("viewBox", [0, 0, W, H]);
     svg.selectAll("*").remove();
     var lg = document.getElementById("time-legend"); lg.textContent = "";
+    var refName = S.mode === "face" && S.baseline === "others" ? "other emotions" : "neutral";
+    var noRef = rawSeries(S.actor) == null ? " (no reference, not drawn)" : "";
     [["", S.color, "median"], ["band", S.color, "middle half"],
-     ["", "var(--ink)", T.actors[S.actor].name], ["dash", null, "×1 = neutral"]].forEach(function (it) {
+     ["", "var(--ink)", T.actors[S.actor].name + noRef], ["dash", null, "×1 = " + refName]].forEach(function (it) {
       var sp = document.createElement("span"), i = document.createElement("i");
       if (it[0]) i.className = it[0]; if (it[1]) i.style.setProperty("--c", it[1]);
       sp.appendChild(i); sp.appendChild(document.createTextNode(it[2])); lg.appendChild(sp);
     });
     var all = [];
     ids.forEach(function (id) { smoothed(id).forEach(function (v) { if (v != null) all.push(v); }); });
-    var YMIN = 0.25, ymax = Math.max(2, Math.min(8, d3.quantile(all.slice().sort(d3.ascending), 0.99) * 1.15));
+    var sorted = all.slice().sort(d3.ascending);
+    var YMIN = 0.25, ymax = Math.max(2, Math.min(8, d3.quantile(sorted, 0.99) * 1.15));
+    if (S.mode === "face") {   // face ratios spread more than body ones
+      YMIN = Math.min(0.5, Math.max(1 / 16, (d3.quantile(sorted, 0.01) || 0.5) / 1.15));
+      ymax = Math.max(2, Math.min(16, (d3.quantile(sorted, 0.99) || 2) * 1.15));
+    }
     x = d3.scaleLinear().domain(S.window || [0, T.duration]).range([L, W - R]);
     y = d3.scaleLog().domain([YMIN, ymax]).range([H - B, TOP]);
     var med = [], q1 = [], q3 = [];
@@ -66,15 +77,15 @@ function initTimeView(tip, hideTip) {
     svg.append('defs').append('clipPath').attr('id', 'time-clip').append('rect')
       .attr('x', L).attr('y', TOP).attr('width', W - L - R).attr('height', H - B - TOP);
     var xt = function (k) { return x((k + 0.5) * T.dt); }, cy = function (v) { return y(Math.max(YMIN, Math.min(ymax, v))); };
-    [0.25, 0.5, 1, 2, 4, 8].filter(function (g) { return g >= YMIN && g <= ymax; }).forEach(function (g) {
+    [1 / 16, 0.125, 0.25, 0.5, 1, 2, 4, 8, 16].filter(function (g) { return g >= YMIN && g <= ymax; }).forEach(function (g) {
       svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(g)).attr("y2", y(g)).attr("stroke", g === 1 ? "var(--ink)" : "var(--line)")
         .attr("stroke-opacity", g === 1 ? 0.5 : 1).attr("stroke-dasharray", g === 1 ? "5 4" : null);
-      svg.append("text").attr("class", "data").attr("x", L - 6).attr("y", y(g) + 4).attr("text-anchor", "end").text("×" + g);
+      svg.append("text").attr("class", "data").attr("x", L - 6).attr("y", y(g) + 4).attr("text-anchor", "end").text("×" + (+g.toFixed(3)));
     });
     x.ticks(6).filter(function (s) { return x(s) > L + 10; }).forEach(function (s) {
       svg.append("text").attr("class", "data").attr("x", x(s)).attr("y", H - B + 16).attr("text-anchor", "middle").text(s + " s");
     });
-    svg.append("path").attr("d", d3.area().x(function (d, k) { return xt(k); }).y0(function (d, k) { return cy(q1[k]); }).y1(function (d, k) { return cy(q3[k]); })(med))
+    svg.append("path").attr("d", d3.area().defined(function (d, k) { return med[k] != null; }).x(function (d, k) { return xt(k); }).y0(function (d, k) { return cy(q1[k]); }).y1(function (d, k) { return cy(q3[k]); })(med))
       .attr("fill", S.color).attr("fill-opacity", 0.18).attr('clip-path', 'url(#time-clip)');
     var line = d3.line().defined(function (v) { return v != null; }).x(function (v, k) { return xt(k); }).y(cy);
     svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", S.color).attr("stroke-width", 3).attr('clip-path', 'url(#time-clip)');
@@ -93,8 +104,8 @@ function initTimeView(tip, hideTip) {
     function at(ev) { var p = d3.pointer(ev, chart); return Math.max(range[0], Math.min(range[1] - 0.01, x.invert(p[0]))); }
     hit.on("mousemove", function (ev) {
       var t = at(ev), k = Math.min(n - 1, Math.floor(t / T.dt)), w = wordAt(t), a = T.actors[S.actor];
-      tip(ev, "<b>" + t.toFixed(1) + " s</b>" + (w ? " · “" + w[2] + "”" : "") + "<br>median actor ×" + med[k].toFixed(2) +
-        "<br>middle half ×" + q1[k].toFixed(2) + "–" + q3[k].toFixed(2) + "<br>" + a.name + " ×" + smoothed(S.actor)[k].toFixed(2));
+      tip(ev, "<b>" + t.toFixed(1) + " s</b>" + (w ? " · “" + w[2] + "”" : "") + "<br>median actor " + fx(med[k]) +
+        "<br>middle half " + fx(q1[k]) + "–" + fx(q3[k]) + "<br>" + a.name + " " + fx(smoothed(S.actor)[k]));
     }).on("mouseleave", hideTip).on("click", function (ev) { S.t = at(ev); frame(); });   // click = jump to that moment
     frame();
   }
@@ -119,12 +130,12 @@ function initTimeView(tip, hideTip) {
     var T = S.T, OH = 100, ox = d3.scaleLinear().domain([0,T.duration]).range([L,W-R]);
     var oy = y.copy().range([62,10]), stats = S.stats;
     var svg = d3.select(overview).attr('viewBox',[0,0,W,OH]); svg.selectAll('*').remove();
-    svg.append('path').attr('d',d3.area().x(function (d,k) { return ox((k+0.5)*T.dt); })
+    svg.append('path').attr('d',d3.area().defined(function (d) { return d != null; }).x(function (d,k) { return ox((k+0.5)*T.dt); })
       .y0(function (d,k) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],stats.q1[k]))); })
       .y1(function (d,k) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],stats.q3[k]))); })(stats.med))
       .attr('fill',S.color).attr('fill-opacity',0.18);
     svg.append('line').attr('x1',L).attr('x2',W-R).attr('y1',oy(1)).attr('y2',oy(1)).attr('stroke','var(--muted)').attr('stroke-dasharray','3 3');
-    svg.append('path').attr('d',d3.line().x(function (d,k) { return ox((k+0.5)*T.dt); })
+    svg.append('path').attr('d',d3.line().defined(function (d) { return d != null; }).x(function (d,k) { return ox((k+0.5)*T.dt); })
       .y(function (d) { return oy(Math.max(y.domain()[0],Math.min(y.domain()[1],d))); })(stats.med)).attr('fill','none').attr('stroke',S.color).attr('stroke-width',1.5);
     svg.selectAll('rect.word').data(T.words).join('rect').attr('class','word').attr('x',function (w) { return ox(w[0]); }).attr('y',68)
       .attr('width',function (w) { return Math.max(0.5,ox(w[1])-ox(w[0])-0.5); }).attr('height',5).attr('fill','var(--mark)');
@@ -160,11 +171,22 @@ function initTimeView(tip, hideTip) {
     input.addEventListener('input',function () { endInput.setCustomValidity(''); });
     input.addEventListener('keydown',function (ev) { if (ev.key==='Enter') { ev.preventDefault(); applyInterval(); } });
   });
+  function fx(v) { return v == null || !Number.isFinite(v) ? "–" : "×" + v.toFixed(2); }
+  // body: speed / neutral speed (already divided in the export); face: raw value / the actor's chosen reference
+  function rawSeries(id) {
+    if (S.mode === "body") return S.T.actors[id].series[S.part];
+    var a = S.FT && S.FT.actors[id];
+    if (!a) return null;
+    var ref = a.ref[S.measure][S.move][S.baseline];
+    if (ref == null || !(ref > 0)) return null;   // near-zero reference: no ratio for this actor
+    return a[S.measure][S.move].map(function (v) { return v / ref; });
+  }
   var SMOOTH = 5;   // extra moving average in the page (0.5 s), on top of the 0.5 s of the export: about 1 s in total
   function smoothed(id) {
-    var key = S.emo + '|' + id + '|' + S.part, c = S.cache[key];
+    var key = [S.emo, id, S.mode, S.part, S.move, S.measure, S.baseline].join('|'), c = S.cache[key];
     if (c) return c;
-    var s = S.T.actors[id].series[S.part], h = Math.floor(SMOOTH / 2), out = [];
+    var s = rawSeries(id), h = Math.floor(SMOOTH / 2), out = [];
+    if (s == null) { for (var z = 0; z < Math.round(S.T.duration / S.T.dt); z++) out.push(null); return (S.cache[key] = out); }
     for (var k = 0; k < s.length; k++) { var a = 0, n = 0; for (var j = k - h; j <= k + h; j++) if (j >= 0 && j < s.length && s[j] != null) { a += s[j]; n++; } out.push(n ? a / n : null); }
     return (S.cache[key] = out);
   }
@@ -185,12 +207,12 @@ function initTimeView(tip, hideTip) {
       var parent = K.joints[j[1]][0], part = bodyPartOfJoint(parent);
       if (parent === "Hips" && j[0] === "Spine") part = "trunk";
       if (j[0] === "Neck") part = "head";
-      var on = part === S.part;
+      var on = part === (S.mode === "face" ? "head" : S.part);
       return svg.append("line").attr("stroke", on ? S.color : "var(--idle)").attr("stroke-width", on ? 5 : 3.5).attr("stroke-linecap", "round");
     });
-    head = svg.append("circle").attr("r", 10).attr("fill", "var(--surface)").attr("stroke", S.part === "head" ? S.color : "var(--idle)").attr("stroke-width", 3.5);
+    head = svg.append("circle").attr("r", 10).attr("fill", "var(--surface)").attr("stroke", S.mode === "face" || S.part === "head" ? S.color : "var(--idle)").attr("stroke-width", 3.5);
     handDots = K.joints.map(function (j, i) { return i; }).filter(function (i) { return /Hand$/.test(K.joints[i][0]); })
-      .map(function (i) { return { i: i, c: svg.append("circle").attr("r", 4).attr("fill", S.part === "hands" ? S.color : "var(--idle)") }; });
+      .map(function (i) { return { i: i, c: svg.append("circle").attr("r", 4).attr("fill", S.mode === "body" && S.part === "hands" ? S.color : "var(--idle)") }; });
     svg.append("text").attr("class", "ink").attr("x", 100).attr("y", 16).attr("text-anchor", "middle").text(S.T.actors[S.actor].name);
   }
   function frame() {
@@ -205,8 +227,8 @@ function initTimeView(tip, hideTip) {
       chart.setAttribute("aria-valuemax", range[1].toFixed(1));
       chart.setAttribute("aria-valuenow", S.t.toFixed(1));
       chart.setAttribute("aria-valuetext", S.t.toFixed(1) + " s" + (w ? ", “" + w[2] + "”" : "") +
-        ", median actor ×" + S.stats.med[k].toFixed(2) + ", middle half ×" + S.stats.q1[k].toFixed(2) + " to ×" + S.stats.q3[k].toFixed(2) +
-        (f != null ? ", " + a.name + " ×" + f.toFixed(2) : ""));
+        ", median actor " + fx(S.stats.med[k]) + ", middle half " + fx(S.stats.q1[k]) + " to " + fx(S.stats.q3[k]) +
+        (f != null ? ", " + a.name + " " + fx(f) : ""));
     }
     if (overviewHead) {
       var ox = d3.scaleLinear().domain([0,S.T.duration]).range([L,W-R]); overviewHead.attr('x1',ox(S.t)).attr('x2',ox(S.t));
@@ -276,15 +298,18 @@ function initTimeView(tip, hideTip) {
   });
 
   return {
-    show: function (emotionName, partId, color, onReady) {
+    // sel = {view: "body", part} or {view: "face", move, measure, baseline}
+    show: function (emotionName, sel, color, onReady) {
       var sameEmo = S.emo === emotionName;
-      S.emo = emotionName; S.part = partId; S.color = color;
+      S.emo = emotionName; S.color = color; S.mode = sel.view;
+      if (sel.view === "face") { S.move = sel.move; S.measure = sel.measure; S.baseline = sel.baseline; } else S.part = sel.part;
       if (!sameEmo) { stop(); S.T = null; S.skel = null; S.t = 6; S.window = null; overviewHead = null; }
       playBtn.disabled = true;
       var tok = ++S.token;
-      ensureTime(emotionName).then(function () {
+      ensureTime(emotionName).then(function () { return S.mode === "face" ? ensureFace(emotionName) : null; }).then(function () {
         if (tok !== S.token) return;
         S.T = window.VIZ1_TIME[emotionName];
+        S.FT = window.VIZ1_FACE_TIME ? window.VIZ1_FACE_TIME[emotionName] : null;
         playBtn.disabled = false;
         if (!sameEmo || !actorSel.options.length) {
           actorSel.textContent = "";
@@ -300,7 +325,8 @@ function initTimeView(tip, hideTip) {
       }, function () {
         if (tok !== S.token) return;
         d3.select(chart).selectAll("*").remove();
-        wordsEl.textContent = "The time data for " + emotionName + " is missing: run pipeline/export_web_time.py.";
+        wordsEl.textContent = "The time data for " + emotionName + " is missing: run pipeline/export_web_time.py" +
+          (S.mode === "face" ? " and pipeline/export_web_face_time.py." : ".");
       });
     },
     hide: function () { ++S.token; stop(); hideTip(); }

@@ -16,7 +16,7 @@ Open `web/index.html` in a browser (double-click it in the file explorer). An in
     Drag a window in the full-reading overview, or enter From/To seconds, to zoom into an interval. **Full reading** resets it.
 - Hover an actor's dot to follow them across rows; moving away clears the hover. Click to select an actor and show their individual recordings as small ticks (Body and Face). Click again, use **Clear selection**, or press Escape to clear it. Recording values are also available in a table.
 - Speed/Ratio changes and emotion filtering retain the same dots and animate the axis before the dots (unless reduced motion is requested). The menu skeletons always autoplay, as before.
-- **Face**, within the emotion page: select an area and named movement, then view absolute **Movement** or **Intensity**, or a ratio to **Neutral** / **Other emotions**. The same actor dots, comparisons and recording details apply. Face timelines will be added when available. The old `web/face.html` address redirects here; its separate Body view has been removed.
+- **Face**, within the emotion page: select an area and named movement, then view absolute **Movement** or **Intensity**, or a ratio to **Neutral** / **Other emotions**. The same actor dots, comparisons and recording details apply. **Over time** works for the face too: the same recordings and word alignment as the body, with the chosen movement/intensity divided by each actor's neutral or other-emotion level. The old `web/face.html` address redirects here; its separate Body view has been removed.
 
 ## Repository layout
 
@@ -27,6 +27,7 @@ pipeline/                 Python scripts, run in this order
   beat_verify.py          independent recomputation of the CSVs from the raw files (check)
   export_web_data.py      data of the web page -> web/data/web_data.js
   export_web_time.py      data of the "Over time" view -> web/data/time/
+  export_web_face_time.py face data of the "Over time" view -> web/data/time/face_<emotion>.js
 data/
   raw/                    BEAT files from Hugging Face (not in the repository, 17 GB)
   processed/              results of the pipeline (CSV, JSON, reports)
@@ -69,11 +70,12 @@ python pipeline/beat_extra.py export
 python pipeline/beat_verify.py --sample 120
 python pipeline/export_web_data.py
 python pipeline/export_web_time.py
+python pipeline/export_web_face_time.py
 ```
 
 - `beat_preprocess.py` downloads what is missing (add `--skip-download` to reuse `data/processed/listing.json` and the files already in `data/raw/`). With 4 processes it takes about 3 minutes on 780 recordings, plus the download time.
 - `beat_preprocess.py` always writes to `data/processed/`: copy the folder first if you want to keep the previous results.
-- `export_web_time.py` reads 70 recordings and takes about 5 minutes.
+- `export_web_time.py` reads 70 recordings and takes about 5 minutes. `export_web_face_time.py` reads the face files of the same 70 recordings and reuses the word alignment of `web/data/time/time_<emotion>.js`, so it must run after it.
 
 ## How the numbers are made (short version)
 

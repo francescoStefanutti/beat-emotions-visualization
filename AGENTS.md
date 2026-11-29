@@ -87,6 +87,7 @@ pipeline/                 Python, run in this order (all default to --root <repo
   beat_verify.py          independent recomputation (scipy) of body and face metrics from raw files
   export_web_data.py      d3_summary.json (+ BVH for the menu) -> web/data/web_data.js
   export_web_time.py      70 BVH + TextGrid -> web/data/time/time_<emotion>.js and skel_<emotion>_<actor>.js
+  export_web_face_time.py 70 face .json + the anchors of time_<emotion>.js -> web/data/time/face_<emotion>.js
 data/
   raw/                    BEAT raw files (NOT in git; on Francesco's PC a junction to C:\dati\beat\hf)
   processed/              pipeline results (in git): CSVs, d3_summary.json, reports, timelines
@@ -134,6 +135,7 @@ python pipeline/beat_extra.py timeline --seqs 1:79,1:50,3:78,3:39    # optional,
 python pipeline/beat_verify.py --sample 120
 python pipeline/export_web_data.py           # or --reuse-menu to preserve existing animation without raw files
 python pipeline/export_web_time.py                                   # ~5 min, reads 70 BVH
+python pipeline/export_web_face_time.py                              # after export_web_time (reuses its anchors)
 ```
 
 - `beat_preprocess.py` always overwrites `data/processed/`: copy it first if you need the previous run.
@@ -315,8 +317,13 @@ coordinates, front view).
   recordings. Emotion colors identify rows in both domains. Catherine has no special styling or visible warning.
 - Body speeds use a log axis; absolute face values use a linear axis from zero (zero values are retained). Ratios
   use the shared log axis around ×1; face actors with near-zero references are omitted, as in the existing export.
-- Face Over time is not offered until face timeline data are available. Body Over time keeps median, middle-half
-  band, followed actor, synchronized skeleton and time-window brush. Actor options show names only.
+- Face Over time (29 Nov): same recordings, anchors and smoothing as the body. `face_<emotion>.js` stores raw
+  intensity (mean weight per 0.1 s) and movement (mean |dweight|/dt per 0.1 s) for the 15 named movements, plus each
+  actor's neutral and other-emotion references from `d3_summary.json` (null when the summary has no ratio); the page
+  divides by the chosen reference and leaves out actors without one. Averaged over a recording, the series give back
+  the per-recording `bs_mean` / `bs_motion` (checked on all 70 recordings: max difference 5e-6). The followed actor's
+  skeleton still plays (head highlighted). Body Over time keeps median, middle-half band, followed actor,
+  synchronized skeleton and time-window brush. Actor options show names only.
 - Headings use the part/area plus its components/feature in parentheses, e.g. `Arms (shoulders and elbows)`.
   Visible explanatory text is deliberately short: marks, reference, units, interaction and time smoothing. Scientific
   detail and quality caveats belong in the project notes/report (group request).
@@ -424,7 +431,7 @@ The group reviewed the proposals in `docs/course_guidelines.md`:
 8. **Time overview + detail**: implemented, with a full-reading strip, brush, From/To controls and reset (L5/L6).
    Playback, word marks, tooltips and keyboard navigation follow the selected interval; actor changes retain it.
 9. **Face**: integrated in the emotion screen, sharing actor rows, transitions, comparisons and per-recording details.
-   Its previous separate page now redirects; no face timeline until its data are added.
+   Its previous separate page now redirects. Face Over time added on 29 Nov (`export_web_face_time.py`).
 10. **Report**: still pending; format and deadline unknown.
 
 Ubuntu is used throughout the active visualization. Hover clears on leaving a dot, chart or browser window; only an explicit

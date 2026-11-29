@@ -142,7 +142,7 @@
   await check('Face shares the emotion screen, absolute rows and actor hover',async function () {
     var e=env(), n=dot(3,2), chart=e.d.getElementById('plot');
     assert(e.d.getElementById('body-picker').hidden && !e.d.getElementById('face-picker').hidden,'Face picker not integrated');
-    assert(e.d.querySelector('[data-plot="time"]').hidden,'Unavailable face timeline is offered');
+    assert(!e.d.querySelector('[data-plot="time"]').hidden,'Face timeline not offered');
     assert(e.d.getElementById('home-intro').hidden,'Intro remains in Face');
     assert(chart.__rowsChart.cfg.axis.type==='linear','Face absolute values need a zero-based axis');
     event(n,'mouseenter'); assert(dot(3,2)===n,'Face hover replaced dot'); event(n,'mouseleave');
@@ -186,6 +186,16 @@
     var expected=e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[0][7].length+e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[2][7].length;
     assert(e.d.querySelectorAll('#plot .recording').length===expected,'Face excluded recordings returned');
     assert(e.w.VIZ1_DATA.face.recordings.intensity.jaw_forward[0][7].every(function (r) { return r.seq!==28 && r.seq!==31; }),'Frozen-face recordings included');
+  });
+  await load('index.html#anger?view=face&zone=mouth&move=smile&measure=intensity&ref=others&chart=time');
+  await check('Face over time: aligned median/band, followed actor and reference label',async function () {
+    var e=env(); await wait(900);
+    assert(!e.d.getElementById('time-view').hidden,'Face time view not shown');
+    assert(e.d.querySelectorAll('#time-chart path').length>=3,'Face time chart not drawn');
+    assert(!e.d.querySelector('#time-chart path[d*="NaN"]'),'Invalid face time coordinates');
+    assert(e.d.getElementById('time-legend').textContent.includes('×1 = other emotions'),'Reference not in the legend');
+    var T=e.w.VIZ1_FACE_TIME.anger, a=T.actors['7'], ref=a.ref.intensity.smile.others;
+    assert(ref>0 && a.intensity.smile.length===Math.round(e.w.VIZ1_TIME.anger.duration/T.dt),'Face series not on the body timeline');
   });
   await check('Legacy face address redirects to the integrated view without old Body tab',async function () {
     await load('face.html'); var e=env();
