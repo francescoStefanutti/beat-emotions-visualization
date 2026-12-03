@@ -183,7 +183,7 @@ svg .data { font-family: var(--font-data); font-size: 11px; }
 .follow { display: inline-flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-s); color: var(--muted); }
 .time-row { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 0.7rem; align-items: stretch; }
 .time-skel { width: 100%; height: auto; background: var(--surface); border-radius: var(--r-m); }
-@media (max-width: 40rem) { .time-row { grid-template-columns: 1fr; } .time-skel { max-width: 11rem; justify-self: center; } }
+@media (max-width: 40rem) { .time-row { grid-template-columns: 1fr; } .time-skel { max-width: 11rem; justify-self: center; } .time-voice-spacer { display: none; } }
 .time-words { font-size: var(--fs-m); min-height: 1.6rem; color: var(--muted); }
 .time-words b { color: var(--ink); background: var(--soft); border-radius: 4px; padding: 0 0.2rem; }
 .time-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); font-size: var(--fs-s); color: var(--muted); align-items: center; }

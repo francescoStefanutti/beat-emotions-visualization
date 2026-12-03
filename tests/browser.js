@@ -197,6 +197,16 @@
     var T=e.w.VIZ1_FACE_TIME.anger, a=T.actors['7'], ref=a.ref.intensity.smile.others;
     assert(ref>0 && a.intensity.smile.length===Math.round(e.w.VIZ1_TIME.anger.duration/T.dt),'Face series not on the body timeline');
   });
+  await check('Voice volume strip: same time axis, reference switch, synced playhead',async function () {
+    var e=env(), V=e.w.VIZ1_VOICE_TIME.anger;
+    assert(e.d.querySelectorAll('#time-voice path').length>=3 && !e.d.querySelector('#time-voice path[d*="NaN"]'),'Voice strip not drawn');
+    assert(V.actors['7'].rms.length===Math.round(e.w.VIZ1_TIME.anger.duration/V.dt),'Voice series not on the body timeline');
+    var sel=e.d.getElementById('time-voice-ref'); sel.value='neutral'; sel.dispatchEvent(new e.w.Event('change')); await wait(200);
+    assert(e.d.getElementById('time-voice').textContent.includes('level in neutral'),'Voice reference label not updated');
+    key(e.d.getElementById('time-chart'),'End'); await wait(100);
+    var heads=[e.d.querySelector('#time-chart line[stroke-opacity="0.8"]'),e.d.querySelector('#time-voice line[stroke-opacity="0.8"]')];
+    assert(heads[0].getAttribute('x1')===heads[1].getAttribute('x1'),'Voice playhead not in sync with the chart');
+  });
   await check('Legacy face address redirects to the integrated view without old Body tab',async function () {
     await load('face.html'); var e=env();
     assert(e.w.location.pathname.endsWith('/index.html') && e.w.location.hash.includes('view=face'),'Legacy address did not redirect');

@@ -88,6 +88,7 @@ pipeline/                 Python, run in this order (all default to --root <repo
   export_web_data.py      d3_summary.json (+ BVH for the menu) -> web/data/web_data.js
   export_web_time.py      70 BVH + TextGrid -> web/data/time/time_<emotion>.js and skel_<emotion>_<actor>.js
   export_web_face_time.py 70 face .json + the anchors of time_<emotion>.js -> web/data/time/face_<emotion>.js
+  export_web_voice_time.py .wav files + the anchors of time_<emotion>.js -> web/data/time/voice_<emotion>.js
 data/
   raw/                    BEAT raw files (NOT in git; on Francesco's PC a junction to C:\dati\beat\hf)
   processed/              pipeline results (in git): CSVs, d3_summary.json, reports, timelines
@@ -136,6 +137,7 @@ python pipeline/beat_verify.py --sample 120
 python pipeline/export_web_data.py           # or --reuse-menu to preserve existing animation without raw files
 python pipeline/export_web_time.py                                   # ~5 min, reads 70 BVH
 python pipeline/export_web_face_time.py                              # after export_web_time (reuses its anchors)
+python pipeline/export_web_voice_time.py                             # after export_web_time (reuses its anchors)
 ```
 
 - `beat_preprocess.py` always overwrites `data/processed/`: copy it first if you need the previous run.
@@ -322,7 +324,13 @@ coordinates, front view).
   actor's neutral and other-emotion references from `d3_summary.json` (null when the summary has no ratio); the page
   divides by the chosen reference and leaves out actors without one. Averaged over a recording, the series give back
   the per-recording `bs_mean` / `bs_motion` (checked on all 70 recordings: max difference 5e-6). The followed actor's
-  skeleton still plays (head highlighted). Body Over time keeps median, middle-half band, followed actor,
+  skeleton still plays (head highlighted).
+- Voice volume (3 Dec): a gray strip under the Over time chart (body and face), same x axis, zoom and playhead.
+  `voice_<emotion>.js` = audio RMS per 0.1 s on sophie's timeline + each actor's neutral reference (mean RMS of
+  the 24 neutral recordings) and other-emotion reference (mean over the other 6 emotions). Linear axis, 0 = silence.
+  Default reference = other emotions: microphone levels differ ~5x between actors (only within-actor comparisons),
+  and the neutral volume drifts along the session for some actors (solomon rho -0.91, nidal +0.90, carla -0.61),
+  so comparing with the separately recorded neutral block is weak. No clipping in any file. Body Over time keeps median, middle-half band, followed actor,
   synchronized skeleton and time-window brush. Actor options show names only.
 - Headings use the part/area plus its components/feature in parentheses, e.g. `Arms (shoulders and elbows)`.
   Visible explanatory text is deliberately short: marks, reference, units, interaction and time smoothing. Scientific

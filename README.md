@@ -28,6 +28,7 @@ pipeline/                 Python scripts, run in this order
   export_web_data.py      data of the web page -> web/data/web_data.js
   export_web_time.py      data of the "Over time" view -> web/data/time/
   export_web_face_time.py face data of the "Over time" view -> web/data/time/face_<emotion>.js
+  export_web_voice_time.py voice volume under the "Over time" chart -> web/data/time/voice_<emotion>.js
 data/
   raw/                    BEAT files from Hugging Face (not in the repository, 17 GB)
   processed/              results of the pipeline (CSV, JSON, reports)
@@ -71,11 +72,12 @@ python pipeline/beat_verify.py --sample 120
 python pipeline/export_web_data.py
 python pipeline/export_web_time.py
 python pipeline/export_web_face_time.py
+python pipeline/export_web_voice_time.py
 ```
 
 - `beat_preprocess.py` downloads what is missing (add `--skip-download` to reuse `data/processed/listing.json` and the files already in `data/raw/`). With 4 processes it takes about 3 minutes on 780 recordings, plus the download time.
 - `beat_preprocess.py` always writes to `data/processed/`: copy the folder first if you want to keep the previous results.
-- `export_web_time.py` reads 70 recordings and takes about 5 minutes. `export_web_face_time.py` reads the face files of the same 70 recordings and reuses the word alignment of `web/data/time/time_<emotion>.js`, so it must run after it.
+- `export_web_time.py` reads 70 recordings and takes about 5 minutes. `export_web_face_time.py` reads the face files of the same 70 recordings and reuses the word alignment of `web/data/time/time_<emotion>.js`, so it must run after it. `export_web_voice_time.py` does the same with the audio (and reads the neutral and emotional .wav files for the references).
 
 ## How the numbers are made (short version)
 

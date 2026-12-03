@@ -235,7 +235,7 @@
     el('how').innerHTML='<p><b>How to read it.</b> Same words aligned across actors. ×1 = '+(face ? (S.baseline==='others' ? 'the actor’s own level in the other emotions' : 'the actor’s own neutral level') : 'each actor’s neutral speed')+
       '. Play, click or use arrow keys to move.'+(face ? ' Actors with a near-zero reference are left out.' : '')+'</p>'+
       '<p><b>What is measured.</b> '+(face ? (S.measure==='intensity' ? 'Facial weight' : 'How fast the facial weight changes') : 'Joint speed')+
-      ' with a centered average over ~1 s.</p>';
+      ' with a centered average over ~1 s. Below, in gray: voice volume (audio RMS) on the same time axis, compared only with the same actor, because microphone levels differ between actors.</p>';
   }
   if(!readHash())go('menu');
 })();

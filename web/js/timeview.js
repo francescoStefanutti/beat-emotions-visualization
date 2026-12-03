@@ -11,8 +11,9 @@ function initTimeView(tip, hideTip) {
   var playBtn = document.getElementById("time-play"), actorSel = document.getElementById("time-actor");
   var startInput = document.getElementById('time-start'), endInput = document.getElementById('time-end');
   var overview = document.getElementById('time-overview'), overviewHead;
+  var voiceSvg = document.getElementById('time-voice'), voiceRefSel = document.getElementById('time-voice-ref'), voiceHead = null;
   var S = { emo: null, part: "hands", color: "var(--ink)", actor: 7, t: 6, timer: null, T: null, skel: null, token: 0, cache: {}, window:null,
-            mode: "body", move: null, measure: "movement", baseline: "neutral", FT: null };
+            mode: "body", move: null, measure: "movement", baseline: "neutral", FT: null, VT: null, voiceRef: "others" };
   var W = 640, H = 300, L = 46, R = 14, TOP = 18, B = 52;
 
   function loadScript(src) {
@@ -27,6 +28,9 @@ function initTimeView(tip, hideTip) {
   function ensureSkel(name, id) {
     var key = name + "_" + id;
     return window.VIZ1_SKEL && window.VIZ1_SKEL[key] ? Promise.resolve() : loadScript("data/time/skel_" + key + ".js?v=1");
+  }
+  function ensureVoice(name) {
+    return window.VIZ1_VOICE_TIME && window.VIZ1_VOICE_TIME[name] ? Promise.resolve() : loadScript("data/time/voice_" + name + ".js?v=1");
   }
   function ensureFace(name) {
     return window.VIZ1_FACE_TIME && window.VIZ1_FACE_TIME[name] ? Promise.resolve() : loadScript("data/time/face_" + name + ".js?v=1");
@@ -107,8 +111,50 @@ function initTimeView(tip, hideTip) {
       tip(ev, "<b>" + t.toFixed(1) + " s</b>" + (w ? " · “" + w[2] + "”" : "") + "<br>median actor " + fx(med[k]) +
         "<br>middle half " + fx(q1[k]) + "–" + fx(q3[k]) + "<br>" + a.name + " " + fx(smoothed(S.actor)[k]));
     }).on("mouseleave", hideTip).on("click", function (ev) { S.t = at(ev); frame(); });   // click = jump to that moment
+    drawVoice();
     frame();
   }
+
+  // Voice volume under the chart, on the same time axis (context, so in grays: L2). Linear axis from 0 = silence.
+  function voiceSeries(id) {
+    var a = S.VT.actors[id], ref = S.voiceRef === "neutral" ? a.ref_neutral : a.ref_others;
+    var key = ["voice", S.emo, id, S.voiceRef].join("|");
+    if (!S.cache[key]) S.cache[key] = smooth(a.rms.map(function (v) { return v / ref; }));
+    return S.cache[key];
+  }
+  function drawVoice() {
+    var svg = d3.select(voiceSvg), VH = 120, VTOP = 22, VB = 18;
+    svg.attr("viewBox", [0, 0, W, VH]).selectAll("*").remove();
+    voiceHead = null;
+    if (!S.VT) { svg.append("text").attr("x", L).attr("y", 40).text("Voice data not available."); return; }
+    var T = S.T, ids = Object.keys(S.VT.actors), n = Math.round(T.duration / T.dt), med = [], q1 = [], q3 = [], all = [];
+    for (var k = 0; k < n; k++) {
+      var col = ids.map(function (id) { return voiceSeries(id)[k]; }).filter(function (v) { return v != null; }).sort(d3.ascending);
+      med.push(d3.median(col)); q1.push(d3.quantile(col, 0.25)); q3.push(d3.quantile(col, 0.75));
+      col.forEach(function (v) { all.push(v); });
+    }
+    var vmax = Math.max(2, Math.min(4, d3.quantile(all.sort(d3.ascending), 0.99) * 1.1));
+    var vy = d3.scaleLinear().domain([0, vmax]).range([VH - VB, VTOP]);
+    var vx = function (k) { return x((k + 0.5) * T.dt); }, cy = function (v) { return vy(Math.min(vmax, v)); };
+    svg.append("defs").append("clipPath").attr("id", "voice-clip").append("rect")
+      .attr("x", L).attr("y", VTOP).attr("width", W - L - R).attr("height", VH - VB - VTOP);
+    d3.range(0, vmax + 0.01, 1).forEach(function (g) {
+      svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", vy(g)).attr("y2", vy(g))
+        .attr("stroke", g === 1 ? "var(--ink)" : "var(--line)").attr("stroke-opacity", g === 1 ? 0.5 : 1).attr("stroke-dasharray", g === 1 ? "5 4" : null);
+      svg.append("text").attr("class", "data").attr("x", L - 6).attr("y", vy(g) + 4).attr("text-anchor", "end").text("×" + g);
+    });
+    svg.append("text").attr("x", L).attr("y", 14).text("Voice volume · ×1 = the actor’s own level in " +
+      (S.voiceRef === "neutral" ? "neutral" : "the other emotions") + " · 0 = silence");
+    svg.append("path").attr("d", d3.area().defined(function (d, k) { return med[k] != null; }).x(function (d, k) { return vx(k); })
+      .y0(function (d, k) { return cy(q1[k]); }).y1(function (d, k) { return cy(q3[k]); })(med))
+      .attr("fill", "var(--mark)").attr("fill-opacity", 0.3).attr("clip-path", "url(#voice-clip)");
+    var line = d3.line().defined(function (v) { return v != null; }).x(function (v, k) { return vx(k); }).y(cy);
+    svg.append("path").attr("d", line(med)).attr("fill", "none").attr("stroke", "var(--muted)").attr("stroke-width", 2).attr("clip-path", "url(#voice-clip)");
+    if (S.VT.actors[S.actor]) svg.append("path").attr("d", line(voiceSeries(S.actor))).attr("fill", "none")
+      .attr("stroke", "var(--ink)").attr("stroke-width", 1.2).attr("clip-path", "url(#voice-clip)");
+    voiceHead = svg.append("line").attr("y1", VTOP - 4).attr("y2", VH - VB + 4).attr("stroke", "var(--ink)").attr("stroke-width", 1.5).attr("stroke-opacity", 0.8);
+  }
+  voiceRefSel.addEventListener("change", function () { S.voiceRef = voiceRefSel.value; if (S.T) { drawVoice(); frame(); } });
 
   // Full-reading context + brush. Number inputs provide the same operation without dragging (L5/L6).
   function updateWindowLabel() {
@@ -182,6 +228,11 @@ function initTimeView(tip, hideTip) {
     return a[S.measure][S.move].map(function (v) { return v / ref; });
   }
   var SMOOTH = 5;   // extra moving average in the page (0.5 s), on top of the 0.5 s of the export: about 1 s in total
+  function smooth(s) {
+    var h = Math.floor(SMOOTH / 2), out = [];
+    for (var k = 0; k < s.length; k++) { var a = 0, n = 0; for (var j = k - h; j <= k + h; j++) if (j >= 0 && j < s.length && s[j] != null) { a += s[j]; n++; } out.push(n ? a / n : null); }
+    return out;
+  }
   function smoothed(id) {
     var key = [S.emo, id, S.mode, S.part, S.move, S.measure, S.baseline].join('|'), c = S.cache[key];
     if (c) return c;
@@ -219,6 +270,7 @@ function initTimeView(tip, hideTip) {
     if (!S.T) return;
     var a = S.T.actors[S.actor];
     playhead.attr("x1", x(S.t)).attr("x2", x(S.t));
+    if (voiceHead) voiceHead.attr("x1", x(S.t)).attr("x2", x(S.t));
     clock.textContent = S.t.toFixed(1) + " s";
     if (S.stats) {   // the chart is a slider for the keyboard and screen readers (arrow keys move the playhead)
       var k = Math.min(S.stats.n - 1, Math.floor(S.t / S.T.dt)), w = wordAt(S.t), f = smoothed(S.actor)[k];
@@ -306,10 +358,12 @@ function initTimeView(tip, hideTip) {
       if (!sameEmo) { stop(); S.T = null; S.skel = null; S.t = 6; S.window = null; overviewHead = null; }
       playBtn.disabled = true;
       var tok = ++S.token;
-      ensureTime(emotionName).then(function () { return S.mode === "face" ? ensureFace(emotionName) : null; }).then(function () {
+      ensureTime(emotionName).then(function () { return S.mode === "face" ? ensureFace(emotionName) : null; })
+        .then(function () { return ensureVoice(emotionName).catch(function () { return null; }); }).then(function () {
         if (tok !== S.token) return;
         S.T = window.VIZ1_TIME[emotionName];
         S.FT = window.VIZ1_FACE_TIME ? window.VIZ1_FACE_TIME[emotionName] : null;
+        S.VT = window.VIZ1_VOICE_TIME ? window.VIZ1_VOICE_TIME[emotionName] || null : null;
         playBtn.disabled = false;
         if (!sameEmo || !actorSel.options.length) {
           actorSel.textContent = "";
