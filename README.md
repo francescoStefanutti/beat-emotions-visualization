@@ -9,6 +9,12 @@ Data visualization project, course CSC_51052.
 Open `web/index.html` in a browser (double-click it in the file explorer). An internet connection is needed for D3 and the fonts. All the data the page needs is already in `web/data/`.
 
 - **Menu**: 7 animated skeletons, one per emotion (real recordings of one actor).
+- **Movement profiles (PCA / t-SNE)**: on the home page, directly below **All emotions at a glance**. Compare 70 actor/emotion profiles using nine
+  body groups, using temporal mean speeds consistently with the overview. PC1/PC2 summarize standardized log2 ratios to each actor's neutral speed; axis labels show explained
+  variation. Follow an actor, highlight an emotion, or select a point to inspect its measurements. Signed weight plots
+  explain the components. Switch to **t-SNE** for an exploratory local-neighbor map of the same inputs; compare
+  perplexities 5/15/30 and three random starts, with neighborhood diagnostics. t-SNE axes have arbitrary units;
+  islands do not establish emotion clusters. Details: [PCA](docs/pca.md), [t-SNE](docs/tsne.md).
 - **Emotion page**: switch between **Body** and **Face** while keeping the emotion and comparisons. In Body, select a body part and choose a chart:
   - **Speed**: neutral and the emotion side by side, one dot per actor;
   - **Ratio to neutral**: each actor's speed divided by their own neutral speed;
@@ -89,6 +95,15 @@ python pipeline/export_web_voice_time.py
 Details, limits and the reasons behind each choice are in `docs/handoff_v3_it.md`.
 
 ## Checks
+
+`python3 pipeline/export_web_pca.py` regenerates the PCA from the processed summary (NumPy required, no raw files).
+`python3 tests/verify_pca.py` verifies source measurements, standardization, explained variance and projections against
+an independent covariance eigendecomposition. The browser checks below also cover the PCA page.
+
+For t-SNE regeneration, use a separate Python >=3.10 environment with `pip install -r requirements-projections.txt`.
+Run `python pipeline/export_web_tsne.py`, then `python tests/verify_tsne.py`. The verifier independently checks all
+630 inputs, entropy-matched affinities/KL, neighbor metrics and a complete reproducible refit. The recorded library
+versions are pinned separately from the original raw-data pipeline. No Python is needed to view the exported maps.
 
 `python tests/verify_web_export.py` checks every exported recording value against the processed CSVs and summary cells and verifies that previous metrics and menu animations match the version in Git HEAD.
 

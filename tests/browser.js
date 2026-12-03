@@ -233,6 +233,165 @@
     assert(e.w.location.pathname.endsWith('/index.html') && e.w.location.hash.includes('view=face'),'Legacy address did not redirect');
     assert(!e.d.getElementById('tab-body') && !e.d.getElementById('body-plot'),'Legacy Body page remains');
   });
+  await load('index.html#menu?method=pca');
+  await check('Movement profiles follow the home overview and use the same mean-speed metric',function () {
+    var e=env(), panel=e.d.getElementById('screen-projections'), overview=e.d.getElementById('screen-overview');
+    assert(!panel.hidden && panel.previousElementSibling===overview,'Projections are not directly below the overview');
+    assert(!panel.querySelector('iframe') && panel.querySelectorAll('.pca-point').length===70,'Profiles are not integrated in the home');
+    assert(e.w.VIZ1_PCA.metric==='pos_norm_mean' && e.w.VIZ1_TSNE.metric==='pos_norm_mean','Projection inputs still use median speeds');
+    var ids=Array.from(e.d.querySelectorAll('[id]')).map(function (n) { return n.id; });
+    assert(new Set(ids).size===ids.length,'Duplicate DOM IDs after integration');
+  });
+  await check('PCA renders 70 profiles, two components and signed weights',function () {
+    var e=env(), P=e.w.VIZ1_PCA;
+    assert(!e.d.getElementById('pca-content').hidden,'PCA failed to load');
+    assert(e.d.querySelectorAll('.pca-point').length===70 && e.d.querySelectorAll('.pca-weight').length===18,'Missing profiles or weights');
+    assert(e.d.querySelectorAll('#pca-weight-values tr').length===9,'Accessible weight values missing');
+    assert(!e.d.querySelector('[transform*="NaN"]'),'Invalid coordinates');
+    assert(P.explained.length===9 && P.components.length===2,'PCA dimensions differ from nine inputs and two outputs');
+    assert(e.d.getElementById('pca-variance').textContent.includes((100*(P.explained[0]+P.explained[1])).toFixed(1)+'%'),'Variance label missing');
+  });
+  await check('PCA hover, selection and highlights keep every node and coordinate fixed',function () {
+    var e=env(), n=e.d.querySelector('.pca-point'), position=n.getAttribute('transform');
+    event(n,'mouseenter'); assert(e.d.querySelectorAll('.pca-point[opacity="1"]').length===7,'Hover did not follow seven emotions');
+    event(n,'mouseleave'); assert(e.d.getElementById('projection-tip').hidden,'PCA tooltip stuck');
+    event(n,'click',{bubbles:true});
+    assert(!e.d.getElementById('pca-detail').hidden && e.d.querySelectorAll('#pca-values tr').length===9,'Profile detail missing');
+    assert(e.w.location.hash.includes('actor=wayne') && e.w.location.hash.includes('point=happiness'),'Selection absent from URL');
+    var select=e.d.getElementById('pca-emotion'); select.value='3'; select.dispatchEvent(new e.w.Event('change'));
+    assert(e.d.querySelectorAll('.pca-point[opacity="1"]').length===10,'Emotion did not highlight all ten actors');
+    assert(n===e.d.querySelector('.pca-point') || n.isConnected,'Node replaced');
+    assert(n.getAttribute('transform')===position && e.d.querySelectorAll('.pca-point').length===70,'Highlight changed projection');
+    var hash=e.w.location.hash;
+    e.d.querySelector('.skip').click(); assert(e.w.location.hash===hash,'Skip link changed state');
+    e.d.getElementById('pca-map').dispatchEvent(new e.w.MouseEvent('click',{bubbles:true}));
+    assert(e.d.getElementById('pca-detail').hidden && e.d.getElementById('pca-actor').value==='','Background click did not clear');
+    e.d.getElementById('pca-reset').click(); assert(e.d.getElementById('pca-detail').hidden,'Reset left details visible');
+  });
+  await check('PCA emotion selection keeps all ten actors highlighted after pin, hover and focus',function () {
+    var e=env(), points=Array.from(e.d.querySelectorAll('.pca-point'));
+    var positions=points.map(function (p) { return p.getAttribute('transform'); });
+    var select=e.d.getElementById('pca-emotion'), actor=e.d.getElementById('pca-actor');
+    event(points[0],'click',{bubbles:true});
+    e.w.VIZ1_PCA.emotions.forEach(function (emotion) {
+      select.value=String(emotion.code); select.dispatchEvent(new e.w.Event('change'));
+      assert(actor.value==='' && e.d.getElementById('pca-detail').hidden,'Emotion retained a previous actor or profile');
+      function checkHighlight() {
+        var active=points.filter(function (p) { return p.getAttribute('opacity')==='1'; });
+        assert(active.length===10 && active.every(function (p) { return +p.dataset.emotion===emotion.code; }),'Wrong highlighted profiles for '+emotion.name);
+      }
+      checkHighlight();
+      var matching=points.find(function (p) { return +p.dataset.emotion===emotion.code; });
+      var other=points.find(function (p) { return +p.dataset.emotion!==emotion.code; });
+      [matching,other].forEach(function (p) {
+        event(p,'mouseenter'); checkHighlight(); event(p,'mouseleave');
+        p.focus(); checkHighlight(); p.blur();
+      });
+      event(matching,'click',{bubbles:true}); checkHighlight();
+      assert(!e.d.getElementById('pca-detail').hidden,'Profile click lost details in emotion mode');
+    });
+    actor.value='7'; actor.dispatchEvent(new e.w.Event('change'));
+    assert(select.value==='' && e.d.querySelectorAll('.pca-point[opacity="1"]').length===7,'Following an actor retained the emotion restriction');
+    assert(points.every(function (p,i) { return p.getAttribute('transform')===positions[i]; }),'Highlighting moved PCA coordinates');
+    e.d.getElementById('pca-reset').click();
+  });
+  await check('PCA keyboard selects, moves and clears; one point is in Tab order',function () {
+    var e=env(), n=e.d.querySelector('.pca-point'); n.focus(); key(n,'ArrowRight');
+    var focused=e.d.activeElement; assert(focused!==n && focused.matches('.pca-point'),'Arrow navigation did not move');
+    key(focused,'Enter'); assert(!e.d.getElementById('pca-detail').hidden,'Enter did not select');
+    assert(e.d.querySelectorAll('.pca-point[tabindex="0"]').length===1,'Multiple point tab stops');
+    key(focused,'Escape'); assert(e.d.getElementById('pca-detail').hidden,'Escape did not clear'); focused.blur();
+  });
+  await check('PCA profile deep links survive reload',async function () {
+    await load('index.html#menu?method=pca&actor=sophie&emotion=anger&point=anger'); var e=env();
+    assert(e.d.getElementById('pca-actor').value==='7' && e.d.getElementById('pca-emotion').value==='2','Deep-link filters not restored');
+    assert(e.d.getElementById('pca-selection').textContent.includes('sophie · anger'),'Selected point not restored');
+    assert(e.d.getElementById('pca-open').getAttribute('href').includes('actor=sophie'),'Emotion detail link lost actor');
+  });
+  await check('PCA fits phone and desktop in light and dark themes',async function () {
+    var e=env();
+    for(var theme of ['light','dark'])for(var width of [320,390,1100]) {
+      e.d.documentElement.dataset.theme=theme; frame.style.width=width+'px'; await wait(50);
+      assert(e.d.documentElement.scrollWidth<=e.w.innerWidth+1,'Page overflow at '+width+'px in '+theme);
+    }
+    frame.style.width='1100px';
+  });
+  await check('t-SNE uses the same 70 profiles and keeps selections when switching projection',function () {
+    var e=env(), method=e.d.getElementById('projection-method'), n=e.d.querySelector('.pca-point');
+    event(n,'click',{bubbles:true});
+    var original=n.getAttribute('transform');
+    method.value='tsne'; method.dispatchEvent(new e.w.Event('change'));
+    assert(e.d.querySelector('.pca-point')===n && n.getAttribute('transform')!==original,'Projection replaced points or did not change positions');
+    assert(e.d.getElementById('pca-weights-panel').hidden && !e.d.getElementById('tsne-panel').hidden,'t-SNE shows component weights or hides diagnostics');
+    assert(e.d.querySelectorAll('#tsne-runs tr').length===9,'Missing sensitivity runs');
+    assert(!e.d.getElementById('pca-variance').textContent.includes('%'),'t-SNE claims explained variance');
+    assert(e.d.getElementById('pca-selection').textContent.includes('t-SNE 1'),'Selected coordinates still use PCA');
+    assert(e.w.location.hash.includes('method=tsne'),'Projection absent from URL');
+    n.focus(); key(n,'ArrowRight');
+    assert(e.d.activeElement.matches('.pca-point') && e.d.activeElement!==n,'t-SNE keyboard navigation failed');
+    e.d.activeElement.blur();
+  });
+  await check('All 9 t-SNE maps use exported coordinates, preserve aspect and highlight ten actors per emotion',function () {
+    var e=env(), T=e.w.VIZ1_TSNE, points=Array.from(e.d.querySelectorAll('.pca-point'));
+    var p=e.d.getElementById('tsne-perplexity'), s=e.d.getElementById('tsne-seed'), emotion=e.d.getElementById('pca-emotion');
+    T.runs.forEach(function (run) {
+      p.value=String(run.perplexity); p.dispatchEvent(new e.w.Event('change'));
+      s.value=String(run.seed); s.dispatchEvent(new e.w.Event('change'));
+      var xy=points.map(function (n) { return n.getAttribute('transform').match(/translate\(([^,]+),([^\)]+)\)/).slice(1).map(Number); });
+      var scale=(xy[1][0]-xy[0][0])/(run.coordinates[1][0]-run.coordinates[0][0]);
+      points.forEach(function (n,i) {
+        assert(n===e.d.querySelectorAll('.pca-point')[i],'Run replaced a point');
+        assert(Math.abs((xy[i][0]-xy[0][0])-scale*(run.coordinates[i][0]-run.coordinates[0][0]))<1e-8,'Wrong t-SNE x coordinate');
+        assert(Math.abs((xy[i][1]-xy[0][1])+scale*(run.coordinates[i][1]-run.coordinates[0][1]))<1e-8,'Wrong t-SNE y coordinate or stretched aspect');
+      });
+      emotion.value='3'; emotion.dispatchEvent(new e.w.Event('change'));
+      event(points[0],'mouseenter');
+      var active=points.filter(function (n) { return n.getAttribute('opacity')==='1'; });
+      assert(active.length===10 && active.every(function (n) { return n.dataset.emotion==='3'; }),'t-SNE emotion selection reduced actors');
+      assert(e.d.getElementById('tsne-quality').textContent.includes(run.trustworthiness.toFixed(3)),'Diagnostics do not follow the run');
+      points.forEach(function (n,i) { assert(n.getAttribute('transform')==='translate('+xy[i][0]+','+xy[i][1]+')','Hover/filter moved the fit'); });
+      event(points[0],'mouseleave');
+    });
+  });
+  await check('t-SNE URL restores settings, profile and ten highlighted actors; reset preserves method',async function () {
+    await load('index.html#menu?method=tsne&perplexity=5&seed=2&actor=sophie&emotion=anger&point=anger');
+    var e=env();
+    assert(e.d.getElementById('projection-method').value==='tsne' && e.d.getElementById('tsne-perplexity').value==='5' && e.d.getElementById('tsne-seed').value==='2','Run not restored');
+    assert(e.d.getElementById('pca-selection').textContent.includes('sophie · anger | t-SNE 1'),'Profile not restored');
+    assert(e.d.querySelectorAll('.pca-point[opacity="1"]').length===10,'URL narrowed emotion to one actor');
+    e.d.getElementById('pca-reset').click();
+    assert(e.d.getElementById('projection-method').value==='tsne' && e.w.location.hash.includes('seed=2'),'Reset changed projection');
+    assert(e.d.getElementById('pca-detail').hidden && e.d.querySelectorAll('.pca-point[opacity="1"]').length===70,'Reset left selection active');
+    var method=e.d.getElementById('projection-method'); method.value='pca'; method.dispatchEvent(new e.w.Event('change'));
+    assert(!e.d.getElementById('pca-weights-panel').hidden && e.d.getElementById('tsne-panel').hidden,'Returning to PCA did not restore component panel');
+  });
+  await check('t-SNE handles invalid links and fits all viewports and themes',async function () {
+    await load('index.html#menu?method=tsne&perplexity=999&seed=999'); var e=env();
+    assert(e.d.getElementById('tsne-perplexity').value==='15' && e.d.getElementById('tsne-seed').value===String(e.w.VIZ1_TSNE.default.seed),'Invalid parameters did not fall back');
+    e.d.querySelector('#tsne-panel details').open=true;
+    for(var theme of ['light','dark'])for(var width of [320,390,1100]) {
+      e.d.documentElement.dataset.theme=theme; frame.style.width=width+'px'; await wait(50);
+      assert(e.d.documentElement.scrollWidth<=e.w.innerWidth+1,'t-SNE page overflow at '+width+'px in '+theme);
+    }
+    frame.style.width='1100px';
+  });
+  await check('Home projections survive opening emotion details and Escape there does not clear them',async function () {
+    await load('index.html#menu?method=tsne&perplexity=5&seed=2&actor=sophie&emotion=anger&point=anger');
+    var e=env(), panel=e.d.getElementById('screen-projections'), n=panel.querySelector('.pca-point');
+    e.d.getElementById('pca-open').click(); await wait(650);
+    assert(panel.hidden && e.w.location.hash.includes('actor=sophie'),'Profile link did not open actor/emotion details');
+    key(e.d.body,'Escape');
+    e.d.getElementById('back').click();
+    assert(!panel.hidden && panel.querySelector('.pca-point')===n,'Returning home replaced or hid projections');
+    assert(e.d.getElementById('projection-method').value==='tsne' && e.d.getElementById('tsne-seed').value==='2','Returning home lost run settings');
+    assert(e.d.getElementById('pca-selection').textContent.includes('sophie · anger'),'Escape in another view cleared the home selection');
+  });
+  await check('Legacy PCA/t-SNE links redirect to the integrated home and preserve state',async function () {
+    await load('pca.html#method=tsne&perplexity=30&seed=2&actor=wayne&point=happiness'); var e=env();
+    assert(e.w.location.pathname.endsWith('/index.html') && !e.d.getElementById('screen-projections').hidden,'Legacy projection address did not redirect home');
+    assert(e.d.getElementById('tsne-perplexity').value==='30' && e.d.getElementById('tsne-seed').value==='2','Legacy redirect lost settings');
+    assert(e.d.getElementById('pca-selection').textContent.includes('wayne · happiness'),'Legacy redirect lost selection');
+  });
   await check('No runtime errors or rejected data loads',function () { assert(errors.length===0,errors.join('; ')); });
   document.getElementById('status').textContent=failures ? failures+' checks failed' : 'All checks passed';
   document.title=failures ? 'FAIL · BEAT browser checks' : 'PASS · BEAT browser checks';

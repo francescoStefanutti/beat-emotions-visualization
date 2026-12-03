@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAT · Movement profiles</title>
+</head><body>
+<p>Movement profiles are now on the home page. <a href="index.html#menu?method=pca">Open PCA and t-SNE</a>.</p>
+<script>
+// Compatibility for existing PCA/t-SNE links; the shared home controller owns the URL state.
+(function () {
+  var q = new URLSearchParams(location.hash.slice(1));
+  if (!q.has('method')) q.set('method', 'pca');
+  location.replace('index.html#menu?' + q.toString());
+})();
+</script></body></html>

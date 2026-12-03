@@ -1,0 +1,5 @@
+# Optional isolated environment, Python >=3.10; recorded versions used for t-SNE.
+# The web page uses precomputed data without Python. Keep the raw-data environment separate.
+numpy==2.1.3
+scipy==1.15.3
+scikit-learn==1.6.1
