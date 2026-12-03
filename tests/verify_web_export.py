@@ -22,9 +22,9 @@ for key in ['values', 'recordings', 'min_reference']:
     without_recordings['face'].pop(key, None)
 assert without_recordings == original, 'Existing metrics or menu animation changed'
 source = json.loads((ROOT / 'data/processed/d3_summary.json').read_text())
-cells = {(c['speaker'], c['emotion_code'], c['group']): c for c in source['cells'] if c['metric'] == 'pos_norm_median'}
+cells = {(c['speaker'], c['emotion_code'], c['group']): c for c in source['cells'] if c['metric'] == 'pos_norm_mean'}
 with (ROOT / 'data/processed/activity_by_group.csv').open(newline='') as f:
-    raw_groups = {(int(r['speaker']), int(r['emotion_code']), r['group'], int(r['seq'])): float(r['pos_norm_median']) for r in csv.DictReader(f)}
+    raw_groups = {(int(r['speaker']), int(r['emotion_code']), r['group'], int(r['seq'])): float(r['pos_norm_mean']) for r in csv.DictReader(f)}
 count = 0
 for part in current['body']['parts']:
     for emotion, actors in current['body']['recordings'][part['id']].items():

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -28,6 +28,8 @@
       <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button></div>
     </div>
   </section>
+
+  <section id="screen-overview" class="overview"></section>
 
   <section id="screen-emotion" hidden>
     <div class="emo-bar">
@@ -88,8 +90,10 @@
           <div class="time-row">
             <svg id="time-skel" class="time-skel" viewBox="0 0 200 300" role="img" aria-label="Skeleton of the followed actor"></svg>
             <svg id="time-chart" class="plot"></svg><!-- timeview.js makes it a slider: arrow keys move the playhead -->
-            <div class="time-voice-spacer"></div>
+            <svg id="time-room" class="time-skel" viewBox="0 0 200 200" role="img" aria-label="Where the followed actor stands in the room, seen from above"></svg>
             <svg id="time-voice" class="plot" role="img" aria-label="Voice volume over the same text: median actor, middle half of the actors and the followed actor"></svg>
+            <div class="time-voice-spacer"></div>
+            <p id="time-words" class="time-words"></p>
           </div>
           <div class="time-navigation">
             <p id="time-window-label" class="hint" aria-live="polite">Full reading</p>
@@ -102,7 +106,6 @@
             <p class="hint">Drag to select or move a time window.</p>
             <svg id="time-overview" class="plot" role="img" aria-label="Full reading overview. Use the From and To controls to set the same zoom interval with the keyboard."></svg>
           </div>
-          <p id="time-words" class="time-words"></p>
         </div>
         <div class="how" id="how"></div>
       </div>
@@ -112,14 +115,15 @@
 <div id="tip" class="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="data/web_data.js?v=15"></script>
+<script src="data/web_data.js?v=16"></script>
 <script src="js/pose.js?v=13"></script>
 <script src="js/a11y.js?v=14"></script>
 <script src="js/body.js?v=13"></script>
 <script src="js/face.js?v=14"></script>
 <script src="js/rows.js?v=15"></script>
 <script src="js/menu.js?v=18"></script>
-<script src="js/timeview.js?v=17"></script>
-<script src="js/main.js?v=18"></script>
+<script src="js/timeview.js?v=26"></script>
+<script src="js/overview.js?v=3"></script>
+<script src="js/main.js?v=23"></script>
 </body>
 </html>

@@ -51,6 +51,9 @@ FACE_MOVES = [   # id, etichetta, zona, unita' dell'export
     ("jaw_forward", "Jaw forward", "jaw", "jawForward"),
 ]
 FACE_MEASURES = {"intensity": "bs_mean", "movement": "bs_motion"}
+# body metric of the page: mean over time of the joint speed (distance travelled per second, in arm lengths); the same
+# kind of average as the face movement (mean |dweight|/dt) and the voice volume (mean energy)
+BODY_METRIC = "pos_norm_mean"
 # ordine di visualizzazione: scelto perche' i colori delle emozioni vicine restino distinguibili (validato anche per daltonici)
 EMOTION_ORDER = [(1, "happiness"), (3, "sadness"), (2, "anger"), (5, "surprise"), (6, "fear"), (7, "disgust"), (4, "contempt")]
 MENU_ACTOR, MENU_SECONDS, MENU_FPS = 1, 6.0, 15
@@ -64,7 +67,7 @@ def body_speeds(C, ids):
     """speed[parte][codice][attore] (codice 0 = neutro) e ratio[parte][codice][attore] per le emozioni."""
     speed, ratio = {}, {}
     for pid, _, groups in BODY_PARTS:
-        speed[pid] = {e: {s: mean([C[("pos_norm_median", s, e, g)]["mean"] for g in groups]) for s in ids}
+        speed[pid] = {e: {s: mean([C[(BODY_METRIC, s, e, g)]["mean"] for g in groups]) for s in ids}
                       for e in range(8)}
         ratio[pid] = {e: {s: r4(speed[pid][e][s] / speed[pid][0][s]) for s in ids} for e in range(1, 8)}
         speed[pid] = {e: {s: r4(v) for s, v in row.items()} for e, row in speed[pid].items()}
@@ -79,7 +82,7 @@ def body_recordings(C, ids):
         for code in range(8):
             recordings[pid][code] = {}
             for sp in ids:
-                members = [{v["seq"]: v["v"] for v in C[("pos_norm_median", sp, code, g)]["values"]} for g in groups]
+                members = [{v["seq"]: v["v"] for v in C[(BODY_METRIC, sp, code, g)]["values"]} for g in groups]
                 keys = set(members[0])
                 if any(set(m) != keys for m in members):
                     raise ValueError("Recording groups disagree: %s, actor %s, emotion %s" % (pid, sp, code))
@@ -101,7 +104,7 @@ def menu_loops(root):
         seqs = [r for r in csv.DictReader(f) if int(r["speaker"]) == MENU_ACTOR]
     val = {}
     for r in grp:
-        val.setdefault(int(r["seq"]), {})[r["group"]] = float(r["pos_norm_median"])
+        val.setdefault(int(r["seq"]), {})[r["group"]] = float(r[BODY_METRIC])
     whole = {n: np.mean([np.mean([v[g] for g in gs]) for _, _, gs in BODY_PARTS]) for n, v in val.items()}
     loops = {}
     for code, name in EMOTION_ORDER:
@@ -169,7 +172,7 @@ def main():
                 e: {s: C[(metric, s, e, unit)]["values"] for s in ids} for e in range(8)}
             for base, key in (("neutral", "ratio"), ("others", "ratio_other")):
                 face[mname][base][mid] = {e: {s: r4(C[(metric, s, e, unit)].get(key)) for s in ids} for e in emos}
-    counts = {s: {e: C[("pos_norm_median", s, e, "testa")]["n"] for e in [0] + emos} for s in ids}
+    counts = {s: {e: C[(BODY_METRIC, s, e, "testa")]["n"] for e in [0] + emos} for s in ids}
 
     obj = {
         "source": "processed/d3_summary.json (corsa v3)",

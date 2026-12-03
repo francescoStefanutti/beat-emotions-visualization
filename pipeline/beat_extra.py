@@ -37,6 +37,7 @@ import beat_preprocess as pb
 
 FACE_PREFIXES = ["brow", "cheek", "eye", "jaw", "mouth", "nose"]   # verificati sui 51 nomi ARKit
 BODY_METRICS = {   # definizioni in beat_preprocess.py (passo di 1/30 s; bacino e gambe nel mondo)
+    "pos_norm_mean": ("corpo", "Velocita' di posizione normalizzata, media nel tempo (metrica usata dalla pagina web)", "lunghezze d'arto/s"),
     "pos_norm_median": ("corpo", "Velocita' di posizione normalizzata, mediana nel tempo", "lunghezze d'arto/s"),
     "ang_median": ("corpo", "Velocita' angolare locale, mediana nel tempo", "gradi/s"),
 }

@@ -214,8 +214,11 @@ similar across emotions (words/s ratio 0.96–1.09), so movement differences are
    between local rotations at t and t+4 × 30. Frame-to-frame speeds were dominated by capture jitter (up to 38 % of the
    median) and created a false result.
 4. Position speed divided by the right arm length → **arm lengths per second** (cancels in ratios to the same actor).
-5. Per joint: **median over time** (`pos_norm_median`, the default metric); also mean and 90th percentile (main
-   conclusions hold with both). Per group: mean over its joints. `Spine` position and the 15 constant-rotation joints
+5. Per joint: **mean over time** (`pos_norm_mean`, the metric of the page since 3 Dec: distance travelled per second;
+   the same kind of average as face movement and voice volume, and consistent with the Over time bins, whose average
+   now gives back the recording value). The median over time (`pos_norm_median`, used until 3 Dec) is still in
+   `d3_summary.json`; the conclusions are the same with both (largest change ~0.08, e.g. hands in happiness x1.35 ->
+   x1.27). With the median, the Over time series sat x1.4-1.8 above x1 even in neutral (mean/median of speed). Per group: mean over its joints. `Spine` position and the 15 constant-rotation joints
    are NaN and excluded.
 
 **Joint groups** (data id in Italian → meaning)
@@ -325,6 +328,9 @@ coordinates, front view).
   divides by the chosen reference and leaves out actors without one. Averaged over a recording, the series give back
   the per-recording `bs_mean` / `bs_motion` (checked on all 70 recordings: max difference 5e-6). The followed actor's
   skeleton still plays (head highlighted).
+- Room view (3 Dec): left of the voice strip, the followed actor's pelvis seen from above (`hips_xz` in
+  `skel_<emotion>_<actor>.js`, world frame, centred on the actor's mean position), same 2 m x 2 m scale for every actor,
+  synced with the playhead: grey = whole reading, colored = path so far, dot = now.
 - Voice volume (3 Dec): a gray strip under the Over time chart (body and face), same x axis, zoom and playhead.
   `voice_<emotion>.js` = audio RMS per 0.1 s on sophie's timeline + each actor's neutral reference (mean RMS of
   the 24 neutral recordings) and other-emotion reference (mean over the other 6 emotions). Linear axis, 0 = silence.
@@ -381,7 +387,8 @@ returning to Body restores its previous chart. The hash is updated after each re
 Indicative, not strong statistics (6–9 recordings per cell). Exact values: `d3_summary.json`.
 - **Main finding**: the same emotion produces very different motor behaviour across actors, and baselines differ by up
   to ~4× in neutral → always compare an actor with themself.
-- Body, median across speakers of the ratio to neutral (`pos_norm_median`; in brackets speakers above ×1):
+- Body, median across speakers of the ratio to neutral (numbers below from `pos_norm_median`; with `pos_norm_mean`, used
+  by the page, they change by at most ~0.08 and the conclusions are the same; in brackets speakers above ×1):
   happiness ≈ ×1.30–1.41 everywhere (8–9/10); sadness ×0.69–0.83 (0–2/10); surprise ×1.2–1.27 except hands (×1.04);
   fear: head/trunk ×1.1, hands ×0.88–0.94, pelvis/legs ×1.17–1.24; anger: hands ×1.10–1.14 but pelvis/legs ×0.86–0.88
   (more gesturing, less moving around — interpretation is a hypothesis); contempt and disgust ≈ ×0.9–1.1.
@@ -490,8 +497,8 @@ deliverable format and deadline.
 | recording / sequence / seq | one BEAT take; `speaker:seq`, e.g. `1:79` |
 | ratio to neutral | emotion mean / neutral mean of the same actor, part (or group) and metric |
 | ratio to other emotions (`ratio_other`) | emotion mean / mean of the other 6 emotions of the same actor |
-| typical speed | median over time of the joint speed, averaged over the joints of a group / part |
+| average speed | mean over time of the joint speed (distance per second), averaged over the joints of a group / part |
 | middle half of the actors | 25th–75th percentile band across the 10 actors |
 | block effect | neutral recorded first, separately from the emotions |
-| `pos_norm_median` | body metric: median position speed in arm lengths per second |
+| `pos_norm_mean` | body metric of the page: mean position speed in arm lengths per second (`pos_norm_median`: the median, kept for comparison) |
 | `bs_mean`, `bs_motion` | face metrics: mean weight ("intensity"), mean change per second ("movement") |

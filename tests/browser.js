@@ -40,6 +40,26 @@
     assert(e.d.getElementById('home-intro').hidden,'Intro remains on emotion page');
     assert(!/speed in neutral|where the arm attaches|measured in the room/.test(e.d.getElementById('plot-title').textContent),'Verbose title remains');
   });
+  await load('index.html#menu');
+  await check('Home overview: 7×5 cells of actor ratios, follow an actor, open a cell',async function () {
+    var e=env(), D=e.w.VIZ1_DATA;
+    assert(!e.d.getElementById('screen-overview').hidden,'Overview hidden on the home page');
+    assert(e.d.querySelectorAll('.overview-cell').length===35 && e.d.querySelectorAll('.ov-dot').length===350,'Overview cells or dots missing');
+    assert(!e.d.querySelector('#overview-chart [transform*="NaN"], #overview-chart [x*="NaN"]'),'Invalid overview coordinates');
+    var sel=e.d.getElementById('overview-actor'); sel.value='1'; sel.dispatchEvent(new e.w.Event('change'));
+    var on=[].filter.call(e.d.querySelectorAll('.ov-dot'),function (n) { return n.getAttribute('opacity')==='1'; });
+    assert(on.length===35 && on.every(function (n) { return n.__data__.id===1; }),'Following an actor does not highlight only their dots');
+    assert([].every.call(e.d.querySelectorAll('.ov-count'),function (t) { return t.getAttribute('visibility')==='hidden'; }),'k/10 counts still shown while following');
+    var dot2=e.d.querySelector('.ov-dot'); dot2.dispatchEvent(new e.w.MouseEvent('click',{bubbles:true}));
+    assert(e.w.location.hash==='#menu' && sel.value===String(dot2.__data__.id),'Clicking a dot should follow that actor, not open the cell');
+    dot2.dispatchEvent(new e.w.MouseEvent('click',{bubbles:true}));
+    assert(sel.value==='' && e.d.querySelector('.ov-count').getAttribute('visibility')==='visible','Second click does not stop following');
+    var cell=e.d.querySelectorAll('.overview-cell')[2*5+3], d=cell.querySelector('.ov-dot').__data__;
+    assert(Math.abs(d.v-D.body.ratio.hands[D.emotions[2].code][d.id])<1e-12,'Overview value differs from the export');
+    cell.dispatchEvent(new e.w.MouseEvent('click',{bubbles:true})); await wait(650);
+    assert(e.w.location.hash.indexOf(D.emotions[2].name+'?part=hands&chart=ratio')===1,'Cell does not open the ratio detail');
+    assert(e.d.getElementById('screen-overview').hidden,'Overview still visible in the detail view');
+  });
   await load('index.html#anger?part=hands&chart=speed&with=sadness');
   await check('Ubuntu across headings, controls and chart labels',async function () {
     await env().d.fonts.ready;
@@ -202,10 +222,11 @@
     assert(e.d.querySelectorAll('#time-voice path').length>=3 && !e.d.querySelector('#time-voice path[d*="NaN"]'),'Voice strip not drawn');
     assert(V.actors['7'].rms.length===Math.round(e.w.VIZ1_TIME.anger.duration/V.dt),'Voice series not on the body timeline');
     var sel=e.d.getElementById('time-voice-ref'); sel.value='neutral'; sel.dispatchEvent(new e.w.Event('change')); await wait(200);
-    assert(e.d.getElementById('time-voice').textContent.includes('level in neutral'),'Voice reference label not updated');
+    assert(e.d.getElementById('time-legend').textContent.includes('neutral (voice)') && e.d.getElementById('time-voice').textContent.includes('Voice volume'),'Voice reference label not updated');
     key(e.d.getElementById('time-chart'),'End'); await wait(100);
     var heads=[e.d.querySelector('#time-chart line[stroke-opacity="0.8"]'),e.d.querySelector('#time-voice line[stroke-opacity="0.8"]')];
     assert(heads[0].getAttribute('x1')===heads[1].getAttribute('x1'),'Voice playhead not in sync with the chart');
+    assert(e.d.querySelectorAll('#time-room path').length===2 && e.d.querySelector('#time-room circle') && !e.d.querySelector('#time-room [d*="NaN"]'),'Room view (pelvis seen from above) not drawn');
   });
   await check('Legacy face address redirects to the integrated view without old Body tab',async function () {
     await load('face.html'); var e=env();

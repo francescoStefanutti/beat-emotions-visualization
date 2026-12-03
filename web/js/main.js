@@ -33,6 +33,10 @@
     S.view = 'body'; S.plot = bodyPlot; go('emotion'); window.scrollTo(0,0);
   });
   var timeView = initTimeView(tip,hideTip);
+  initOverview(el('screen-overview'),{data:D,tip:tip,hideTip:hideTip,onOpen:function (code,part) {
+    S.primary=code; S.compare=[]; S.hover=null; S.pinned=null;
+    S.view='body'; S.part=part; S.plot='ratio'; bodyPlot='ratio'; go('emotion'); window.scrollTo(0,0);
+  }});
   function setHash(h) { try { history.replaceState(null,'','#'+h); } catch (e) {} }
   function syncHash() {
     if (S.screen !== 'emotion') { setHash('menu'); return; }
@@ -70,7 +74,8 @@
   function go(screen) {
     S.screen=screen; S.hover=null;
     el('screen-menu').hidden=screen!=='menu'; el('screen-emotion').hidden=screen!=='emotion';
-    el('home-intro').hidden=screen!=='menu';
+    el('home-intro').hidden=screen!=='menu'; el('screen-overview').hidden=screen!=='menu';
+    document.body.classList.toggle('home',screen==='menu');   // the home page is centered
     if(screen==='menu') { menu.start(); timeView.hide(); } else menu.stop();
     closeAdd(); hideTip(); render(); syncHash();
   }
@@ -135,7 +140,7 @@
     if(S.view==='body') {
       var part=B.parts.find(function (p) { return p.id===S.part; });
       return {title:(S.part==='legs' ? 'Legs' : part.label)+' ('+PART_TEXT[S.part]+')', values:B.speed[S.part], ratios:B.ratio[S.part],
-        recordings:B.recordings[S.part], unit:'arm lengths/s', label:'typical speed (arm lengths/s, log scale)',
+        recordings:B.recordings[S.part], unit:'arm lengths/s', label:'average speed (arm lengths/s, log scale)',
         reference:function (code,id) { return B.speed[S.part][0][id]; }};
     }
     var move=F.movements.find(function (m) { return m.id===S.move; });
@@ -199,7 +204,7 @@
       onPick:function (id) { S.pinned=S.pinned===id ? null : id; S.hover=null; hideTip(); renderPlot(); syncHash(); }});
     var how='One dot = one actor; band = middle half of actors; thick line = median. Hover to follow; click for recordings.';
     if(!valuesMode)how+=' ×1 = reference, ×2 = twice as much, ×0.5 = half.';
-    var measured=S.view==='body' ? 'Typical joint speed, averaged across recordings.' : S.measure==='intensity' ? 'Average facial weight (0–1).' : 'How fast facial weights change.';
+    var measured=S.view==='body' ? 'Average joint speed over each recording (distance travelled per second), averaged across recordings.' : S.measure==='intensity' ? 'Average facial weight (0–1).' : 'How fast facial weights change.';
     if(!valuesMode && S.view==='face')measured+=' Actors with a near-zero reference are omitted.';
     el('how').innerHTML='<p><b>How to read it.</b> '+how+'</p><p><b>What is measured.</b> '+measured+'</p>';
   }
@@ -231,11 +236,12 @@
   function renderTime() {
     el('plot-title').textContent=chartData().title;
     var face=S.view==='face', ref=face && S.baseline==='others' ? 'other emotions' : 'neutral';
-    timeView.show(EMO[S.primary].name,face ? {view:'face',move:S.move,measure:S.measure,baseline:S.baseline} : {view:'body',part:S.part},color(S.primary));
+    var title=face ? F.movements.find(function (m) { return m.id===S.move; }).label+' · '+S.measure : 'Movement speed · '+B.parts.find(function (p) { return p.id===S.part; }).label;
+    timeView.show(EMO[S.primary].name,face ? {view:'face',move:S.move,measure:S.measure,baseline:S.baseline,title:title} : {view:'body',part:S.part,title:title},color(S.primary));
     el('how').innerHTML='<p><b>How to read it.</b> Same words aligned across actors. ×1 = '+(face ? (S.baseline==='others' ? 'the actor’s own level in the other emotions' : 'the actor’s own neutral level') : 'each actor’s neutral speed')+
       '. Play, click or use arrow keys to move.'+(face ? ' Actors with a near-zero reference are left out.' : '')+'</p>'+
       '<p><b>What is measured.</b> '+(face ? (S.measure==='intensity' ? 'Facial weight' : 'How fast the facial weight changes') : 'Joint speed')+
-      ' with a centered average over ~1 s. Below, in gray: voice volume (audio RMS) on the same time axis, compared only with the same actor, because microphone levels differ between actors.</p>';
+      ' with a centered average over ~1 s.</p><p><b>Voice volume (bottom chart).</b> How loud each actor speaks at every moment of the same text: 0 = silence (the pauses between words), ×1 = the actor’s usual loudness (in the other emotions, or in neutral: see the menu above), ×2 = twice as loud. Same lines as the chart above: colored = median of the 10 actors, shaded = middle half, black = the actor you follow. Each actor is compared only with themselves, because the microphone level was different for every actor.</p>';
   }
   if(!readHash())go('menu');
 })();

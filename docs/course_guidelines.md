@@ -124,7 +124,7 @@ movement *on average*, but actors differ a lot) is about variability, so this is
 
 ## 6. Aggregation choices (L3, L6, L8)
 
-- The level of aggregation changes the pattern (modifiable areal unit problem, L6). Our 5 body parts, the median over time
+- The level of aggregation changes the pattern (modifiable areal unit problem, L6). Our 5 body parts, the mean over time
   and the mean over recordings are aggregation choices: document them in the "What is measured" text and, where cheap,
   let the user go one level deeper.
 - Item reduction strategies: **aggregate**, **filter**, **navigate** (L6, L8). "Search, show context, expand on demand"

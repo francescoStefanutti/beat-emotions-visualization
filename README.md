@@ -82,7 +82,7 @@ python pipeline/export_web_voice_time.py
 ## How the numbers are made (short version)
 
 - Speed of each joint over a step of 1/30 s, in arm lengths per second. Arms, hands and head are measured relative to the pelvis (gestures); pelvis and legs in the room (moving around).
-- One number per recording: the median speed over time, averaged over the joints of a body part.
+- One number per recording: the mean speed over time (distance travelled per second), averaged over the joints of a body part. The same kind of average is used for the face (mean change per second) and the voice (mean energy).
 - Comparison with the same actor's neutral recordings, because actors differ a lot (up to 4 times) even when neutral.
 - The results were recomputed with independent code (`beat_verify.py` and a second implementation): no differences beyond rounding.
 

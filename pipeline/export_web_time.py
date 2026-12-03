@@ -32,7 +32,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import beat_preprocess as pb   # noqa: E402
 import beat_extra as ex    # noqa: E402
-from export_web_data import BODY_PARTS, EMOTION_ORDER   # noqa: E402
+from export_web_data import BODY_METRIC, BODY_PARTS, EMOTION_ORDER   # noqa: E402
 
 RECORDINGS = {1: 71, 2: 74, 3: 83, 4: 91, 5: 96, 6: 108, 7: 113}   # scelte: tutti e 10 completi, allineamento migliore
 REF_ACTOR = 7                     # sophie
@@ -102,6 +102,9 @@ def part_series(root, sp, stem, neutral_speed):
     F = Q[idx][:, keep, :2]
     F[..., 0] -= F[:, :1, 0].mean()
     skel = {"fps": SKEL_FPS, "joints": [[names[i], parent(i)] for i in keep], "frames": np.round(F).astype(int).reshape(len(F), -1).tolist()}
+    # pelvis seen from above (x = the actor's right-left, z = towards the front), centred on its mean position
+    # (canonical_world), same frames as the skeleton: where the actor stands and walks in the room
+    skel["hips_xz"] = np.round(Q[idx][:, 0][:, [0, 2]]).astype(int).reshape(-1).tolist()
     return series, n_bins * DT, skel
 
 
@@ -127,7 +130,7 @@ def main():
         obj = {"emotion": ename, "code": code, "recording": n, "ref_actor": REF_ACTOR, "dt": DT, "duration": round(ref_dur, 2),
                "smooth_s": SMOOTH_BINS * DT, "words": [[round(t0, 2), round(t1, 2), w] for t0, t1, w in ref_words], "actors": {}}
         for sp, name in actors:
-            neutral = {pid: float(np.mean([C[("pos_norm_median", sp, 0, g)]["mean"] for g in gs])) for pid, _, gs in BODY_PARTS}
+            neutral = {pid: float(np.mean([C[(BODY_METRIC, sp, 0, g)]["mean"] for g in gs])) for pid, _, gs in BODY_PARTS}
             series, act_dur, skel = part_series(root, sp, stems[sp], neutral)
             pts, cover = anchors(ref_words, words_of(pb.seq_path(root, sp, stems[sp], "TextGrid")))
             t_act = warp(grid, pts, act_dur)

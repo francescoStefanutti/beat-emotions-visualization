@@ -183,7 +183,7 @@ svg .data { font-family: var(--font-data); font-size: 11px; }
 .follow { display: inline-flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-s); color: var(--muted); }
 .time-row { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 0.7rem; align-items: stretch; }
 .time-skel { width: 100%; height: auto; background: var(--surface); border-radius: var(--r-m); }
-@media (max-width: 40rem) { .time-row { grid-template-columns: 1fr; } .time-skel { max-width: 11rem; justify-self: center; } .time-voice-spacer { display: none; } }
+@media (max-width: 40rem) { .time-row { grid-template-columns: 1fr; } .time-skel { max-width: 11rem; justify-self: center; } .time-voice-spacer { display: none; } #time-room { max-width: 11rem; justify-self: center; } }
 .time-words { font-size: var(--fs-m); min-height: 1.6rem; color: var(--muted); }
 .time-words b { color: var(--ink); background: var(--soft); border-radius: 4px; padding: 0 0.2rem; }
 .time-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); font-size: var(--fs-s); color: var(--muted); align-items: center; }
@@ -221,3 +221,20 @@ button, input, select, textarea { font-family: var(--font-body); }
 
 .view-switch { margin-left: auto; }
 @media (max-width: 30rem) { .view-switch { margin-left: 0; } }
+
+/* ---------------------------------------------------------------- home overview: emotions x body parts */
+.overview { display: grid; gap: var(--sp-2); margin-top: var(--sp-5); }
+.overview-head { display: grid; gap: var(--sp-1); max-width: 70ch; }
+.overview-head h2 { font-size: var(--fs-l); }
+.overview .cell-bg { fill: var(--surface); stroke: var(--line); }
+.overview-cell { cursor: pointer; outline: none; }
+.overview-cell:hover .cell-bg, .overview-cell:focus-visible .cell-bg { stroke: var(--ink); stroke-width: 1.5; }
+/* home page: everything centered, lines wrap evenly */
+body.home header.top { justify-items: center; text-align: center; }
+body.home .lead { max-width: 60ch; text-wrap: balance; }
+.overview-head { justify-items: center; text-align: center; max-width: none; }
+.overview-head .hint { text-wrap: balance; }
+/* text uses the full width of the content column (72rem) instead of a narrow reading column */
+.lead, body.home .lead, .how, .recording-detail, .overview-head .hint { max-width: none; text-wrap: wrap; }
+/* wider page on large screens: header and content use up to 96rem */
+header.top, main { max-width: 96rem; }
