@@ -32,6 +32,16 @@
     S.primary = code; S.compare = []; S.hover = null; S.pinned = null;
     S.view = 'body'; S.plot = bodyPlot; go('emotion'); window.scrollTo(0,0);
   });
+  var homeStage=el('home-stage');
+  function fitStickyMenu() {
+    // Let a tall menu scroll into view before the analysis page covers it.
+    var height=homeStage.offsetHeight;
+    el('content').style.setProperty('--menu-screen-height', height+'px');
+    homeStage.style.setProperty('--menu-sticky-top', Math.min(0, window.innerHeight-height)+'px');
+  }
+  new ResizeObserver(fitStickyMenu).observe(homeStage);
+  window.addEventListener('resize',fitStickyMenu);
+
   var timeView = initTimeView(tip,hideTip);
   var projections = initMovementProfiles(el('screen-projections'), {onChange:function () { if(S.screen==='menu')syncHash(); }});
   initOverview(el('screen-overview'),{data:D,tip:tip,hideTip:hideTip,onOpen:function (code,part) {
@@ -81,16 +91,53 @@
   }
   window.addEventListener('hashchange',function () { if(!readHash())go('menu'); });
   function go(screen) {
+    if (coverFrame) stopCoverScroll();
     S.screen=screen; S.hover=null;
     el('screen-menu').hidden=screen!=='menu'; el('screen-emotion').hidden=screen!=='emotion';
-    el('home-intro').hidden=screen!=='menu'; el('screen-overview').hidden=screen!=='menu';
-    el('screen-projections').hidden=screen!=='menu';
+    el('home-intro').hidden=screen!=='menu'; el('home-analysis').hidden=screen!=='menu';
+    el('analysis-navigation').hidden=screen!=='menu';
     el('projection-tip').hidden=true;
     document.body.classList.toggle('home',screen==='menu');   // the home page is centered
-    if(screen==='menu') { menu.start(); timeView.hide(); } else menu.stop();
+    if(screen==='menu') { fitStickyMenu(); menu.start(); timeView.hide(); } else menu.stop();
     closeAdd(); hideTip(); render(); syncHash();
   }
   el('back').addEventListener('click',function () { go('menu'); });
+  var coverMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var coverFrame;
+  function stopCoverScroll() {
+    if (!coverFrame) return;
+    window.cancelAnimationFrame(coverFrame);
+    coverFrame=null;
+    document.documentElement.classList.remove('cover-scrolling');
+  }
+  function scrollCoverTo(top) {
+    stopCoverScroll();
+    if (coverMotion.matches) {
+      window.scrollTo(0,top);
+      return;
+    }
+    var start=window.scrollY, started=performance.now(), duration=950;
+    document.documentElement.classList.add('cover-scrolling');
+    function step(now) {
+      var progress=Math.min(1,(now-started)/duration);
+      var eased=progress*progress*(3-2*progress);
+      window.scrollTo(0,start+(top-start)*eased);
+      if (progress < 1) coverFrame=window.requestAnimationFrame(step);
+      else stopCoverScroll();
+    }
+    coverFrame=window.requestAnimationFrame(step);
+  }
+  window.addEventListener('wheel',stopCoverScroll,{passive:true});
+  window.addEventListener('touchstart',stopCoverScroll,{passive:true});
+  el('show-analysis').addEventListener('click',function () {
+    var analysis=el('home-analysis');
+    analysis.focus({preventScroll:true});
+    scrollCoverTo(window.scrollY+analysis.getBoundingClientRect().top);
+  });
+  el('show-menu').addEventListener('click',function () {
+    el('menu-title').focus({preventScroll:true});
+    scrollCoverTo(0);
+  });
   document.querySelector('.skip').addEventListener('click',function (ev) {
     ev.preventDefault(); el('content').focus(); el('content').scrollIntoView({block:'start'});
   });
@@ -220,7 +267,8 @@
     if(!valuesMode)how+=' ×1 = reference, ×2 = twice as much, ×0.5 = half.';
     var measured=S.view==='body' ? 'Average joint speed over each recording (distance travelled per second), averaged across recordings.' : S.measure==='intensity' ? 'Average facial weight (0–1).' : 'How fast facial weights change.';
     if(!valuesMode && S.view==='face')measured+=' Actors with a near-zero reference are omitted.';
-    el('how').innerHTML='<p><b>How to read it.</b> '+how+'</p><p><b>What is measured.</b> '+measured+'</p>';
+    el('plot-reading').textContent=how;
+    el('how').innerHTML='<p><b>What is measured.</b> '+measured+'</p>';
   }
   function render() {
     S.hover=null; hideTip(); if(S.screen!=='emotion')return;
@@ -252,9 +300,9 @@
     var face=S.view==='face', ref=face && S.baseline==='others' ? 'other emotions' : 'neutral';
     var title=face ? F.movements.find(function (m) { return m.id===S.move; }).label+' · '+S.measure : 'Movement speed · '+B.parts.find(function (p) { return p.id===S.part; }).label;
     timeView.show(EMO[S.primary].name,face ? {view:'face',move:S.move,measure:S.measure,baseline:S.baseline,title:title} : {view:'body',part:S.part,title:title},color(S.primary));
-    el('how').innerHTML='<p><b>How to read it.</b> Same words aligned across actors. ×1 = '+(face ? (S.baseline==='others' ? 'the actor’s own level in the other emotions' : 'the actor’s own neutral level') : 'each actor’s neutral speed')+
-      '. Play, click or use arrow keys to move.'+(face ? ' Actors with a near-zero reference are left out.' : '')+'</p>'+
-      '<p><b>What is measured.</b> '+(face ? (S.measure==='intensity' ? 'Facial weight' : 'How fast the facial weight changes') : 'Joint speed')+
+    el('plot-reading').textContent='Same words aligned across actors. ×1 = '+(face ? (S.baseline==='others' ? 'the actor’s own level in the other emotions' : 'the actor’s own neutral level') : 'each actor’s neutral speed')+
+      '. Play, click or use arrow keys to move.'+(face ? ' Actors with a near-zero reference are left out.' : '');
+    el('how').innerHTML='<p><b>What is measured.</b> '+(face ? (S.measure==='intensity' ? 'Facial weight' : 'How fast the facial weight changes') : 'Joint speed')+
       ' with a centered average over ~1 s.</p><p><b>Voice volume (bottom chart).</b> How loud each actor speaks at every moment of the same text: 0 = silence (the pauses between words), ×1 = the actor’s usual loudness (in the other emotions, or in neutral: see the menu above), ×2 = twice as loud. Same lines as the chart above: colored = median of the 10 actors, shaded = middle half, black = the actor you follow. Each actor is compared only with themselves, because the microphone level was different for every actor.</p>';
   }
   if(!readHash())go('menu');

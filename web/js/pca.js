@@ -17,14 +17,15 @@ function initMovementProfiles(root, cfg) {
     methodSelect.querySelector('[value="tsne"]').disabled = true;
     el('projection-availability').hidden = false;
   }
-  var map = d3.select('#pca-map'), weights = d3.select('#pca-weights');
+  var map = d3.select('#pca-map');
+  var reading = el('projection-reading'), pcaReading = reading.textContent;
   var pct = d3.format('.1%'), num = d3.format('.3f');
   function color(p) { return 'var(--emo-' + p.emotion_name + ')'; }
   function currentRun() { return TS.runs.find(function (r) { return r.perplexity === perplexity && r.seed === seed; }); }
   function coordinates(p) { return method === 'tsne' ? currentRun().coordinates[D.points.indexOf(p)] : p.scores; }
   function coordinateText(p) {
     var xy = coordinates(p), prefix = method === 'tsne' ? 't-SNE ' : 'PC';
-    return prefix + '1 ' + num(xy[0]) + ', ' + prefix + '2 ' + num(xy[1]);
+    return prefix + '1 = ' + num(xy[0]) + ', ' + prefix + '2 = ' + num(xy[1]);
   }
   if (tsneReady) {
     [[perplexitySelect, TS.perplexities], [seedSelect, TS.seeds]].forEach(function (pair) {
@@ -46,7 +47,7 @@ function initMovementProfiles(root, cfg) {
   var W = 600, H = 470, L = 58, R = 22, T = 26, B = 56, cw = W - L - R, ch = H - T - B;
   var x = d3.scaleLinear().range([L, W - R]), y = d3.scaleLinear().range([H - B, T]);
   var axes = map.append('g').attr('class', 'projection-axes');
-  function axis(g) { g.select('.domain').remove(); g.selectAll('line').attr('stroke', 'var(--line)'); g.selectAll('text').attr('class', 'pca-tick'); }
+  function axis(g) { g.select('.domain').remove(); g.selectAll('line').attr('stroke', 'var(--line)'); g.selectAll('text').attr('class', 'data'); }
   var dots = map.append('g').selectAll('g').data(D.points, function (p) { return p.actor + '|' + p.emotion; }).join('g')
     .attr('class', 'pca-point').attr('role', 'button').attr('tabindex', function (p, i) { return i === 0 ? 0 : -1; })
     .attr('data-actor', function (p) { return p.actor; }).attr('data-emotion', function (p) { return p.emotion; });
@@ -68,9 +69,9 @@ function initMovementProfiles(root, cfg) {
     y.ticks(6).forEach(function (v) { grid.append('line').attr('x1', L).attr('x2', W - R).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', !tsne && v === 0 ? 'var(--mark)' : 'var(--line)'); });
     axes.append('g').attr('transform', 'translate(0,' + (H - B) + ')').call(d3.axisBottom(x).ticks(6)).call(axis);
     axes.append('g').attr('transform', 'translate(' + L + ',0)').call(d3.axisLeft(y).ticks(6)).call(axis);
-    axes.append('text').attr('class', 'pca-label').attr('x', L + cw / 2).attr('y', H - 12).attr('text-anchor', 'middle')
+    axes.append('text').attr('class', 'axis-label').attr('x', L + cw / 2).attr('y', H - 12).attr('text-anchor', 'middle')
       .text(tsne ? 't-SNE 1 (arbitrary units)' : 'PC1 (' + pct(D.explained[0]) + ' of variation)');
-    axes.append('text').attr('class', 'pca-label').attr('transform', 'translate(16,' + (T + ch / 2) + ') rotate(-90)').attr('text-anchor', 'middle')
+    axes.append('text').attr('class', 'axis-label').attr('transform', 'translate(16,' + (T + ch / 2) + ') rotate(-90)').attr('text-anchor', 'middle')
       .text(tsne ? 't-SNE 2 (arbitrary units)' : 'PC2 (' + pct(D.explained[1]) + ' of variation)');
     // Keep point nodes/focus. Switch immediately: interpolated paths have no scientific meaning.
     dots.attr('transform', function (p) { var xy = coordinates(p); return 'translate(' + x(xy[0]) + ',' + y(xy[1]) + ')'; })
@@ -79,7 +80,7 @@ function initMovementProfiles(root, cfg) {
     methodSelect.value = method; perplexitySelect.value = perplexity; seedSelect.value = seed;
     el('map-title').textContent = tsne ? 'Movement profiles · t-SNE' : 'Movement profiles · PCA';
     el('pca-variance').textContent = tsne ? 't-SNE · 70 profiles · exploratory map' : 'PC1 + PC2 retain ' + pct(D.explained[0] + D.explained[1]) + ' of the variation.';
-    el('projection-reading').textContent = tsne ? 't-SNE emphasizes local neighbors. Color identifies emotion. Compare several settings: separated islands alone do not establish emotion groups. Orientation and scale can change between runs.' : 'Nearby points have similar profiles in this two-dimensional projection. Color identifies emotion. Positive and negative weights show how each measure enters a component.';
+    reading.textContent = tsne ? 't-SNE emphasizes local neighbors. Each point is one actor in one emotion. Orientation and scale can change between runs.' : pcaReading;
     if (tsne) {
       var r = currentRun();
       el('tsne-quality').textContent = 'Trustworthiness (5 neighbors): ' + num(r.trustworthiness) + '. Original neighbors retained: ' + pct(r.neighbor_retention) + '. Seed agreement: ' + pct(r.seed_neighbor_agreement) + '.';
@@ -88,29 +89,19 @@ function initMovementProfiles(root, cfg) {
     hovered = null; tip.hidden = true;
   }
 
-  // Two aligned, signed weight plots; both use [-1,1], with a zero reference (L2/L4).
-  var wx = [d3.scaleLinear().domain([-1, 1]).range([124, 252]), d3.scaleLinear().domain([-1, 1]).range([286, 414])];
+  // Position on the same signed scale for both components (L2).
+  var weightPosition = d3.scaleLinear().domain([-1, 1]).range([0, 100]);
   D.features.forEach(function (f, i) {
-    var cy = 84 + i * 36;
-    weights.append('text').attr('x', 112).attr('y', cy + 4).attr('text-anchor', 'end').attr('class', 'pca-label').text(f.label);
-    wx.forEach(function (scale, k) {
-      var value = D.components[k][i];
-      weights.append('line').attr('x1', scale(-1)).attr('x2', scale(1)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--line)');
-      weights.append('line').attr('x1', scale(0)).attr('x2', scale(value)).attr('y1', cy).attr('y2', cy).attr('stroke', 'var(--ink)').attr('stroke-width', 2);
-      var mark = weights.append('circle').attr('class', 'pca-weight').attr('cx', scale(value)).attr('cy', cy).attr('r', 4)
-        .attr('fill', k === 0 ? 'var(--ink)' : 'var(--surface)').attr('stroke', 'var(--ink)').attr('stroke-width', 1.5);
-      mark.append('title').text(f.label + ', PC' + (k + 1) + ': ' + num(value));
+    var row = d3.select(el('pca-weight-values').insertRow());
+    row.append('th').attr('scope', 'row').text(f.label);
+    D.components.slice(0, 2).forEach(function (component) {
+      var weight = component[i];
+      var cell = row.append('td').append('span').attr('class', 'pca-weight-cell');
+      cell.append('span').attr('class', 'pca-weight-track').attr('aria-hidden', 'true')
+        .style('--weight-position', weightPosition(weight) + '%')
+        .append('span').attr('class', 'pca-weight-dot');
+      cell.append('span').text(num(weight));
     });
-  });
-  wx.forEach(function (scale, k) {
-    weights.append('text').attr('x', scale(0)).attr('y', 40).attr('text-anchor', 'middle').attr('class', 'pca-label').text('PC' + (k + 1));
-    weights.append('line').attr('x1', scale(0)).attr('x2', scale(0)).attr('y1', 60).attr('y2', 398).attr('stroke', 'var(--mark)');
-    weights.append('g').attr('transform', 'translate(0,410)').call(d3.axisBottom(scale).tickValues([-1, 0, 1])).call(axis);
-  });
-  weights.append('text').attr('class', 'pca-label').attr('x', 272).attr('y', 454).attr('text-anchor', 'middle').text('Component weight');
-  D.features.forEach(function (f, i) {
-    var row = el('pca-weight-values').insertRow();
-    [f.label, num(D.components[0][i]), num(D.components[1][i])].forEach(function (value) { row.insertCell().textContent = value; });
   });
 
   function showTip(ev, p) {

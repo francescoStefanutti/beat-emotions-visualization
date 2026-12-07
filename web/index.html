@@ -10,105 +10,106 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <!-- ?v=N after local files: raise it when the code changes, so the browser does not reuse an old copy -->
-<link rel="stylesheet" href="style.css?v=27">
-<link rel="stylesheet" href="pca.css?v=7">
+<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="pca.css?v=25">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <h1>How emotions change movement</h1>
-  <p class="lead" id="home-intro">BEAT dataset · 10 actors performing 7 emotions. How movement changes compared with each actor’s neutral recordings.</p>
-</header>
-
 <main id="content" tabindex="-1">
-  <section id="screen-menu" class="stage" aria-labelledby="menu-title">
-    <div class="stage-inner">
-      <p class="stage-eyebrow">Character select</p>
-      <h2 id="menu-title" class="stage-title">Choose an emotion</h2>
-      <div id="cards" class="cards"></div>
-      <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button></div>
-    </div>
-  </section>
-
-  <section id="screen-overview" class="overview"></section>
-
-  <section id="screen-projections" class="pca-page home-projections" aria-labelledby="profiles-title">
-    <header class="projection-intro">
-      <h2 id="profiles-title">How do movement profiles differ?</h2>
-      <p class="lead">Nine body measures, mapped into two dimensions with PCA or t-SNE. Each point is one actor in one emotion.</p>
+  <div id="home-stage">
+    <header class="top">
+      <h1>How emotions change movement</h1>
+      <p class="lead" id="home-intro">BEAT dataset · 10 actors performing 7 emotions. How movement changes compared with each actor’s neutral recordings.</p>
     </header>
-  <p id="pca-status" role="status">Loading movement profiles…</p>
-  <p id="projection-availability" role="status" hidden>t-SNE data are missing or out of date. Reload the page; PCA remains available.</p>
-  <div id="pca-content" hidden>
-    <div class="pca-controls">
-      <label>Projection <select id="projection-method" name="method"><option value="pca">PCA</option><option value="tsne">t-SNE</option></select></label>
-      <label>Follow actor <select id="pca-actor" name="actor"><option value="">All actors</option></select></label>
-      <label>Highlight emotion <select id="pca-emotion" name="emotion"><option value="">All emotions</option></select></label>
-      <button id="pca-reset" class="back" type="button">Clear highlights</button>
-      <p id="pca-variance" class="hint" aria-live="polite"></p>
-    </div>
-    <div id="pca-legend" class="pca-legend" aria-label="Emotion colors"></div>
-    <div class="pca-layout">
-      <section aria-labelledby="map-title">
-        <h3 id="map-title">Movement profiles</h3>
-        <p class="hint">70 points. Hover to follow an actor; click to keep them highlighted.</p>
-        <div class="pca-scroll" role="region" aria-label="Movement profiles chart, scroll horizontally on small screens" tabindex="0">
-          <svg id="pca-map" class="plot" viewBox="0 0 600 470" role="group" aria-label="Movement profiles. Tab to a point; arrow keys explore, Enter selects, Escape clears."></svg>
-        </div>
-        <p class="hint pca-phone-hint">Scroll horizontally to see the full chart.</p>
-      </section>
-      <section id="pca-weights-panel" aria-labelledby="weights-title">
-        <h3 id="weights-title">What makes each component?</h3>
-        <p class="hint">Weights applied to the nine standardized measures.</p>
-        <div class="pca-scroll" role="region" aria-label="Component weights chart, scroll horizontally on small screens" tabindex="0">
-          <svg id="pca-weights" class="plot" viewBox="0 0 430 470" role="img" aria-label="Signed weights for PC1 and PC2, by body group"></svg>
-        </div>
-        <p class="hint pca-phone-hint">Scroll horizontally to see all weights.</p>
-        <details class="pca-weight-values"><summary>Component weight values</summary>
-          <table class="recording-table"><thead><tr><th scope="col">Body group</th><th scope="col">PC1</th><th scope="col">PC2</th></tr></thead><tbody id="pca-weight-values"></tbody></table>
-        </details>
-      </section>
-      <section id="tsne-panel" aria-labelledby="tsne-title" hidden>
-        <h3 id="tsne-title">Does the pattern hold?</h3>
-        <p class="hint">Compare neighborhood sizes and random starts. All 70 profiles stay in each fit.</p>
-        <div class="pca-controls tsne-controls">
-          <label>Perplexity <select id="tsne-perplexity" name="perplexity" aria-describedby="tsne-perplexity-help"></select></label>
-          <label>Random seed <select id="tsne-seed" name="seed"></select></label>
-        </div>
-        <p id="tsne-perplexity-help" class="hint">Perplexity sets the effective neighborhood size; it is not a number of clusters.</p>
-        <p id="tsne-quality" class="hint" aria-live="polite"></p>
-        <p class="hint">Axes have arbitrary units. Gaps and cluster sizes do not measure emotion differences. t-SNE has no component weights or explained-variance percentage.</p>
-        <details class="pca-weight-values"><summary>Quality checks for all 9 runs</summary>
-          <p id="tsne-quality-help" class="hint">Trustworthiness penalizes false neighbors (1 is best). Retained neighbors: fraction of the original 5 nearest neighbors still among the 5 nearest on the map. Seed agreement compares map neighbors across starts at the same perplexity. These are diagnostics, not confidence levels.</p>
-          <div class="scroll" role="region" aria-label="t-SNE quality table, scroll horizontally for all checks" tabindex="0"><table class="recording-table" aria-describedby="tsne-quality-help"><caption>Quality across 9 runs</caption>
-            <thead><tr><th scope="col">Perplexity</th><th scope="col">Seed</th><th scope="col">KL loss</th><th scope="col">Trustworthiness (5)</th><th scope="col">Retained neighbors (5)</th><th scope="col">Seed agreement (5)</th><th scope="col">Iterations</th></tr></thead>
-            <tbody id="tsne-runs"></tbody>
-          </table></div>
-          <p class="hint">Scroll the table horizontally for all checks.</p>
-          <p class="hint">Compare KL loss only at the same perplexity. Runs marked “limit” reached 3,000 iterations. Default: perplexity 15, lowest KL among its 3 starts. Fits use all 9 inputs and no emotion labels.</p>
-        </details>
-      </section>
-    </div>
-    <div class="how pca-how">
-      <p><b>How to read it.</b> <span id="projection-reading">Nearby points have similar profiles in this two-dimensional projection. Color identifies emotion. Positive and negative weights show how each measure enters a component.</span></p>
-      <p><b>What is measured.</b> For each body group: log₂(mean emotion speed / the same actor’s mean neutral speed), standardized across all 70 profiles. Zero does not mean neutral.</p>
-      <p>Highlighting keeps the current fit and axes fixed. The map summarizes variation; it does not prove that emotions form separate groups.</p>
-    </div>
-    <section class="pca-details" aria-labelledby="detail-title">
-      <h3 id="detail-title">Behind a point</h3>
-      <p id="pca-selection" aria-live="polite">Select a point to inspect its nine measurements.</p>
-      <div id="pca-detail" hidden>
-        <a id="pca-open" href="index.html">Open this emotion and actor</a>
-        <div class="scroll"><table class="recording-table"><caption>Mean body speeds in arm lengths/s; ratio to the same actor’s neutral mean.</caption>
-          <thead><tr><th scope="col">Body group</th><th scope="col">Emotion speed</th><th scope="col">Neutral speed</th><th scope="col">Ratio</th><th scope="col">Standardized log₂ ratio</th></tr></thead>
-          <tbody id="pca-values"></tbody>
-        </table></div>
+    <section id="screen-menu" class="stage" aria-labelledby="menu-title">
+      <div class="stage-inner">
+        <p class="stage-eyebrow">Character select</p>
+        <h2 id="menu-title" class="stage-title" tabindex="-1">Choose an emotion</h2>
+        <div id="cards" class="cards"></div>
+        <div class="stage-foot"><button type="button" class="stage-play" id="stage-play">▶ Play</button></div>
       </div>
     </section>
+    <div class="cover-navigation" id="analysis-navigation" hidden>
+      <button type="button" class="back" id="show-analysis">Overview <span aria-hidden="true">&darr;</span></button>
+    </div>
   </div>
-  <noscript>Enable JavaScript to explore the projections.</noscript>
-<div id="projection-tip" class="tip" hidden></div>
-  </section>
+
+  <div id="home-analysis" role="region" aria-labelledby="overview-title" tabindex="-1" hidden>
+    <div class="cover-navigation">
+      <button type="button" class="back" id="show-menu"><span aria-hidden="true">&uarr;</span> Back</button>
+    </div>
+    <section id="screen-overview" class="overview"></section>
+
+    <section id="screen-projections" class="pca-page home-projections" aria-labelledby="profiles-title">
+      <header class="projection-intro">
+        <h2 id="profiles-title">Same emotion, different movements?</h2>
+        <p id="projection-reading" class="lead">Nearby points have similar profiles in this two-dimensional projection. Each point is one actor in one emotion. Positive and negative weights show how each measure enters a component.</p>
+      </header>
+    <p id="pca-status" role="status">Loading movement profiles…</p>
+    <p id="projection-availability" role="status" hidden>t-SNE data are missing or out of date. Reload the page; PCA remains available.</p>
+    <div id="pca-content" hidden>
+      <div class="pca-controls">
+        <label>Projection <select id="projection-method" name="method"><option value="pca">PCA</option><option value="tsne">t-SNE</option></select></label>
+        <label>Follow actor <select id="pca-actor" name="actor"><option value="">All actors</option></select></label>
+        <label>Highlight emotion <select id="pca-emotion" name="emotion"><option value="">All emotions</option></select></label>
+        <button id="pca-reset" class="back" type="button">Clear highlights</button>
+        <p id="pca-variance" class="hint" aria-live="polite"></p>
+      </div>
+      <div id="pca-legend" class="pca-legend" aria-label="Emotion colors"></div>
+      <div class="pca-layout">
+        <section aria-labelledby="map-title">
+          <h3 id="map-title">Movement profiles</h3>
+          <p class="hint">70 points. Hover to follow an actor; click to keep them highlighted.</p>
+          <div class="pca-scroll" role="region" aria-label="Movement profiles chart, scroll horizontally on small screens" tabindex="0">
+            <svg id="pca-map" class="plot" viewBox="0 0 600 470" role="group" aria-label="Movement profiles. Tab to a point; arrow keys explore, Enter selects, Escape clears."></svg>
+          </div>
+          <p class="hint pca-phone-hint">Scroll horizontally to see the full chart.</p>
+        </section>
+        <table id="pca-weights-panel" class="recording-table">
+          <caption>Component weights <span class="hint">Shared scale: &minus;1 to +1, with zero at the center.</span></caption>
+          <thead><tr><th scope="col">Body group</th><th scope="col">PC1</th><th scope="col">PC2</th></tr></thead>
+          <tbody id="pca-weight-values"></tbody>
+        </table>
+        <section id="tsne-panel" aria-labelledby="tsne-title" hidden>
+          <h3 id="tsne-title">Does the pattern hold?</h3>
+          <p class="hint">Compare neighborhood sizes and random starts. All 70 profiles stay in each fit.</p>
+          <div class="pca-controls tsne-controls">
+            <label>Perplexity <select id="tsne-perplexity" name="perplexity" aria-describedby="tsne-perplexity-help"></select></label>
+            <label>Random seed <select id="tsne-seed" name="seed"></select></label>
+          </div>
+          <p id="tsne-perplexity-help" class="hint">Perplexity sets the effective neighborhood size; it is not a number of clusters.</p>
+          <p id="tsne-quality" class="hint" aria-live="polite"></p>
+          <p class="hint">Axes have arbitrary units. Gaps and cluster sizes do not measure emotion differences. t-SNE has no component weights or explained-variance percentage.</p>
+          <details class="data-disclosure">
+            <summary>Quality checks for all 9 runs</summary>
+            <div class="data-disclosure-body">
+              <p id="tsne-quality-help" class="hint">Trustworthiness penalizes false neighbors (1 is best). Retained neighbors: fraction of the original 5 nearest neighbors still among the 5 nearest on the map. Seed agreement compares map neighbors across starts at the same perplexity. These are diagnostics, not confidence levels.</p>
+              <div class="scroll" role="region" aria-label="t-SNE quality table, scroll horizontally for all checks" tabindex="0"><table class="recording-table" aria-describedby="tsne-quality-help"><caption>Quality across 9 runs</caption>
+                <thead><tr><th scope="col">Perplexity</th><th scope="col">Seed</th><th scope="col">KL loss</th><th scope="col">Trustworthiness (5)</th><th scope="col">Retained neighbors (5)</th><th scope="col">Seed agreement (5)</th><th scope="col">Iterations</th></tr></thead>
+                <tbody id="tsne-runs"></tbody>
+              </table></div>
+              <p class="hint">Scroll the table horizontally for all checks.</p>
+              <p class="hint">Compare KL loss only at the same perplexity. Runs marked “limit” reached 3,000 iterations. Default: perplexity 15, lowest KL among its 3 starts. Fits use all 9 inputs and no emotion labels.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+      <section class="pca-details" aria-labelledby="detail-title">
+        <h3 id="detail-title">Behind a point</h3>
+        <p id="pca-selection" aria-live="polite">Select a point to inspect its nine measurements.</p>
+        <div id="pca-detail" hidden>
+          <a id="pca-open" href="index.html">Open this emotion and actor</a>
+          <div class="scroll"><table class="recording-table"><caption>Mean body speeds in arm lengths/s; ratio to the same actor’s neutral mean.</caption>
+            <thead><tr><th scope="col">Body group</th><th scope="col">Emotion speed</th><th scope="col">Neutral speed</th><th scope="col">Ratio</th><th scope="col">Standardized log₂ ratio</th></tr></thead>
+            <tbody id="pca-values"></tbody>
+          </table></div>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to explore the projections.</noscript>
+  <div id="projection-tip" class="tip" hidden></div>
+    </section>
+  </div>
 
   <section id="screen-emotion" hidden>
     <div class="emo-bar">
@@ -151,12 +152,20 @@
           <label>Movement <select id="face-move"></select></label>
           <label id="face-baseline-control" hidden>Compare with <select id="face-baseline"><option value="neutral">Neutral</option><option value="others">Other emotions</option></select></label>
         </div>
-        <h3 id="plot-title" class="plot-title" aria-live="polite"></h3>
+        <div class="plot-heading">
+          <h3 id="plot-title" aria-live="polite"></h3>
+          <p id="plot-reading" class="hint"></p>
+        </div>
         <div id="actor-selection" class="actor-selection" hidden><span id="selected-actor"></span><button type="button" id="clear-actor" class="back">Clear selection</button></div>
         <svg id="plot" class="plot" role="group" aria-label="One dot per actor for each condition. Tab to the dots, then use the arrow keys"></svg>
         <div id="recording-detail" class="recording-detail" hidden>
           <p id="recording-caption" aria-live="polite"></p>
-          <details><summary>Recording values</summary><div class="scroll"><table class="recording-table"><thead><tr><th scope="col">Condition</th><th scope="col">Recording</th><th scope="col">Value</th></tr></thead><tbody id="recording-values"></tbody></table></div></details>
+          <details class="data-disclosure">
+            <summary>Recording values</summary>
+            <div class="data-disclosure-body">
+              <div class="scroll" role="region" aria-label="Recording values table" tabindex="0"><table class="recording-table"><thead><tr><th scope="col">Condition</th><th scope="col">Recording</th><th scope="col">Value</th></tr></thead><tbody id="recording-values"></tbody></table></div>
+            </div>
+          </details>
         </div>
         <div id="time-view" class="time-view" hidden>
           <div class="time-controls">
@@ -199,13 +208,13 @@
 <script src="js/a11y.js?v=14"></script>
 <script src="js/body.js?v=13"></script>
 <script src="js/face.js?v=14"></script>
-<script src="js/rows.js?v=15"></script>
+<script src="js/rows.js?v=16"></script>
 <script src="js/menu.js?v=18"></script>
 <script src="js/timeview.js?v=26"></script>
-<script src="js/overview.js?v=3"></script>
+<script src="js/overview.js?v=4"></script>
 <script src="data/pca_data.js?v=2"></script>
 <script src="data/tsne_data.js?v=2"></script>
-<script src="js/pca.js?v=8"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/pca.js?v=14"></script>
+<script src="js/main.js?v=31"></script>
 </body>
 </html>

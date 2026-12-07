@@ -58,7 +58,7 @@ function drawRows(svgNode, cfg) {
     ];
     if (ax.ref != null) captions.push({id:'ref', x:x(ax.ref), y:T - 18, anchor:'middle', text:ax.refText});
     state.axis.selectAll('text.caption').data(captions, function (d) { return d.id; }).join('text')
-      .attr('class', 'caption').attr('x', function (d) { return d.x; }).attr('y', function (d) { return d.y; })
+      .attr('class', function (d) { return d.id === 'label' ? 'caption axis-label' : 'caption'; }).attr('x', function (d) { return d.x; }).attr('y', function (d) { return d.y; })
       .attr('text-anchor', function (d) { return d.anchor; }).text(function (d) { return d.text; });
     var rr = state.rows.selectAll('g.row').data(rows, function (r) { return r.__key; });
     layout(rr.exit(), 0, 120).attr('opacity', 0).remove();

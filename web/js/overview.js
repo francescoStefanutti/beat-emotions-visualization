@@ -16,8 +16,8 @@ function initOverview(container, cfg) {
   container.textContent = '';
   var head = d3.select(container).append('div').attr('class', 'overview-head');
   head.append('h2').attr('id', 'overview-title').text('All emotions at a glance');
-  head.append('p').attr('class', 'hint').text('Each dot is one actor: speed in the emotion ÷ their own neutral speed (log scale, ×1 = no change).');
-  head.append('p').attr('class', 'hint').text('Band = middle half of the actors · line = median actor.');
+  head.append('p').attr('class', 'hint').html('<strong>Each dot is one actor</strong>: speed in the emotion ÷ their own neutral speed (log scale, ×1 = no change).');
+  head.append('p').attr('class', 'hint').html('<strong>Band</strong> = middle half of the actors · <strong>line</strong> = median actor.');
   head.append('p').attr('class', 'hint').text('Click a dot or choose an actor to follow them · click elsewhere in a cell for details.');
   var pick = head.append('label').attr('class', 'follow').text('Follow ');
   var select = pick.append('select').attr('id', 'overview-actor');

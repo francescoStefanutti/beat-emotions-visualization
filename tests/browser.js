@@ -236,7 +236,7 @@
   await load('index.html#menu?method=pca');
   await check('Movement profiles follow the home overview and use the same mean-speed metric',function () {
     var e=env(), panel=e.d.getElementById('screen-projections'), overview=e.d.getElementById('screen-overview');
-    assert(!panel.hidden && panel.previousElementSibling===overview,'Projections are not directly below the overview');
+    assert(!panel.parentElement.hidden && panel.previousElementSibling===overview,'Projections are not directly below the overview');
     assert(!panel.querySelector('iframe') && panel.querySelectorAll('.pca-point').length===70,'Profiles are not integrated in the home');
     assert(e.w.VIZ1_PCA.metric==='pos_norm_mean' && e.w.VIZ1_TSNE.metric==='pos_norm_mean','Projection inputs still use median speeds');
     var ids=Array.from(e.d.querySelectorAll('[id]')).map(function (n) { return n.id; });
@@ -245,7 +245,7 @@
   await check('PCA renders 70 profiles, two components and signed weights',function () {
     var e=env(), P=e.w.VIZ1_PCA;
     assert(!e.d.getElementById('pca-content').hidden,'PCA failed to load');
-    assert(e.d.querySelectorAll('.pca-point').length===70 && e.d.querySelectorAll('.pca-weight').length===18,'Missing profiles or weights');
+    assert(e.d.querySelectorAll('.pca-point').length===70 && !e.d.getElementById('pca-weights'),'Missing profiles or the old weights chart is still present');
     assert(e.d.querySelectorAll('#pca-weight-values tr').length===9,'Accessible weight values missing');
     assert(!e.d.querySelector('[transform*="NaN"]'),'Invalid coordinates');
     assert(P.explained.length===9 && P.components.length===2,'PCA dimensions differ from nine inputs and two outputs');
@@ -379,16 +379,16 @@
     await load('index.html#menu?method=tsne&perplexity=5&seed=2&actor=sophie&emotion=anger&point=anger');
     var e=env(), panel=e.d.getElementById('screen-projections'), n=panel.querySelector('.pca-point');
     e.d.getElementById('pca-open').click(); await wait(650);
-    assert(panel.hidden && e.w.location.hash.includes('actor=sophie'),'Profile link did not open actor/emotion details');
+    assert(panel.parentElement.hidden && e.w.location.hash.includes('actor=sophie'),'Profile link did not open actor/emotion details');
     key(e.d.body,'Escape');
     e.d.getElementById('back').click();
-    assert(!panel.hidden && panel.querySelector('.pca-point')===n,'Returning home replaced or hid projections');
+    assert(!panel.parentElement.hidden && panel.querySelector('.pca-point')===n,'Returning home replaced or hid projections');
     assert(e.d.getElementById('projection-method').value==='tsne' && e.d.getElementById('tsne-seed').value==='2','Returning home lost run settings');
     assert(e.d.getElementById('pca-selection').textContent.includes('sophie · anger'),'Escape in another view cleared the home selection');
   });
   await check('Legacy PCA/t-SNE links redirect to the integrated home and preserve state',async function () {
     await load('pca.html#method=tsne&perplexity=30&seed=2&actor=wayne&point=happiness'); var e=env();
-    assert(e.w.location.pathname.endsWith('/index.html') && !e.d.getElementById('screen-projections').hidden,'Legacy projection address did not redirect home');
+    assert(e.w.location.pathname.endsWith('/index.html') && !e.d.getElementById('home-analysis').hidden,'Legacy projection address did not redirect home');
     assert(e.d.getElementById('tsne-perplexity').value==='30' && e.d.getElementById('tsne-seed').value==='2','Legacy redirect lost settings');
     assert(e.d.getElementById('pca-selection').textContent.includes('wayne · happiness'),'Legacy redirect lost selection');
   });
