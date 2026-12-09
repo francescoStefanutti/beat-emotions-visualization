@@ -1,0 +1,91 @@
+% Data processing: ~1.5 pages. Technical choices that shape what the views can show.
+\section{From motion capture to comparable measures}
+\label{sec:processing}
+
+The raw files take 17~GB and cannot be visualized directly. A Python pipeline reduces them to a few numbers per
+recording and to short time series, which the website loads. Each step below is a choice that changes what the views
+can show, so we state it explicitly \course{L3}, \course{L6}.
+
+\subsection{Body movement}
+\label{sec:body}
+The BVH files store the rotation of each joint relative to its parent. We compute the position of every joint by
+forward kinematics; the order in which the three rotations are composed was checked physically (with the wrong order
+the feet go through the floor). From the positions we compute speeds:
+\begin{itemize}
+  \item \textbf{Reference frame.} Head, trunk, arms and hands are expressed relative to the pelvis, so that their speed
+    measures gestures and not the movement of the whole body. Pelvis and legs are expressed in the room, where they
+    measure walking and weight shifts.
+  \item \textbf{Time step.} Speeds are computed over steps of 1/30~s. Between consecutive frames (1/120~s) the small
+    jitter of the capture dominated, adding up to 38\% to the speed and producing a false result.
+  \item \textbf{Unit.} Distances are divided by the length of the actor's arm, so that speeds are in \emph{arm lengths
+    per second} and tall and short actors can be compared.
+  \item \textbf{One value per recording.} For each joint we take the mean speed over the recording, which is the
+    distance travelled per second. We first used the median over time; we switched to the mean because it is the same
+    kind of average as the one used for the face and the voice, and because the time series of
+    \cref{sec:alignment} then average back to the value of the recording. The conclusions are the same with both.
+  \item \textbf{Body parts.} The 75 joints form 9 groups (head, trunk, collarbones, shoulders, elbows, wrists, fingers,
+    pelvis, legs), and the website shows 5 parts: head, trunk, arms, hands, and legs with pelvis. The speed of a group
+    is the mean over its joints, the speed of a part the mean over its groups, and the speed of an actor in an emotion
+    the mean over their recordings.
+\end{itemize}
+
+\subsection{Face and voice}
+\label{sec:facevoice}
+The face is described by 51 blendshape weights. Left and right weights that are almost identical (correlation at
+least 0.9) are merged, which leaves 35 units; the website names 15 of them (for example \emph{smile}, \emph{brows
+lowered}, \emph{mouth open}) and groups them in 6 areas of the face. For each unit we compute two measures per
+recording: its \emph{intensity}, the mean weight, and its \emph{movement}, the mean absolute change of the weight per
+second. The face signal is smooth and needs no special time step.
+
+For the voice we compute the loudness of the audio as its root-mean-square (RMS) amplitude. The microphone levels
+differ by a factor of about five between actors, so the voice is only ever compared within the same actor.
+
+\subsection{References: compared with whom?}
+\label{sec:references}
+Because actors differ so much, every value is divided by a reference taken from the same actor. The default reference
+is the actor's neutral level, the mean of their 24 neutral recordings: a ratio of $\times1.3$ for the hands in
+happiness means that this actor's hands move 30\% faster when happy than when neutral. All ratios are shown on a
+logarithmic scale, on which $\times2$ and $\times0.5$ lie at the same distance from $\times1$ \course{L6}.
+
+As described in \cref{sec:uncertainty}, the neutral recordings were made first and separately. For the face and the
+voice we therefore also divide by the actor's mean level in the six \emph{other} emotions, which removes what all
+emotional recordings share. A ratio is not computed when the reference is close to zero (a movement the actor almost
+never makes), because it would be meaningless. We trust a result when it holds with both references, and we do not
+interpret ratios between $\times0.85$ and $\times1.15$.
+
+\subsection{Aligning ten readings on the same words}
+\label{sec:alignment}
+For the ``Over time'' view we chose one text per emotion that all ten actors read completely (for example recording
+71 for happiness). The actors read at different speeds, so their recordings must be aligned before they can be
+compared. We use the reading of the actor with the cleanest tracking as reference. The words that an actor shares with
+it, found by sequence matching on the transcripts, become anchors, and time is stretched linearly between two
+anchors.
+
+On this common time line we compute, every 0.1~s, the speed of each body part divided by the actor's neutral speed,
+the intensity and movement of each face unit, the voice volume and the position of the pelvis on the floor. The series
+are smoothed with a centered moving average of about one second: a centered window introduces no lag, and its width is
+stated next to the chart \course{L5}. Averaged over the recording, the body and face series give back the values of
+\cref{sec:body,sec:facevoice}.
+
+\subsection{Movement profiles}
+\label{sec:profiles}
+To see whether actors change in the same way, we describe each pair (actor, emotion) by nine numbers: the
+logarithms of the ratios to neutral of the nine joint groups. Each of the nine columns is standardized over the 70
+profiles before a principal component analysis. The first component explains 86\% of the variance and has positive
+weights on all groups (overall more or less movement); the second, 12\%, opposes the hands and elbows to the rest of the body.
+As a second, exploratory view we compute t-SNE \citep{vandermaaten2008tsne} with three perplexities (5, 15, 30) and
+three random starts each; all nine maps are available, because distances and cluster sizes in t-SNE are not reliable
+and a single run can mislead \citep{wattenberg2016tsne} \course{L4}.
+
+\subsection{Verification}
+\label{sec:verification}
+Every number on the website can be traced back to the raw files and was checked:
+\begin{itemize}
+  \item the body measures were recomputed by a second, independent implementation, on all 780 recordings for the
+    position speeds, with no difference beyond rounding; a third script recomputes body and face measures on a sample
+    of 120 recordings;
+  \item every value exported for the website is checked against the processed data by a test script, and the PCA and
+    t-SNE results against independent computations;
+  \item the main results were compared under alternative choices (mean or median over time, time step, reference) and
+    do not change.
+\end{itemize}

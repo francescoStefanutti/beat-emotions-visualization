@@ -1,0 +1,75 @@
+% Dataset: ~1.25 pages.
+\section{The BEAT dataset}
+\label{sec:dataset}
+
+\subsection{Content}
+BEAT (Body-Expression-Audio-Text) \citep{liu2022beat} was collected to train models that generate gestures from speech.
+Its English part contains 30 speakers; we use the ten who recorded four hours each, five men and five women. Each of
+them read 118 texts: the first 64 in a neutral way, then a block of 6 to 8 texts for each of seven acted emotions:
+happiness, anger, sadness, contempt, surprise, fear and disgust. We keep all the emotional recordings (6 to 9 per actor
+and emotion) and 24 neutral ones per actor, evenly spaced over the neutral block. This gives 780 recordings of 26 to
+117~s (median 58~s).
+
+Each recording comes with six files:
+\begin{itemize}
+  \item the \textbf{motion capture} of the whole body (BVH format, 75 joints including 46 finger joints, 120 frames per
+    second);
+  \item the \textbf{face}, as the weights of 51 ARKit blendshapes (for example ``mouth smile left'' or ``brow down
+    right''), between 0 and 1, about 60 times per second;
+  \item the \textbf{audio} (16~kHz, mono);
+  \item the \textbf{transcript}, with the start and end time of every word (Praat TextGrid);
+  \item the emotion label and annotations of the gestures, which we use only for checks.
+\end{itemize}
+
+One property of the dataset makes our ``Over time'' view possible: a given recording number corresponds to the same
+text for every actor. We checked it on the transcripts, where the word sequences of different actors have a similarity
+of 0.80 to 0.98. Differences between actors in the same emotion are therefore not due to the text. Emotion and text, on
+the other hand, cannot be separated: every emotion has its own texts, different from the neutral ones. The speaking rate
+is similar in all emotions (0.96 to 1.09 times the neutral number of words per second), so differences in movement are
+not explained by speaking faster.
+
+\subsection{Data abstraction}
+\Cref{tab:abstraction} describes the data in the vocabulary of the course \citep{munzner2014vad}
+\course{L2}, \course{L3}. Six attributes are keys that identify an item; all are categorical except time. The
+measures are quantitative: a speed is a ratio attribute with a meaningful zero, while the ratio of a speed to a
+reference is diverging around~$\times1$, the value at which nothing changes. There are many more dimensions than strong
+visual channels, so each view picks a subset of them and relies on interaction to navigate the others \course{L3}.
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Attribute & Values & Type \\\midrule
+Actor & 10 speakers & categorical, key \\
+Emotion & neutral and 7 emotions & categorical, key; neutral is the baseline \\
+Body part & 5 parts made of 9 joint groups, head to legs & categorical, key, hierarchical \\
+Face movement & 15 named movements in 6 areas & categorical, key, hierarchical \\
+Recording & 24 neutral, 6--9 per emotion and actor & categorical, key \\
+Time / word & position in the text & ordered key (time series) \\\midrule
+Speed & arm lengths per second & quantitative, ratio \\
+Face intensity, movement & mean weight; mean change per second & quantitative, ratio \\
+Voice volume & RMS amplitude & quantitative, ratio \\
+Ratio to a reference & emotion value / reference value & quantitative, diverging around $\times1$ \\
+Actors above $\times1$ & 0 to 10 & count \\\bottomrule
+\end{tabularx}
+\caption{Data abstraction. The upper part lists the keys, the lower part the measures.}\label{tab:abstraction}
+\end{table}
+
+\subsection{Sources of uncertainty}
+\label{sec:uncertainty}
+Several properties of the data limit what can be concluded. We kept them visible rather than hiding them, because they
+are part of the answer to our second question.
+\begin{itemize}
+  \item \textbf{Differences between actors.} Some actors walk around a lot, others barely move. In neutral, the most
+    active actor moves 1.7 to 3.7 times more than the median one, and the least active about half as much,
+    depending on the body part. This is why every
+    measure is compared with the same actor's own reference (\cref{sec:references}).
+  \item \textbf{Few recordings.} Each actor has only 6 to 9 recordings per emotion, and they vary among themselves.
+    The detail view shows each of them on demand.
+  \item \textbf{Recording order.} The neutral block was recorded first and separately from the emotional ones. The face
+    differs from neutral in almost every emotion, which points to an effect of the block rather than of the emotion.
+    Within the neutral block, too, some actors move less or speak louder or softer as the session goes on. For the face
+    and the voice we therefore offer a second reference, the actor's level in the other emotions.
+  \item \textbf{Capture quality.} 48 motion files are shorter than declared, many recordings contain short spikes in
+    the finger rotations, one actor's tracking produces angular speeds about 2.6 times higher than the others', and five
+    neutral recordings have a frozen face. The spikes are counted but not removed (they barely affect position speeds)
+    and the frozen faces are excluded from the face measures. All these cases are flagged in the processed data.
+\end{itemize}

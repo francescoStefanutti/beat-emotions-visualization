@@ -1,0 +1,57 @@
+% Project report, CSC_51052 Data Visualization (2026-27).
+% Build: open this file in VS Code with LaTeX Workshop (Ctrl+Alt+B builds, Ctrl+Alt+V shows the PDF),
+% or upload the whole report/ folder to Overleaf.
+% One file per section in sections/; figures in figures/; references in references.bib.
+% Target length (course rules, group of three): 8-11 pages of text, figures not counted. Deadline: 17 Dec 2026.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% Outline notes shown in gray in the PDF while drafting; delete each \plan{...} once its text is written.
+\newcommand{\plan}[1]{{\color{gray}\small\sffamily [#1]}}
+% Course references in the text, e.g. \course{L4} for lecture 4, \course{P5} for lab 5.
+\newcommand{\course}[1]{(\textsc{#1})}
+
+\title{How emotions change movement:\\ an interactive visualization of the BEAT dataset}
+\author{%
+  \plan{Name 1} \and \plan{Name 2} \and \plan{Name 3}\\[4pt]
+  \small CSC\_51052 Data Visualization, \'Ecole polytechnique, 2026--27
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_dataset}
+\input{sections/03_processing}
+\input{sections/04_design}
+\input{sections/05_implementation}
+\input{sections/06_insights}
+\input{sections/07_limitations}
+\input{sections/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/09_appendix}
+
+\end{document}

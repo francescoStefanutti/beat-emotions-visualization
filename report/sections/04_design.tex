@@ -1,0 +1,170 @@
+% Visualization design: the main section, ~3.5-4 pages + figures. For each view: the question it answers,
+% the mapping (attribute -> channel) and why, how uncertainty is shown, the interaction. Cite the course.
+\section{Visualization design}
+\label{sec:design}
+
+\subsection{Principles}
+\label{sec:principles}
+A few rules, taken from the course, guided every view.
+\begin{itemize}
+  \item \textbf{Overview first, details on demand} \citep{shneiderman1996eyes} \course{L1}. The home page shows all
+    emotions and body parts at once; one click opens the detail of an emotion, and another the recordings of one actor.
+  \item \textbf{Position for the comparison that matters.} The value that answers the question, a speed or a ratio, is
+    always encoded by position on a common, aligned scale, the most accurate channel for quantitative data
+    \citep{munzner2014vad} \course{L2}. Speeds and ratios use a logarithmic scale, because they are ratio data and
+    because on it $\times2$ and $\times0.5$ lie at the same distance from $\times1$ \course{L6}.
+  \item \textbf{Color for identity only.} Each emotion has one hue, used everywhere on the site; neutral is gray. The
+    seven hues were checked for color-vision deficiency on adjacent pairs, in a light and a dark theme, and appear in a
+    fixed order. Since hue is a categorical channel, it never encodes a quantity; the interface itself stays in grays,
+    so that saturated color always means data \course{L2}.
+  \item \textbf{Show the data, not only a summary.} Every actor is a visible mark, together with the median actor and
+    the middle half of the actors. A median alone would hide that actors disagree, and a box plot alone hides how few
+    points it summarizes \citep{matejka2017same} \course{L4}. This is how we show uncertainty: through the spread of
+    the actual people, not through an interval computed from a model we cannot justify with ten actors.
+  \item \textbf{Frequency framing and direct labels.} Counts are written as ``8 of 10 actors'', which is easier to
+    grasp than a probability, and rows and lines are labeled where they are rather than in a separate legend
+    \course{L4}.
+\end{itemize}
+
+\subsection{Character select}
+\label{sec:menu}
+The site opens on seven animated skeletons, one per emotion, in the style of the character select screen of a video
+game (\cref{fig:menu}). Each skeleton replays a few seconds of a real recording of the same actor, drawn at the same
+scale, so that differences between the cards come from the emotion and not from the person. The animation is not
+meant for comparison, for which it is a poor channel \course{L5}; it plays two of the roles that
+\citet{chevalier2016animations} identify for animation: it \emph{encodes} the emotion in a way a static picture cannot,
+and it \emph{engages} the visitor before the analytical views. It starts on its own and can be paused. Choosing a card
+opens the detail of that emotion.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\linewidth]{menu.png}
+  \caption{Character select: each card replays a recording of the same actor in one emotion, in the color of that
+  emotion.}\label{fig:menu}
+\end{figure}
+
+\subsection{Overview: all emotions at a glance}
+\label{sec:overview}
+Below the menu, a table answers the first question at a glance (\cref{fig:overview}). It has one row per emotion and
+one column per body part, and each of its 35 cells contains a small strip: the ten actors as dots, placed by their ratio
+to their own neutral speed on a logarithmic axis from $\times0.35$ to $\times2.8$, with a vertical line at $\times1$.
+A colored band marks the middle half of the actors and a line the median actor; in a corner, the cell states how many
+of the ten actors move faster than in neutral. Actors beyond the axis are drawn as triangles on its edge, so that the
+truncation is visible \course{L4}.
+
+This is a matrix of small multiples \citep{tufte1983visual} \course{L3}: every cell uses the same scale, so cells can
+be compared both along a row (which parts an emotion affects) and along a column (which emotions affect a part). It
+follows the idea of ZAME \citep{elmqvist2008zame} \course{L8} of putting a small distribution glyph in each cell of a
+matrix. We considered the usual alternative, a heatmap colored by the median ratio. It would be more compact, but it
+would hide the spread between actors, which is half of our question, and a diverging color scale would compete with
+the emotion hues.
+
+Choosing an actor in a menu, or clicking one of their dots, highlights that actor in all 35 cells and dims the others:
+it shows at once whether a person follows the general pattern \course{L3}. The counts are hidden while an actor is
+followed, because they describe all ten. Clicking elsewhere in a cell opens its detail.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\linewidth]{overview.png}
+  \caption{All emotions at a glance. Each dot is an actor, placed by their speed in the emotion divided by their own
+  neutral speed; band = middle half of the actors, line = median actor. One actor is followed: their dots are
+  emphasized in every cell.}\label{fig:overview}
+\end{figure}
+
+\subsection{Detail view: every actor, every recording}
+\label{sec:detail}
+The detail page of an emotion compares it with neutral, for one body part or one face movement at a time, chosen by
+clicking a part of a skeleton or of a face (\cref{fig:detail}). The chart has one row per condition, labeled directly
+and colored with the emotion's hue, so that the emotion is encoded twice, by position and by color \course{P3}.
+Further emotions can be added as rows for comparison.
+
+Within a row each dot is an actor, placed on a common horizontal axis; dots are spread vertically by a small
+deterministic jitter, so that close values stay distinguishable and the layout does not change between visits. As in
+the overview, a band and a line show the middle half and the median of the actors. This is the design of lab P4
+(jittered points with a summary), which keeps both the individual values and the shape of the distribution
+\course{P4}.
+
+Two charts can be chosen. \emph{Speed} shows the absolute speed of each condition side by side, a juxtaposition; the
+differences between actors appear clearly, but the effect of the emotion must be read by comparing rows.
+\emph{Ratio} encodes the difference explicitly, as each actor's speed divided by their own neutral speed, on the log
+scale centered on $\times1$ \course{L6}. The two views answer different questions and give the same numbers, so we kept
+both. For the face, absolute values are shown on a linear axis starting at zero, since a weight of zero is meaningful,
+and ratios can use either reference of \cref{sec:references}.
+
+Hovering a dot follows that actor in every row. Clicking it shows each of their recordings as a small tick on the same
+axis, with a table of the values: the variability within one actor, which is otherwise hidden in a single dot. When
+the selection changes, dots move to their new position instead of being redrawn, keyed by actor and emotion so that
+each keeps its identity, and in stages: first the axis, then the dots \citep{heer2007animated} \course{L5}.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\linewidth]{detail.png}
+  \caption{Detail view of happiness for the hands, compared with sadness and fear: ratio to each actor's neutral
+  speed, one dot per actor, and ticks for each recording of the selected actor.}\label{fig:detail}
+\end{figure}
+
+\subsection{Over time: same words, ten bodies}
+\label{sec:time}
+The previous views reduce each recording to one number. The ``Over time'' view shows how the movement unfolds along
+the text (\cref{fig:time}). Thanks to the alignment of \cref{sec:alignment}, the horizontal axis is the same sentence
+for all ten actors, and the words are written under it.
+
+Ten overlapping lines would produce a ``spaghetti'' chart \course{L5}. An earlier version drew every actor as a thin
+gray line behind the summary; it was too busy and we removed it. The chart now shows the median actor as a line and
+the middle half of the actors as a band, on a log scale where $\times1$ is each actor's neutral speed, and highlights a
+single actor chosen by the visitor. The smoothing window is stated next to the chart, because it decides which
+features are visible \course{L3, L5}.
+
+The chart maps time to space; next to it, the skeleton of the followed actor maps time to time, replaying the
+recording \course{L5}. A playhead links the two, as in the examples seen in the course: the visitor can see a peak in
+the chart and, at the same time, the gesture that produced it. Under the chart, on the same time axis, a strip shows
+the voice volume with the same encoding (median, middle half, followed actor), divided by each actor's own reference,
+and a small map shows the path of their pelvis on the floor
+seen from above, on the same 2~m scale for all actors. A full-length strip at the top shows the whole reading, with a
+brush to choose the window to display in detail, an overview + detail design \course{L5, L6}.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\linewidth]{time.png}
+  \caption{Over time: the ten readings of the same text, aligned word by word. Line = median actor, band = middle half,
+  dark line = followed actor, whose skeleton plays in sync (left). Below: voice volume and the path of the pelvis seen
+  from above.}\label{fig:time}
+\end{figure}
+
+\subsection{Movement profiles}
+\label{sec:profilesview}
+The last view of the home page addresses the second question directly: do actors change in the same way for the same
+emotion? Each of the 70 profiles of \cref{sec:profiles} is a dot colored by emotion, placed by its first two principal
+components, on axes with equal units. A table next to the map shows the weight of each joint group on each
+axis, as a dot on a shared scale from $-1$ to $+1$, so that the axes can be read: the first as ``more movement
+overall'', the second as ``hands and elbows rather than the rest of the body''.
+If the dots of one color formed a tight group, actors would agree; if the dots of one actor did, the person would
+matter more than the emotion. Hovering a dot highlights the other emotions of the same actor.
+
+t-SNE can be chosen instead, with its perplexity and random start. We present it as an exploratory view, with a warning
+that distances and cluster sizes in a t-SNE map have no direct meaning \citep{wattenberg2016tsne} \course{L4}.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\linewidth]{pca.png}
+  \caption{Movement profiles: one dot per actor and emotion, placed by the first two principal components.}
+  \label{fig:pca}
+\end{figure}
+
+\subsection{Interaction, linking and accessibility}
+\label{sec:interaction}
+The views are linked by the actor: following someone in the overview, the detail rows or the time view highlights the
+same person everywhere, a form of brushing and linking \course{L1, L3}. Highlighted items are emphasized and the others
+dimmed, never removed, so the context stays visible \course{L5, L8}. The state of the page (emotion, body part, chart,
+selected actor) is kept in the address, so that a view can be shared or reopened. Every chart can be used with the
+keyboard: arrows move between actors and rows, and the time chart behaves as a slider. The site has a light and a dark
+theme and adapts to narrow screens.
+
+\subsection{Design iterations}
+\label{sec:iterations}
+The design changed several times after discussions within the group and with the teacher:
+\begin{itemize}
+  \item the first version had no overview: the visitor had to choose an emotion before seeing anything; the table of
+    \cref{sec:overview} was added to follow the ``overview first'' principle;
+  \item the gray lines of every actor in the time view were removed, for the reason given above;
+  \item the face first compared each emotion with neutral only; after we found the block effect, the other emotions
+    were added as a second reference;
+  \item the body metric moved from the median to the mean speed over time (\cref{sec:body});
+  \item the explanatory text on the page was shortened to what is needed to read the marks; the methods are described
+    in this report instead.
+\end{itemize}

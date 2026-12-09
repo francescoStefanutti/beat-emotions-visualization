@@ -1,0 +1,37 @@
+% Introduction: ~0.75 page.
+\section{Introduction}
+\label{sec:intro}
+
+People rarely stand still while they talk. They gesture, nod, shift their weight and walk around, and it is commonly
+assumed that the way they do so depends on how they feel: a happy speaker seems more animated, a sad one more
+subdued. Full-body motion capture makes it possible to put numbers on this intuition, and to measure at the same time
+the body, the face and the voice of the speaker.
+
+This project starts from such a dataset, BEAT \citep{liu2022beat}, in which ten actors read the same texts in a neutral
+way and with seven acted emotions. We ask two questions:
+\begin{enumerate}
+  \item \emph{Does an emotion change the way the body moves, and which parts of the body does it affect?}
+  \item \emph{Do different actors express the same emotion in the same way?}
+\end{enumerate}
+The second question turned out to be as important as the first. Actors differ a lot even when they are neutral: the most
+active one moves 1.7 to 3.7 times more than the median one, depending on the body part. Any average hides this, and an effect that holds for the
+``median actor'' may hold for only a few of the actual people. The variability between actors, and more generally the
+uncertainty of each result, is therefore the common thread of all our views \course{L4}.
+
+To answer both questions we built an interactive website with D3 \citep{bostock2011d3}. It follows the principle
+``overview first, zoom and filter, details on demand'' \citep{shneiderman1996eyes} \course{L1}:
+\begin{itemize}
+  \item a home page with an animated character select, a table of all emotions and body parts at a glance in which
+    every actor stays visible, and a map of the movement profiles of every actor and emotion (PCA and t-SNE);
+  \item for each emotion, a detail page that compares it with neutral, actor by actor and recording by recording, for
+    the body and for the face;
+  \item an ``Over time'' view in which the ten readings of the same text are aligned word by word, so that the movement
+    can be followed along the sentence together with the voice volume and the position of the speaker in the room.
+\end{itemize}
+
+Our contributions are (a) a verified preprocessing pipeline that turns the raw motion capture, facial tracking and audio
+into measures that can be compared across actors; (b) the design of the views and its rationale, grounded in the
+course; and (c) the findings that the views reveal. \Cref{sec:dataset} describes the data and
+\cref{sec:processing} how the measures are computed. \Cref{sec:design} presents the design of each view and
+\cref{sec:implementation} its implementation. \Cref{sec:insights} reports what can be learned from the site and
+\cref{sec:limitations} its limits.

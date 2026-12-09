@@ -1,0 +1,14 @@
+# LaTeX build files (the PDF is kept out too: build it from the sources)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+report.pdf

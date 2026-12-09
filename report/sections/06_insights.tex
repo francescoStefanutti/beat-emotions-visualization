@@ -1,0 +1,66 @@
+% Insights: ~1 page. What can be learned by using the site. Numbers from web/data (mean metric, Dec 2026).
+\section{What the visualizations reveal}
+\label{sec:insights}
+
+\Cref{tab:results} summarizes the overview table of \cref{fig:overview} in numbers. Following the rule of
+\cref{sec:references}, we only interpret ratios outside the range $\times0.85$--$\times1.15$, and we always read
+them together with the number of actors who go in the same direction.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & Head & Trunk & Arms & Hands & Legs and pelvis \\\midrule
+Happiness & $\times1.28$ \;8 & $\times1.29$ \;8 & $\times1.31$ \;9 & $\times1.27$ \;9 & $\times1.34$ \;8 \\
+Sadness   & $\times0.79$ \;2 & $\times0.78$ \;2 & $\times0.76$ \;1 & $\times0.87$ \;0 & $\times0.72$ \;2 \\
+Anger     & $\times0.98$ \;4 & $\times0.98$ \;4 & $\times1.07$ \;6 & $\times1.16$ \;7 & $\times0.88$ \;3 \\
+Surprise  & $\times1.17$ \;6 & $\times1.18$ \;6 & $\times1.21$ \;6 & $\times1.04$ \;6 & $\times1.13$ \;6 \\
+Fear      & $\times1.09$ \;6 & $\times1.06$ \;5 & $\times1.11$ \;6 & $\times0.93$ \;3 & $\times1.16$ \;7 \\
+Disgust   & $\times1.06$ \;6 & $\times1.02$ \;6 & $\times1.01$ \;5 & $\times0.92$ \;4 & $\times0.92$ \;4 \\
+Contempt  & $\times0.94$ \;4 & $\times0.93$ \;4 & $\times0.87$ \;4 & $\times0.96$ \;5 & $\times0.91$ \;4 \\\bottomrule
+\end{tabular}
+\caption{Speed in each emotion divided by the same actor's neutral speed: median over the ten actors, followed by the
+number of actors (out of 10) who move faster than in neutral.}\label{tab:results}
+\end{table}
+
+\paragraph{Happiness and sadness change the whole body.} Happy actors move about 30\% faster than when neutral, and
+this holds for 8 or 9 actors out of 10 in every body part. Sadness has the opposite effect: about 15 to 30\% slower,
+with at most two actors out of ten moving more. In the overview these two rows stand out at once, with the band of the
+actors entirely on one side of $\times1$. The rows are almost uniform: these emotions mostly change the overall amount
+of movement, not which part moves.
+
+\paragraph{Other emotions change some parts more than others.} Read along a row, the overview shows patterns that an
+average over the whole body would hide. In \emph{fear} the head, trunk, arms and legs move slightly more than in
+neutral, but the hands do not (only 3 actors of 10 above $\times1$): relative to the rest of the body, frightened
+actors keep their hands still. In \emph{anger} the hands move more (7 of 10) while the legs and pelvis move less (3 of
+10), which suggests more gesturing but less walking around. \emph{Surprise} is slightly above neutral everywhere except
+the hands, and \emph{contempt} and \emph{disgust} stay close to neutral for the body.
+
+\paragraph{The face and the voice.} For the face we use the other emotions as reference, because the face differs from
+neutral in almost every emotion (\cref{sec:uncertainty}). With this reference, happy actors smile more ($\times1.48$, 9
+of 10) and move their cheeks more ($\times1.36$, 9 of 10); in disgust they lower their brows ($\times1.87$ in
+intensity, all 7 actors with a valid reference) and wrinkle their nose more often ($\times1.30$, 9 of 10); in sadness
+almost every movement of the mouth, nose and cheeks becomes smaller (between $\times0.62$ and $\times0.79$, at most 1
+actor of 10 above). The face thus confirms the picture of the body: happiness is more animated and sadness less. The
+voice, measured on the aligned readings, points in the same direction: compared with the other emotions, it is softer
+in sadness ($\times0.77$, all ten actors) and louder in surprise ($\times1.13$, all ten) and happiness ($\times1.10$).
+
+\paragraph{Actors differ more than emotions.} The second question has a clear answer: actors do not express an emotion
+in the same way. Even in the most consistent row, happiness, the middle half of the actors spans ratios from about $\times1.1$
+to $\times1.4$, and in 34 of the 35 cells of the overview at least one actor goes the opposite way from the others. The time view shows the same at a
+finer scale: along the sentence, the band of the middle half of the actors often covers a factor of two, and a single
+actor's peaks are far above or below the median (\cref{fig:time}). The movement profiles quantify it. Although each
+profile is already divided by the actor's own neutral speed, the actor explains 58\% of the variance along the first
+principal component and the emotion only 22\%. In the PCA map (\cref{fig:pca}), the seven emotions of one actor lie on
+average closer together than the ten actors of one emotion (mean distance 2.0 against 3.0). Only happiness and sadness
+separate clearly, on average to the right and to the left of the map, along the axis of overall movement.
+
+\paragraph{A pitfall the design avoids.} Because actors differ so much, comparing medians of absolute speeds can be
+misleading. In the Speed chart of the legs and pelvis, the median actor is slightly faster in anger than in neutral
+($\times1.02$), yet only 3 of the 10 actors are actually faster when compared with themselves. The Ratio chart and the
+``$k$ of 10'' counts show the right answer; this is why both charts exist and why the overview uses ratios.
+
+\paragraph{Robustness.} The main results hold when the median speed over time is used instead of the mean (the ratios
+change by at most 0.08). The face results for happiness and disgust also hold with the neutral reference (for example smile
+$\times1.54$, 9 of 10). The voice
+results are weaker with the neutral reference (sadness $\times0.90$), which we attribute to the drift of the voice
+level during the neutral session. Happiness and sadness are the strongest results; the effects of fear and anger on single body parts are smaller and should be read as patterns of this sample,
+not as general laws.

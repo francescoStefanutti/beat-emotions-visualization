@@ -1,0 +1,81 @@
+% Implementation: ~1.5 pages.
+\section{Implementation}
+\label{sec:implementation}
+
+The project has two parts that never run together: a Python pipeline, run once, that turns the raw files into small
+data files, and a website in plain HTML, CSS and JavaScript that only reads those files. The site needs neither Python
+nor a server.
+
+\subsection{Data pipeline}
+\label{sec:pipeline}
+The pipeline is a sequence of Python scripts based on NumPy (\cref{tab:pipeline}); t-SNE uses scikit-learn in a
+separate environment. Only the first steps need the 17~GB of raw files, which are downloaded from the dataset's
+public repository. The intermediate results (one table per recording, joint and face unit, and a 6~MB summary of all
+cells) are kept in the repository, so that the website data can be regenerated without the raw files. Reading the 780
+motion files takes about three minutes with four processes; more processes ran out of memory, since each recording
+takes about 1~GB once all joint positions are computed.
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Script & What it does & Needs raw files \\\midrule
+\texttt{beat\_preprocess.py} & selects and downloads the 780 recordings; body speeds per joint and group & yes \\
+\texttt{beat\_extra.py} & face measures, quality checks, summary of all cells with both references & yes \\
+\texttt{beat\_verify.py} & independent recomputation of body and face measures (SciPy) & yes \\
+\texttt{export\_web\_data.py} & values, ratios and recordings for the site; menu animations & menu only \\
+\texttt{export\_web\_time.py} & word alignment, body series every 0.1~s, skeletons of the time view & yes \\
+\texttt{export\_web\_face\_time.py} & face series on the same anchors & yes \\
+\texttt{export\_web\_voice\_time.py} & voice volume on the same anchors & yes \\
+\texttt{export\_web\_pca.py}, \texttt{\_tsne.py} & movement profiles, PCA and the nine t-SNE maps & no \\\bottomrule
+\end{tabularx}
+\caption{The pipeline, in the order in which it runs.}\label{tab:pipeline}
+\end{table}
+
+\subsection{Web application}
+\label{sec:web}
+The site is written with D3 v7 \citep{bostock2011d3} and no framework or build step. Each view is one JavaScript file
+with one initialization function (menu, overview, detail rows, time view, projections, body and face pickers), and a
+small controller keeps the state of the page and writes it in the address.
+
+\paragraph{Data loading.} The data are stored as JavaScript files that assign an object to a global variable, rather
+than as JSON loaded with \texttt{fetch}, as in the labs \course{P1, P6}. This is a deliberate exception: browsers block
+\texttt{fetch} on local files, and in this way the page opens with a double click, which makes the demo easy to run.
+The main file (0.85~MB) contains every value of the overview, detail and face views. The time view needs 91 more files,
+which make up most of the 19~MB of data (series of the body, face and voice per emotion, and one skeleton per actor and
+emotion); they are loaded only when an emotion's time view is opened, by inserting a script element.
+
+\paragraph{D3 patterns.} The views use the idioms practiced in the labs \course{P2--P8}:
+\begin{itemize}
+  \item \textbf{keyed data joins}: dots are joined by actor and emotion, so that a change of chart, body part or
+    compared emotion moves the existing marks instead of recreating them; entering and exiting rows fade in and out;
+  \item \textbf{scales}: \texttt{scaleLog} for speeds and ratios, \texttt{scaleLinear} for face weights, voice and
+    the projections; quantiles and medians computed with \texttt{d3.quantile} and \texttt{d3.median};
+  \item \textbf{staged transitions}: the axis changes first (150~ms), then the dots move (340~ms, after a 160~ms delay);
+    a new change interrupts the running transitions, so that rapid clicks do not leave marks half-way;
+  \item \textbf{shapes and interaction}: \texttt{d3.area} and \texttt{d3.line} for the bands and lines of the time view,
+    \texttt{d3.symbol} for the dots and the truncation triangles, \texttt{d3.brushX} for the time window;
+  \item \textbf{layers}: reference lines and bands are drawn below the data marks, labels on top \course{P1, P2}.
+\end{itemize}
+
+\paragraph{Animation.} The skeletons of the menu and of the time view are drawn from precomputed 2D positions, 15
+frames per second, already projected in front view by the pipeline. Positions are stored as integers to keep the files
+small. The playhead of the time view converts the shared time line into each actor's own time through the alignment
+anchors, so that the skeleton plays the actor's real timing.
+
+\paragraph{Style and accessibility.} Colors, font sizes and spacing are defined once as CSS variables, with a light and
+a dark theme. The emotion hues were checked for color-vision deficiency and their contrast with the background
+measured. Each chart is a single stop for the keyboard; arrow keys move between actors and rows, focus shows the same
+tooltip as the mouse, and screen readers receive a text description of each mark.
+
+\subsection{Testing}
+\label{sec:testing}
+Two kinds of automated checks protect the site against regressions:
+\begin{itemize}
+  \item \textbf{Data.} A Python script compares every value of the site with the processed data (for example, that the
+    mean of the recordings of an actor equals the value shown, and that excluded recordings stay excluded) and checks
+    that running the export again gives exactly the same file. Two more scripts check the PCA and the t-SNE against
+    independent computations.
+  \item \textbf{Interface.} A test page opens the site in a frame and runs 37 scenarios, such as: hovering keeps the
+    same dots; switching between Speed and Ratio reuses the same marks; the keyboard keeps a single tab stop; the time
+    zoom survives a change of actor; links to a given view survive a reload; the layout fits a phone screen; and no
+    error occurs while loading.
+\end{itemize}
