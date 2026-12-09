@@ -285,6 +285,53 @@ body.home #home-stage { min-height: 100svh; }
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  body.home #home-stage { position: sticky; top: var(--menu-sticky-top, 0px); }
   #home-analysis { scroll-snap-align: start; scroll-snap-stop: always; }
 }
+/* the menu stays in place while the overview slides over it, also with reduced motion (requested by the group) */
+body.home #home-stage { position: sticky; top: var(--menu-sticky-top, 0px); }
+
+/* ---------------------------------------------------------------- home: scroll cue and glass transition */
+/* the old centered buttons are replaced by the floating cue (they stay in the page for the cue to reuse) */
+#analysis-navigation, #home-analysis > .cover-navigation { display: none; }
+.scroll-cue {
+  position: fixed; right: max(1.5rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); z-index: 30;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
+  background: linear-gradient(145deg, rgb(40 48 64 / 0.62), rgb(14 17 23 / 0.42));
+  border: 1px solid rgb(255 255 255 / 0.35);
+  box-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  transition: transform 300ms ease, background 200ms ease;
+}
+.scroll-cue svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms ease; }
+.scroll-cue:hover { background: linear-gradient(145deg, rgb(40 48 64 / 0.8), rgb(14 17 23 / 0.6)); }
+.scroll-cue.up svg { transform: rotate(180deg); }
+.scroll-cue:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* always on, like the menu autoplay (the group asked for the effect; the motion follows the user's own scrolling) */
+@media all {
+  .scroll-cue:not(.up) svg { animation: cue-bob 1.8s ease-in-out infinite; }
+  @keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+  /* the menu fades, shrinks a little and blurs as the overview covers it */
+  body.home #home-stage {
+    opacity: calc(1 - 0.85 * var(--cover-p, 0));
+    filter: blur(calc(8px * var(--cover-p, 0)));
+    transform: scale(calc(1 - 0.04 * var(--cover-p, 0)));
+    transform-origin: 50% 30%;
+  }
+  /* the overview arrives as a sheet of frosted glass, then turns solid */
+  body.home #home-analysis {
+    background: color-mix(in srgb, var(--bg) calc(55% + 45% * var(--cover-p, 0)), transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+    border-radius: 28px 28px 0 0; border-top: 1px solid rgb(255 255 255 / 0.5);
+    box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ---------------------------------------------------------------- denser layout: more of each view fits on one screen */
+/* all rem-based sizes (text, controls, spacing) shrink by 1/8; the charts are capped to a share of the screen height,
+   so a view and its controls are visible together instead of one chart filling the whole screen */
+html { font-size: 87.5%; }
+#plot { max-height: 56vh; }
+#time-chart { max-height: 42vh; }
+#time-voice { max-height: 22vh; }
+#time-overview { max-height: 13vh; }
+#overview-chart { max-height: 72vh; }

@@ -98,6 +98,8 @@
     el('analysis-navigation').hidden=screen!=='menu';
     el('projection-tip').hidden=true;
     document.body.classList.toggle('home',screen==='menu');   // the home page is centered
+    el('scroll-cue').hidden=screen!=='menu';
+    if(screen!=='menu') document.documentElement.style.removeProperty('--cover-p'); else updateCover();
     if(screen==='menu') { fitStickyMenu(); menu.start(); timeView.hide(); } else menu.stop();
     closeAdd(); hideTip(); render(); syncHash();
   }
@@ -138,6 +140,21 @@
     el('menu-title').focus({preventScroll:true});
     scrollCoverTo(0);
   });
+
+  // Scroll cue and cover transition: while the overview slides over the menu, the menu fades and blurs behind
+  // a frosted-glass layer, so the overview feels like a new page. --cover-p goes from 0 (menu) to 1 (overview).
+  var cue=el('scroll-cue');
+  function updateCover() {
+    if (S.screen!=='menu') return;
+    var h=Math.max(1,el('home-analysis').getBoundingClientRect().top+window.scrollY-60);
+    var p=Math.max(0,Math.min(1,window.scrollY/h));
+    document.documentElement.style.setProperty('--cover-p',p.toFixed(3));
+    var down=p<0.5;
+    cue.classList.toggle('up',!down);
+    cue.setAttribute('aria-label',down ? 'Scroll to the overview' : 'Back to the emotions');
+  }
+  window.addEventListener('scroll',updateCover,{passive:true});   // cheap: one layout read, two CSS updates
+  cue.addEventListener('click',function () { el(cue.classList.contains('up') ? 'show-menu' : 'show-analysis').click(); });
   document.querySelector('.skip').addEventListener('click',function (ev) {
     ev.preventDefault(); el('content').focus(); el('content').scrollIntoView({block:'start'});
   });
