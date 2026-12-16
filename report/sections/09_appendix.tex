@@ -1,6 +1,25 @@
-% Appendix: not counted in the page budget. Extra screenshots, tables of results, link to the demo.
+% Appendix: not counted in the page budget. How to run the demo, one more screenshot.
 \section{Additional material}
 \label{sec:appendix}
 
-\plan{Link to the runnable demo / video; extra screenshots (face view, dark mode, phone layout); table of the ratios
-per emotion and body part.}
+\paragraph{Running the demo.} The demo is submitted as a ZIP file, \texttt{beat-emotions-demo.zip} (about 4\,MB). After
+unzipping it, open \texttt{index.html} in a recent browser (Chrome, Firefox, Edge or Safari): no server and no
+installation are needed, since the data are stored as script files that also load from the local disk
+(\cref{sec:web}). An internet connection is needed to load the D3 library and the Ubuntu font. The address after
+\texttt{\#} keeps the state of the view, so a view can be shared by copying the address, for example
+\texttt{index.html\#happiness?part=hands\&chart=time}. In a clone of the repository, the same
+site is \texttt{web/index.html}.
+
+\paragraph{Source code.} The processing scripts (\texttt{pipeline/}), the website (\texttt{web/}), the checks
+(\texttt{tests/}) and this report (\texttt{report/}) are all in the public repository of the project, \repo. The scripts need the BEAT recordings,
+which are not included because of their size (\cref{sec:pipeline}); the website only needs the exported files in
+\texttt{web/data/}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{face.png}
+  \caption{Detail view for the face: intensity of the smile in happiness, sadness and disgust, compared with each
+  actor's other emotions. Happy actors smile more widely ($\times1.48$, 9 of 10), sad actors less ($\times0.73$), while
+  disgust stays at the level of the other emotions. The face on the left is used to choose the area; the selected
+  movement is shown in color.}\label{fig:face}
+\end{figure}

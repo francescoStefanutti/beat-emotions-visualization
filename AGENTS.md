@@ -26,7 +26,7 @@ Other documents, by priority:
 | Question | How do emotions change movement, and how much do actors differ from each other? Uncertainty/variability is the main thread |
 | Deliverable now | Interactive web page in `web/` (D3 v7, plain HTML/CSS/JS, no build step) |
 | Key dates | Flipped-classroom discussion with the teacher **20 Nov 2026** (~10 min per group, all members). Individual technical lab s09 **27 Nov 2026** (open-ended, must use D3 or Vega-Lite). Project deadline and report format: **not known yet** (check Moodle / course site `enseignement.polytechnique.fr/informatique/CSC_51052/ip.html`) |
-| Repo | `github.com/francescoStefanutti/data_vis_project`, branch `main` |
+| Repo | `github.com/francescoStefanutti/beat-emotions-visualization`, branch `main` |
 
 Evaluation criteria (from the assignment PDF): a report that motivates the design choices; no major design errors (no
 rainbow scales, no pie charts, correct visual mappings); richness and variety of representations; advanced
