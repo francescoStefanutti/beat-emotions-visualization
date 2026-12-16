@@ -177,7 +177,7 @@ function initMovementProfiles(root, cfg) {
   seedSelect.addEventListener('change', function () { seed = +this.value; drawProjection(); update(true); });
   el('pca-reset').addEventListener('click', clear);
   map.on('click', function (ev) { if (!ev.target.closest('.pca-point')) clear(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !root.hidden) clear(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !root.closest('[hidden]')) clear(); });
   window.addEventListener('blur', function () { hovered = null; tip.hidden = true; emphasize(); });
   function readHash(value) {
     var q = new URLSearchParams(value || '');

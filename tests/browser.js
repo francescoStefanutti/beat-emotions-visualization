@@ -58,7 +58,7 @@
     assert(Math.abs(d.v-D.body.ratio.hands[D.emotions[2].code][d.id])<1e-12,'Overview value differs from the export');
     cell.dispatchEvent(new e.w.MouseEvent('click',{bubbles:true})); await wait(650);
     assert(e.w.location.hash.indexOf(D.emotions[2].name+'?part=hands&chart=ratio')===1,'Cell does not open the ratio detail');
-    assert(e.d.getElementById('screen-overview').hidden,'Overview still visible in the detail view');
+    assert(e.d.getElementById('home-analysis').hidden,'Overview still visible in the detail view');
   });
   await load('index.html#anger?part=hands&chart=speed&with=sadness');
   await check('Ubuntu across headings, controls and chart labels',async function () {
