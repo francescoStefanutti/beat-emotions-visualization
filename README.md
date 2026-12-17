@@ -64,7 +64,8 @@ associations, not causes.
 - **Checks**: the body and face measures were recomputed with independent code from the raw files, with no
   differences beyond rounding.
 
-Full notes (data, methods, checks, decisions): `docs/handoff_v3_it.md` (Italian), `docs/pca.md`, `docs/tsne.md`.
+Full description (data, methods, design, results): the project report in `report/`; details on the projections in
+`docs/pca.md` and `docs/tsne.md`.
 Design choices follow the course guidelines summarized in `docs/course_guidelines.md`.
 
 ## Open the site
