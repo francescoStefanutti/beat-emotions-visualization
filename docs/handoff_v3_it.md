@@ -2,7 +2,7 @@
 
 Aggiornato il 22 ottobre 2026 · @franz · sostituisce la versione 2 del 21 ottobre 2026 (che resta in `archive/docs/` come storia)
 
-> **Nuova struttura del progetto (14 novembre 2026).** Il progetto è stato copiato nel repository `C:\Users\frste\Projects\beat-emotions` (vedi `README.md`). Nel resto del documento valgono queste corrispondenze:
+> **Nuova struttura del progetto (14 novembre 2026).** Il progetto è stato copiato nel repository `C:\Dev\beat-emotions` (spostato da `C:\Users\frste\Projects` il 16 dicembre 2026) (vedi `README.md`). Nel resto del documento valgono queste corrispondenze:
 >
 > | Nel documento | Nel repository |
 > | --- | --- |
