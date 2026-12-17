@@ -28,6 +28,12 @@ A few rules, taken from the course, guided every view.
 
 \subsection{Character select}
 \label{sec:menu}
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{menu.png}
+  \caption{Character select: each card replays a recording of the same actor in one emotion, in the color of that
+  emotion.}\label{fig:menu}
+\end{figure}
+
 The site opens on seven animated skeletons, one per emotion, in the style of the character select screen of a video
 game (\cref{fig:menu}). Each skeleton replays a few seconds of a real recording of the same actor, drawn at the same
 scale, so that differences between the cards come from the emotion and not from the person. The animation is not
@@ -36,14 +42,15 @@ meant for comparison, for which it is a poor channel \course{L5}; it plays two o
 and it \emph{engages} the visitor before the analytical views. It starts on its own and can be paused. Choosing a card
 opens the detail of that emotion.
 
-\begin{figure}[t]\centering
-  \includegraphics[width=\linewidth]{menu.png}
-  \caption{Character select: each card replays a recording of the same actor in one emotion, in the color of that
-  emotion.}\label{fig:menu}
-\end{figure}
-
 \subsection{Overview: all emotions at a glance}
 \label{sec:overview}
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{overview.png}
+  \caption{All emotions at a glance. Each dot is an actor, placed by their speed in the emotion divided by their own
+  neutral speed; band = middle half of the actors, line = median actor. One actor is followed: their dots are
+  emphasized in every cell.}\label{fig:overview}
+\end{figure}
+
 Below the menu, a table answers the first question at a glance (\cref{fig:overview}). It has one row per emotion and
 one column per body part, and each of its 35 cells contains a small strip: the ten actors as dots, placed by their ratio
 to their own neutral speed on a logarithmic axis from $\times0.35$ to $\times2.8$, with a vertical line at $\times1$.
@@ -62,15 +69,14 @@ Choosing an actor in a menu, or clicking one of their dots, highlights that acto
 it shows at once whether a person follows the general pattern \course{L3}. The counts are hidden while an actor is
 followed, because they describe all ten. Clicking elsewhere in a cell opens its detail.
 
-\begin{figure}[t]\centering
-  \includegraphics[width=\linewidth]{overview.png}
-  \caption{All emotions at a glance. Each dot is an actor, placed by their speed in the emotion divided by their own
-  neutral speed; band = middle half of the actors, line = median actor. One actor is followed: their dots are
-  emphasized in every cell.}\label{fig:overview}
-\end{figure}
-
 \subsection{Detail view: every actor, every recording}
 \label{sec:detail}
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{detail.png}
+  \caption{Detail view of happiness for the hands, compared with sadness and fear: ratio to each actor's neutral
+  speed, one dot per actor, and ticks for each recording of the selected actor.}\label{fig:detail}
+\end{figure}
+
 The detail page of an emotion compares it with neutral, for one body part or one face movement at a time, chosen by
 clicking a part of a skeleton or of a face (\cref{fig:detail}). The chart has one row per condition, labeled directly
 and colored with the emotion's hue, so that the emotion is encoded twice, by position and by color \course{P3}.
@@ -94,14 +100,15 @@ axis, with a table of the values: the variability within one actor, which is oth
 the selection changes, dots move to their new position instead of being redrawn, keyed by actor and emotion so that
 each keeps its identity, and in stages: first the axis, then the dots \citep{heer2007animated} \course{L5}.
 
-\begin{figure}[t]\centering
-  \includegraphics[width=\linewidth]{detail.png}
-  \caption{Detail view of happiness for the hands, compared with sadness and fear: ratio to each actor's neutral
-  speed, one dot per actor, and ticks for each recording of the selected actor.}\label{fig:detail}
-\end{figure}
-
 \subsection{Over time: same words, ten bodies}
 \label{sec:time}
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{time.png}
+  \caption{Over time: the ten readings of the same text, aligned word by word. Line = median actor, band = middle half,
+  dark line = followed actor, whose skeleton plays in sync (left). Below: voice volume and the path of the pelvis seen
+  from above.}\label{fig:time}
+\end{figure}
+
 The previous views reduce each recording to one number. The ``Over time'' view shows how the movement unfolds along
 the text (\cref{fig:time}). Thanks to the alignment of \cref{sec:alignment}, the horizontal axis is the same sentence
 for all ten actors, and the words are written under it.
@@ -120,15 +127,14 @@ and a small map shows the path of their pelvis on the floor
 seen from above, on the same 2~m scale for all actors. A full-length strip at the top shows the whole reading, with a
 brush to choose the window to display in detail, an overview + detail design \course{L5, L6}.
 
-\begin{figure}[t]\centering
-  \includegraphics[width=\linewidth]{time.png}
-  \caption{Over time: the ten readings of the same text, aligned word by word. Line = median actor, band = middle half,
-  dark line = followed actor, whose skeleton plays in sync (left). Below: voice volume and the path of the pelvis seen
-  from above.}\label{fig:time}
-\end{figure}
-
 \subsection{Movement profiles}
 \label{sec:profilesview}
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{pca.png}
+  \caption{Movement profiles: one dot per actor and emotion, placed by the first two principal components.}
+  \label{fig:pca}
+\end{figure}
+
 The last view of the home page addresses the second question directly: do actors change in the same way for the same
 emotion? Each of the 70 profiles of \cref{sec:profiles} is a dot colored by emotion, placed by its first two principal
 components, on axes with equal units. A table next to the map shows the weight of each joint group on each
@@ -139,12 +145,6 @@ matter more than the emotion. Hovering a dot highlights the other emotions of th
 
 t-SNE can be chosen instead, with its perplexity and random start. We present it as an exploratory view, with a warning
 that distances and cluster sizes in a t-SNE map have no direct meaning \citep{wattenberg2016tsne} \course{L4}.
-
-\begin{figure}[t]\centering
-  \includegraphics[width=\linewidth]{pca.png}
-  \caption{Movement profiles: one dot per actor and emotion, placed by the first two principal components.}
-  \label{fig:pca}
-\end{figure}
 
 \subsection{Interaction, linking and accessibility}
 \label{sec:interaction}
